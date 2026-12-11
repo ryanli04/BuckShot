@@ -12,11 +12,12 @@ export default function About() {
       <p>
         Buckshot is a personal practice game for electrical engineering interviews, focused on <b>power electronics</b> and{' '}
         <b>PCB design</b>, aimed at intern and new-grad hardware <b>systems integration and validation</b> roles at places like Apple and Tesla.
+        Short, scored runs make it easy to get a few reps in between other things, and your misses show which topics to study next.
       </p>
       <h2>How to use it</h2>
       <ul>
         <li><Link to="/study">Study</Link> a cheat sheet until the formulas feel obvious.</li>
-        <li>Run <Link to="/play/classic">Classic</Link> for a quick scored set, or <Link to="/play/endless">Endless</Link> until you burn three lives.</li>
+        <li>Run <Link to="/play/classic">Classic</Link> for a quick scored set with three lives, or <Link to="/play/endless">Endless</Link> for as long as you like, with no lives to lose.</li>
         <li>Use <Link to="/design">Design interview</Link> to practice the open-ended "walk me through it" questions out loud.</li>
         <li>Check <Link to="/profile">Profile</Link> for weak topics, then drill them from the <Link to="/bank">Question bank</Link>.</li>
       </ul>

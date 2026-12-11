@@ -207,17 +207,27 @@ await step('bank Next steps to the following number', async () => {
   await page.waitForURL(new RegExp(`#/bank/${second}$`));
 });
 
-await step('classic run to results', async () => {
+const answerCurrent = async (right) => {
+  await page.waitForSelector('.qcard');
+  const num = parseInt((await page.locator('.qcard .qnum').innerText()).replace('#', ''), 10);
+  const q = bank.find((x) => x.id === num);
+  if (q.type === 'mcq') {
+    const n = await page.locator('.choices .choice').count();
+    await page.keyboard.press(String((right ? q.answerIndex : (q.answerIndex + 1) % n) + 1));
+  } else await answerNumeric(right ? q.answer : q.answer * 10 + 7);
+  await page.waitForSelector(right ? '.verdict.right' : '.verdict.wrong');
+};
+const livesOn = () => page.locator('.hud .lives svg:has(rect[fill="var(--copper)"])').count();
+
+await step('classic: 3 lives in the HUD, finishing the run is PERFECT!', async () => {
   await go('/play/classic');
+  expect((await page.locator('.page-head').innerText()).includes('3 lives'), 'setup copy does not mention 3 lives');
   await page.locator('.segmented button', { hasText: '5' }).first().click();
   await page.locator('.btn-primary', { hasText: 'Start' }).click();
+  await page.waitForSelector('.qcard');
+  expect(await page.locator('.hud .lives svg').count() === 3, 'classic HUD does not show 3 lives');
   for (let k = 0; k < 5; k++) {
-    await page.waitForSelector('.qcard');
-    const num = parseInt((await page.locator('.qnum').innerText()).replace('#', ''), 10);
-    const q = bank.find((x) => x.id === num);
-    if (q.type === 'mcq') await page.keyboard.press(String(q.answerIndex + 1));
-    else await answerNumeric(q.answer);
-    await page.waitForSelector('.verdict.right');
+    await answerCurrent(true);
     if (k === 1) { await page.evaluate(() => window.scrollTo(0, 0)); await shot('classic-run'); }
     await page.locator('.btn-next').click();
   }
@@ -227,20 +237,57 @@ await step('classic run to results', async () => {
   await shot('classic-results');
 });
 
-await step('endless ends after 3 wrong answers', async () => {
-  await go('/play/endless');
+await step('classic: a miss costs a life but the run can still clear', async () => {
+  await go('/');
+  await go('/play/classic');
+  await page.locator('.segmented button', { hasText: '5' }).first().click();
   await page.locator('.btn-primary', { hasText: 'Start' }).click();
-  for (let k = 0; k < 60; k++) {
-    await page.waitForSelector('.qcard, .big-score');
-    if (await page.locator('.big-score').count()) break;
-    const choices = page.locator('.choices .choice');
-    if (await choices.count()) await choices.nth((await choices.count()) - 1).click();
-    else await answerNumeric(987654321);
+  await answerCurrent(false);
+  expect(await livesOn() === 2, 'wrong answer did not cost a life');
+  await page.locator('.btn-next').click();
+  for (let k = 1; k < 5; k++) { await answerCurrent(true); await page.locator('.btn-next').click(); }
+  await page.waitForSelector('.big-score');
+  expect((await page.locator('.game-over').innerText()).toUpperCase() === 'STAGE CLEAR', 'no STAGE CLEAR after 4/5');
+});
+
+await step('classic: losing all 3 lives is GAME OVER', async () => {
+  await go('/');
+  await go('/play/classic');
+  await page.locator('.segmented button', { hasText: '10' }).first().click();
+  await page.locator('.btn-primary', { hasText: 'Start' }).click();
+  for (let k = 0; k < 3; k++) {
+    await answerCurrent(false);
+    if (k === 2) expect(/see results/i.test(await page.locator('.btn-next').innerText()), 'last life lost but Next not "See results"');
     await page.locator('.btn-next').click();
   }
-  expect(await page.locator('.big-score').count() === 1, 'never ran out of lives');
-  expect((await page.locator('.game-over').innerText()).toUpperCase() === 'GAME OVER', 'no GAME OVER screen');
-  await shot('endless-game-over');
+  await page.waitForSelector('.big-score');
+  expect((await page.locator('.game-over').innerText()).toUpperCase() === 'GAME OVER', 'no GAME OVER after 3 misses');
+  expect((await page.locator('.results-stats').innerText()).includes('0/3'), 'lives left not shown as 0/3');
+  await shot('classic-game-over');
+});
+
+await step('endless: no lives, runs until End run, then results + high scores', async () => {
+  await go('/play/endless');
+  await page.locator('.btn-primary', { hasText: 'Start' }).click();
+  await page.waitForSelector('.qcard');
+  expect(await page.locator('.hud .lives').count() === 0, 'endless HUD shows lives');
+  const total = 12;
+  for (let k = 0; k < total; k++) {
+    await answerCurrent(k < 4);
+    await page.locator('.btn-next').click();
+  }
+  await page.waitForSelector('.qcard');
+  expect(await page.locator('.big-score').count() === 0, 'endless ended on its own after misses');
+  expect((await page.locator('.hud .answered').innerText()).startsWith(String(total)), 'answered counter wrong');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shot('endless-run');
+  await page.locator('.hud .end-run').click();
+  await page.waitForSelector('.big-score');
+  const stats = await page.locator('.results-stats').innerText();
+  expect(/answered/i.test(stats) && /best streak/i.test(stats) && stats.includes(String(total)), `endless results stats: ${stats}`);
+  expect((await page.locator('.game-over').innerText()).toUpperCase() === 'FINAL SCORE', 'no FINAL SCORE banner');
+  expect(await page.locator('.hiscore-table li.me').count() === 1, 'endless run not on the high-score table');
+  await shot('endless-results');
 });
 
 await step(`all ${sheets.length} cheat sheets render KaTeX without errors`, async () => {

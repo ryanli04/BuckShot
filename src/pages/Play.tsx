@@ -12,6 +12,7 @@ import { recordAnswer, recordRun, useProgress } from '../lib/storage';
 import type { Question } from '../lib/types';
 
 type Phase = 'setup' | 'run' | 'over';
+type Outcome = 'cleared' | 'out' | 'quit';
 interface Log { q: Question; correct: boolean; points: number }
 
 const LIVES = 3;
@@ -43,7 +44,7 @@ function Play() {
   const [lives, setLives] = useState(LIVES);
   const [log, setLog] = useState<Log[]>([]);
   const [flash, setFlash] = useState<{ pts: number; key: number } | null>(null);
-  const [finish, setFinish] = useState<{ at: number; newBest: boolean }>({ at: 0, newBest: false });
+  const [finish, setFinish] = useState<{ at: number; newBest: boolean; outcome: Outcome }>({ at: 0, newBest: false, outcome: 'quit' });
   const runTopics = useRef<string[]>([]);
   const arcade = progress.settings.style === 'arcade';
 
@@ -60,15 +61,13 @@ function Play() {
     setPhase('run');
   };
 
-  const end = (finalLog: Log[], finalScore: number, mc: number) => {
-    const correct = finalLog.filter((l) => l.correct).length;
-    let best = 0, cur = 0;
-    finalLog.forEach((l) => { cur = l.correct ? cur + 1 : 0; best = Math.max(best, cur); });
+  const end = (outcome: Outcome) => {
+    const correct = log.filter((l) => l.correct).length;
     const at = Date.now();
-    const newBest = finalScore > 0 && finalScore > progress.best[mode];
-    recordRun({ mode, score: finalScore, correct, total: finalLog.length, topics: runTopics.current, at }, mc, mode === 'endless' ? correct : best);
+    const newBest = score > 0 && score > progress.best[mode];
+    recordRun({ mode, score, correct, total: log.length, topics: runTopics.current, at }, maxCombo, mode === 'endless' ? maxCombo : 0);
     (newBest ? sfx.highScore : sfx.over)();
-    setFinish({ at, newBest });
+    setFinish({ at, newBest, outcome });
     setPhase('over');
   };
 
@@ -87,18 +86,17 @@ function Play() {
       setFlash({ pts, key: Date.now() });
     } else {
       sfx.wrong();
-      if (mode === 'endless') setLives((v) => v - 1);
+      if (mode === 'classic') setLives((v) => v - 1);
     }
   };
 
+  const outOfLives = mode === 'classic' && lives <= 0;
   const next = () => {
-    const outOfLives = mode === 'endless' && lives <= 0;
-    if (outOfLives) return end(log, score, maxCombo);
+    if (outOfLives) return end('out');
     if (i + 1 >= deck.length) {
-      if (mode === 'endless') {
-        // recycle a fresh shuffle so Endless is actually endless
-        setDeck((d) => [...d, ...shuffle(pool)]);
-      } else return end(log, score, maxCombo);
+      if (mode === 'classic') return end('cleared');
+      // recycle a fresh shuffle so Endless never runs dry
+      setDeck((d) => [...d, ...shuffle(pool)]);
     }
     setI(i + 1);
   };
@@ -109,12 +107,12 @@ function Play() {
     return (
       <div className="page setup">
         <header className="page-head">
-          <p className="eyebrow">{mode === 'classic' ? 'Fixed-length run' : 'Survive as long as you can'}</p>
+          <p className="eyebrow">{mode === 'classic' ? `Fixed-length run · ${LIVES} lives` : 'No lives, no limit'}</p>
           <h1>{mode === 'classic' ? 'Classic' : 'Endless'}</h1>
           <p className="muted">
             {mode === 'classic'
-              ? 'Answer fast for a speed bonus. Chain correct answers for a combo multiplier.'
-              : `You get ${LIVES} lives. Difficulty ramps up. Wrong answers cost a life.`}
+              ? `5, 10 or 20 questions and ${LIVES} lives. Each wrong answer costs a life; lose all ${LIVES} and it's game over. Answer fast for a speed bonus and chain correct answers for a combo.`
+              : 'Questions keep coming and get harder as you go. Nothing ends the run but you: hit End run whenever you want to see your score.'}
           </p>
         </header>
         <div className="panel">
@@ -150,23 +148,36 @@ function Play() {
   if (phase === 'over') {
     const correct = log.filter((l) => l.correct).length;
     const missed = log.filter((l) => !l.correct);
-    const outOfLives = mode === 'endless' && lives <= 0;
-    const cleared = mode === 'classic' && log.length > 0 && 2 * correct >= log.length;
+    const { outcome } = finish;
+    const accuracy = `${log.length ? Math.round((100 * correct) / log.length) : 0}%`;
+    const banner = mode === 'endless' ? 'Final score'
+      : outcome === 'cleared' ? (missed.length === 0 ? 'Perfect!' : 'Stage clear') : 'Game over';
+    const eyebrow = mode === 'endless' ? 'Run ended'
+      : outcome === 'cleared' ? 'Run complete' : outcome === 'out' ? 'Out of lives' : 'Run ended';
     return (
       <div className="page results">
         <div className="results-card screen">
           {arcade ? (
-            <p className={`game-over ${cleared ? '' : 'lose'}`}>{cleared ? (missed.length === 0 ? 'Perfect!' : 'Stage clear') : 'Game over'}</p>
+            <p className={`game-over ${banner === 'Game over' ? 'lose' : ''}`}>{banner}</p>
           ) : (
-            <p className="eyebrow">{mode === 'classic' ? 'Run complete' : outOfLives ? 'Out of lives' : 'Run ended'}</p>
+            <p className="eyebrow">{eyebrow}</p>
           )}
           <h1 className="big-score">{arcade ? pad(score) : score.toLocaleString()}</h1>
           {finish.newBest && <div className="badge-best">{arcade ? 'New high score!' : 'New personal best'}</div>}
-          <div className="results-stats">
-            <div><b>{correct}/{log.length}</b><span>correct</span></div>
-            <div><b>{log.length ? Math.round((100 * correct) / log.length) : 0}%</b><span>accuracy</span></div>
-            <div><b>x{maxCombo}</b><span>max combo</span></div>
-          </div>
+          {mode === 'classic' ? (
+            <div className="results-stats">
+              <div><b>{correct}/{log.length}</b><span>correct</span></div>
+              <div><b>{accuracy}</b><span>accuracy</span></div>
+              <div><b>x{maxCombo}</b><span>max combo</span></div>
+              <div><b>{Math.max(0, lives)}/{LIVES}</b><span>lives left</span></div>
+            </div>
+          ) : (
+            <div className="results-stats">
+              <div><b>{log.length}</b><span>answered</span></div>
+              <div><b>{accuracy}</b><span>accuracy</span></div>
+              <div><b>{maxCombo}</b><span>best streak</span></div>
+            </div>
+          )}
           {arcade && <HighScores runs={progress.runs} mode={mode} highlightAt={finish.at} />}
           {arcade && <p className="insert-coin small-coin">Continue?</p>}
           <div className="row center">
@@ -193,6 +204,11 @@ function Play() {
   }
 
   const hi = Math.max(progress.best[mode], score);
+  const endButton = (
+    <button className={`btn btn-sm end-run ${mode === 'endless' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => end('quit')}>
+      End run
+    </button>
+  );
   return (
     <div className="page run">
       {arcade ? (
@@ -208,40 +224,47 @@ function Play() {
             <label>Hi-score</label>
             <b className="hi">{pad(hi)}</b>
           </div>
-          <div className="hud-cell">
-            {mode === 'classic' ? (
-              <>
+          {mode === 'classic' ? (
+            <>
+              <div className="hud-cell">
                 <label>Stage {i + 1}/{deck.length}</label>
                 <span className="bar pixel-bar"><i style={{ width: `${(100 * log.length) / deck.length}%` }} /></span>
-              </>
-            ) : (
-              <>
+              </div>
+              <div className="hud-cell">
                 <label>Lives</label>
                 <span className="lives" aria-label={`${lives} lives`}>
                   {Array.from({ length: LIVES }, (_, k) => <PixelBolt key={k} on={k < lives} />)}
                 </span>
-              </>
-            )}
-          </div>
+              </div>
+            </>
+          ) : (
+            <div className="hud-cell">
+              <label>Answered</label>
+              <b className="answered">{log.length}{log.length > 0 && <small> · {Math.round((100 * log.filter((l) => l.correct).length) / log.length)}%</small>}</b>
+            </div>
+          )}
           <div className="hud-cell">
             <label>Combo</label>
             <b className={`combo ${combo >= 3 ? 'hot' : ''}`}>x{combo}</b>
           </div>
-          <button className="btn btn-ghost btn-sm" onClick={() => end(log, score, maxCombo)}>End run</button>
+          {endButton}
         </div>
       ) : (
       <div className="hud">
         <div className="hud-left">
           <span className="hud-mode">{mode === 'classic' ? 'Classic' : 'Endless'}</span>
           {mode === 'classic' ? (
-            <span className="hud-progress">
-              <span className="bar"><i style={{ width: `${(100 * log.length) / deck.length}%` }} /></span>
-              {i + 1}/{deck.length}
-            </span>
+            <>
+              <span className="hud-progress">
+                <span className="bar"><i style={{ width: `${(100 * log.length) / deck.length}%` }} /></span>
+                {i + 1}/{deck.length}
+              </span>
+              <span className="lives" aria-label={`${lives} lives`}>
+                {Array.from({ length: LIVES }, (_, k) => <i key={k} className={k < lives ? 'on' : ''}>⚡</i>)}
+              </span>
+            </>
           ) : (
-            <span className="lives" aria-label={`${lives} lives`}>
-              {Array.from({ length: LIVES }, (_, k) => <i key={k} className={k < lives ? 'on' : ''}>⚡</i>)}
-            </span>
+            <span className="hud-progress answered">{log.length} answered</span>
           )}
         </div>
         <div className="hud-right">
@@ -250,11 +273,11 @@ function Play() {
             {score.toLocaleString()}
             {flash && <em key={flash.key} className="pts-pop">+{flash.pts}</em>}
           </span>
-          <button className="btn btn-ghost btn-sm" onClick={() => end(log, score, maxCombo)}>End run</button>
+          {endButton}
         </div>
       </div>
       )}
-      {q && <QuestionCard key={`${i}-${q.id}`} q={q} onAnswered={onAnswered} onNext={next} nextLabel={mode === 'endless' && lives <= 0 ? 'See results' : i + 1 >= deck.length && mode === 'classic' ? 'Finish' : 'Next'} />}
+      {q && <QuestionCard key={`${i}-${q.id}`} q={q} onAnswered={onAnswered} onNext={next} nextLabel={outOfLives ? 'See results' : mode === 'classic' && i + 1 >= deck.length ? 'Finish' : 'Next'} />}
     </div>
   );
 }

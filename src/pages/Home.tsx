@@ -6,8 +6,8 @@ import { sfx } from '../lib/sound';
 import { liveStreak, useProgress } from '../lib/storage';
 
 const MODES = [
-  { to: '/play/classic', title: 'Classic', tag: '5, 10 or 20 questions. Max score.', icon: '⏱', cls: 'm-classic' },
-  { to: '/play/endless', title: 'Endless', tag: '3 lives. How long can you hold regulation?', icon: '∞', cls: 'm-endless' },
+  { to: '/play/classic', title: 'Classic', tag: '5, 10 or 20 questions, 3 lives. Max score.', icon: '⏱', cls: 'm-classic' },
+  { to: '/play/endless', title: 'Endless', tag: 'No lives. Keep answering until you call it.', icon: '∞', cls: 'm-endless' },
   { to: '/study', title: 'Study', tag: 'Cheat sheets with the formulas that matter.', icon: '∑', cls: 'm-study' },
   { to: '/design', title: 'Design interview', tag: "Explain it like you're in the room.", icon: '✎', cls: 'm-design' },
   { to: '/bank', title: 'Question bank', tag: 'Every question, numbered. Click and go.', icon: '#', cls: 'm-bank' },

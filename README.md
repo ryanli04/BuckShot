@@ -2,8 +2,8 @@
 
 A personal, single-player interview prep game for electrical engineering: power electronics, PCB design, and hardware systems integration and validation.
 
-- **Classic**: 5, 10 or 20 questions, scored with a speed bonus and a combo multiplier.
-- **Endless**: 3 lives, difficulty ramps up.
+- **Classic**: 5, 10 or 20 questions and 3 lives, scored with a speed bonus and a combo multiplier. Lose all 3 lives and it's game over.
+- **Endless**: no lives. Questions keep coming and get harder until you end the run.
 - **Study**: cheat sheets per topic with KaTeX-rendered formulas.
 - **Design interview**: open prompts. Answer, reveal the model answer, then self-grade against a key-point checklist.
 - **Question bank**: every question, numbered. Click one to play it; Next steps through the filtered list.
