@@ -20,7 +20,7 @@
     "subtopic": "RC filter",
     "difficulty": 1,
     "type": "mcq",
-    "prompt": "In an RC circuit, swapping the positions of R and C (series C, shunt R, output across R) produces what?",
+    "prompt": "Start from an RC low-pass (series R, shunt C, output across C). Swap R and C to get the circuit shown (series C, shunt R, output across R). What does it become?",
     "image": "rc-highpass.svg",
     "choices": [
       "A low-pass filter",
@@ -29,7 +29,7 @@
       "A high-pass filter"
     ],
     "answerIndex": 3,
-    "explanation": "The series capacitor blocks DC and passes high frequencies; the output across R rises with frequency. Same fc = 1/(2πRC).",
+    "explanation": "The circuit shown is a high-pass filter. The series capacitor blocks DC and passes high frequencies, so the output across R rises with frequency. The cutoff is unchanged: fc = 1/(2πRC).",
     "source": "user-pdf",
     "sourceId": "pass-002"
   },
