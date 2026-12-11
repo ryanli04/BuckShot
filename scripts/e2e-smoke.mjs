@@ -327,7 +327,34 @@ await step('profile shows stats and survives reload', async () => {
   await page.waitForSelector('.topic-bar');
   const saved = await page.evaluate(() => localStorage.getItem('buckshot:v1'));
   expect(saved && JSON.parse(saved).runs.length >= 2, 'runs not persisted');
+});
+
+await step('player name: Player/P1 by default, custom name drives avatar + high-score initials', async () => {
+  await go('/');
+  expect((await page.locator('.hiscore-table .hiscore-name').first().innerText()) === 'P1', 'default high-score initials not P1');
+  await go('/profile');
+  expect((await page.locator('.profile-head h1').innerText()) === 'Player', 'default name is not Player');
+  expect((await page.locator('.avatar').innerText()) === 'P1', 'default avatar is not P1');
+  expect(!/ryan|\bamd\b/i.test(await page.locator('body').innerText()), 'page still mentions Ryan/AMD');
+  await page.locator('.name-input').fill('Ada Lovelace');
+  await page.reload();
+  await page.waitForSelector('.topic-bar');
+  expect((await page.locator('.name-input').inputValue()) === 'Ada Lovelace', 'name not persisted');
+  expect((await page.locator('.profile-head h1').innerText()) === 'Ada Lovelace', 'heading not updated');
+  expect((await page.locator('.avatar').innerText()) === 'AL', 'avatar initials not AL');
   await shot('profile', { fullPage: true });
+  await go('/');
+  expect((await page.locator('.hiscore-table .hiscore-name').first().innerText()) === 'ADL', 'high-score initials not ADL');
+  await go('/profile');
+  await page.locator('.name-input').fill('');
+  expect((await page.locator('.avatar').innerText()) === 'P1', 'clearing name did not fall back to P1');
+});
+
+await step('no personal names in visible copy', async () => {
+  for (const path of ['/', '/about', '/bank/7']) {
+    await go(path);
+    expect(!/ryan|\bamd\b/i.test(await page.locator('body').innerText()), `${path} mentions Ryan/AMD`);
+  }
 });
 
 await step(`light theme keeps image choices on white (#${waveChoice.id})`, async () => {

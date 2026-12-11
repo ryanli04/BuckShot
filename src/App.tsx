@@ -72,7 +72,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="footer">
-        <span>Buckshot · built for Ryan Li's hardware interview grind</span>
+        <span>Buckshot · built for hardware interview prep</span>
         <NavLink to="/about">About</NavLink>
       </footer>
     </div>

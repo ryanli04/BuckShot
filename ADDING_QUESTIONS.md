@@ -71,7 +71,7 @@ Numeric with a circuit image:
   "answer": 0.275,
   "tolerance": 0.02,
   "explanation": "$D = V_{out}/V_{in} = 3.3/12 = 0.275$.",
-  "source": "Ryan's notes"
+  "source": "Buck converter basics"
 }
 ```
 

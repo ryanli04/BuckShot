@@ -19,7 +19,7 @@ export interface Progress {
   best: { classic: number; endless: number; endlessStreak: number; combo: number };
   streak: { current: number; best: number; lastDay: string | null };
   design: Record<string, DesignRecord>;
-  settings: { sound: boolean; theme: 'dark' | 'light'; style: Style; crt: boolean };
+  settings: { sound: boolean; theme: 'dark' | 'light'; style: Style; crt: boolean; name: string };
   xp: number;
 }
 
@@ -31,7 +31,7 @@ const empty = (): Progress => ({
   best: { classic: 0, endless: 0, endlessStreak: 0, combo: 0 },
   streak: { current: 0, best: 0, lastDay: null },
   design: {},
-  settings: { sound: true, theme: 'dark', style: 'arcade', crt: true },
+  settings: { sound: true, theme: 'dark', style: 'arcade', crt: true, name: '' },
   xp: 0,
 });
 
@@ -138,6 +138,10 @@ export function setStyle(style: Style) {
 
 export function setCrt(on: boolean) {
   update((p) => { p.settings.crt = on; return p; });
+}
+
+export function setName(name: string) {
+  update((p) => { p.settings.name = name.slice(0, 24); return p; });
 }
 
 export function resetProgress() {

@@ -340,6 +340,7 @@ textarea { width: 100%; border-radius: 14px; border: 1px solid var(--line); back
 
 .settings { display: flex; flex-direction: column; gap: 12px; }
 .setting { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.name-input { width: 200px; margin-top: 0; padding: 7px 11px; }
 .style-btn { display: grid; place-items: center; }
 
 /* ---------- arcade look ----------

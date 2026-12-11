@@ -2,7 +2,8 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useBank } from '../lib/bank';
 import { Segmented } from '../components/TopicFilter';
-import { exportProgress, importProgress, liveStreak, resetProgress, setCrt, setSound, setStyle, setTheme, useProgress } from '../lib/storage';
+import { avatarInitials, displayName } from '../lib/player';
+import { exportProgress, importProgress, liveStreak, resetProgress, setCrt, setName, setSound, setStyle, setTheme, useProgress } from '../lib/storage';
 
 const LEVELS = ['Breadboarder', 'Solder Apprentice', 'Bring-up Tech', 'Validation Engineer', 'Power Wrangler', 'Signal Integrity Sage', 'Principal Power Architect'];
 
@@ -47,10 +48,10 @@ export default function Profile() {
   return (
     <div className="page">
       <header className="page-head profile-head">
-        <div className="avatar">RL</div>
+        <div className="avatar">{avatarInitials(p.settings.name)}</div>
         <div>
           <p className="eyebrow">Profile</p>
-          <h1>Ryan Li</h1>
+          <h1>{displayName(p.settings.name)}</h1>
           <p className="muted">Level {level + 1} · {LEVELS[level]} · {p.xp} XP{level < LEVELS.length - 1 ? ` (next at ${nextXp})` : ''}</p>
           <div className="meter"><i style={{ width: `${Math.min(100, (100 * p.xp) / nextXp)}%` }} /></div>
         </div>
@@ -122,6 +123,10 @@ export default function Profile() {
           </section>
           <section className="panel settings">
             <h3>Settings</h3>
+            <label className="setting">
+              <span>Your name</span>
+              <input className="search name-input" type="text" value={p.settings.name} maxLength={24} placeholder="Player" autoComplete="nickname" onChange={(e) => setName(e.target.value)} />
+            </label>
             <div className="setting">
               <span>Look</span>
               <Segmented label="Look" value={p.settings.style} onChange={setStyle} options={[{ v: 'arcade', label: 'Arcade' }, { v: 'modern', label: 'Modern' }]} />

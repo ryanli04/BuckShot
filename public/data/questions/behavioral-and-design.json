@@ -5,7 +5,7 @@
     "subtopic": "Resume deep-dive",
     "difficulty": 2,
     "type": "open",
-    "prompt": "'Walk me through the architecture of [a project on your resume], end to end.' (In the user's interview this was an AI-assisted ETL trace analyzer at AMD.)",
+    "prompt": "'Walk me through the architecture of [a project on your resume], end to end.'",
     "answer": "Structure it top-down: (1) the problem and who used it, (2) the interface, i.e. how a user interacts with it, (3) the main blocks and data flow, input to processing to output (e.g. engineer drops a trace, an agent interprets the question, calls internal parsing tools, aggregates metrics, produces a diagnosis), (4) your specific ownership and the hardest technical decision, (5) how you validated it worked (test cases, accuracy, users), and (6) results and what you'd change. Draw a block diagram if you have a whiteboard.",
     "keyPoints": [
       "Problem and user first",
