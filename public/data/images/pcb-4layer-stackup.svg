@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" width="460" height="260" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="40" y="40" width="220" height="12" fill="#c8873a" stroke="#555" stroke-width="1"/>
+  <text x="275" y="51" font-size="13" text-anchor="start" stroke="none" fill="#111">L1  Signal + components</text>
+  <rect x="40" y="52" width="220" height="28" fill="#e9f0d8" stroke="#555" stroke-width="1"/>
+  <text x="275" y="71" font-size="13" text-anchor="start" stroke="none" fill="#111">prepreg (thin)</text>
+  <rect x="40" y="80" width="220" height="12" fill="#c8873a" stroke="#555" stroke-width="1"/>
+  <text x="275" y="91" font-size="13" text-anchor="start" stroke="none" fill="#111">L2  GND plane (solid)</text>
+  <rect x="40" y="92" width="220" height="80" fill="#e9f0d8" stroke="#555" stroke-width="1"/>
+  <text x="275" y="137" font-size="13" text-anchor="start" stroke="none" fill="#111">core</text>
+  <rect x="40" y="172" width="220" height="12" fill="#c8873a" stroke="#555" stroke-width="1"/>
+  <text x="275" y="183" font-size="13" text-anchor="start" stroke="none" fill="#111">L3  Power planes / pours</text>
+  <rect x="40" y="184" width="220" height="28" fill="#e9f0d8" stroke="#555" stroke-width="1"/>
+  <text x="275" y="203" font-size="13" text-anchor="start" stroke="none" fill="#111">prepreg (thin)</text>
+  <rect x="40" y="212" width="220" height="12" fill="#c8873a" stroke="#555" stroke-width="1"/>
+  <text x="275" y="223" font-size="13" text-anchor="start" stroke="none" fill="#111">L4  Signal</text>
+  <text x="150" y="25" font-size="14" text-anchor="middle" stroke="none" fill="#111">4-layer stackup (cross-section)</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="60,90 60.0,122.0" fill="none"/>
+  <polyline points="60.0,158.0 60,190" fill="none"/>
+  <circle cx="60.0" cy="140.0" r="18" fill="none"/>
+  <path d="M51.0,140.0 q4.5,-9 9,0 t9,0" fill="none"/>
+  <text x="32.0" y="145.0" font-size="15" text-anchor="end" stroke="none" fill="#111">vin</text>
+  <polyline points="60,190 60,198" fill="none"/>
+  <polyline points="48,198 72,198" fill="none"/>
+  <polyline points="52,202 68,202" fill="none"/>
+  <polyline points="56,206 64,206" fill="none"/>
+  <polygon points="150,70.0 150,150.0 230,110" fill="none"/>
+  <text x="161" y="95" font-size="16" text-anchor="middle" stroke="none" fill="#111">+</text>
+  <text x="161" y="136" font-size="16" text-anchor="middle" stroke="none" fill="#111">−</text>
+  <polyline points="60,90 150,90" fill="none"/>
+  <polyline points="150,130 130,130 130,170" fill="none"/>
+  <polyline points="130,170 130.0,177.0" fill="none"/>
+  <polyline points="130.0,213.0 130,220" fill="none"/>
+  <circle cx="130.0" cy="195.0" r="18" fill="none"/>
+  <polyline points="125.0,187.0 135.0,187.0" fill="none"/>
+  <polyline points="130.0,182.0 130.0,192.0" fill="none"/>
+  <polyline points="125.0,203.0 135.0,203.0" fill="none"/>
+  <polyline points="130,220 130,228" fill="none"/>
+  <polyline points="118,228 142,228" fill="none"/>
+  <polyline points="122,232 138,232" fill="none"/>
+  <polyline points="126,236 134,236" fill="none"/>
+  <text x="110" y="200" font-size="15" text-anchor="end" stroke="none" fill="#111" font-style="italic">Vref</text>
+  <polyline points="230,110 300,110" fill="none"/>
+  <text x="305" y="115" font-size="15" text-anchor="start" stroke="none" fill="#111" font-style="italic">vout</text>
+  <text x="190" y="60" font-size="12" text-anchor="middle" stroke="none" fill="#111">no feedback</text>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 220" width="380" height="220" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="50,60 50.0,102.0" fill="none"/>
+  <polyline points="50.0,138.0 50,180" fill="none"/>
+  <circle cx="50.0" cy="120.0" r="18" fill="none"/>
+  <polyline points="45.0,112.0 55.0,112.0" fill="none"/>
+  <polyline points="50.0,107.0 50.0,117.0" fill="none"/>
+  <polyline points="45.0,128.0 55.0,128.0" fill="none"/>
+  <text x="22.0" y="125.0" font-size="15" text-anchor="end" stroke="none" fill="#111">vin</text>
+  <polyline points="50,60 90,60" fill="none"/>
+  <polyline points="90,60 125.0,60.0" fill="none"/>
+  <polyline points="165.0,60.0 200,60" fill="none"/>
+  <path d="M125.0,60.0 A5,5 0 0,1 135.0,60.0 A5,5 0 0,1 145.0,60.0 A5,5 0 0,1 155.0,60.0 A5,5 0 0,1 165.0,60.0" fill="none"/>
+  <text x="145.0" y="38.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">L</text>
+  <polyline points="200,60 290,60" fill="none"/>
+  <polyline points="200,60 200.0,115.0" fill="none"/>
+  <polyline points="200.0,125.0 200,180" fill="none"/>
+  <polyline points="213.0,115.0 187.0,115.0" fill="none"/>
+  <polyline points="213.0,125.0 187.0,125.0" fill="none"/>
+  <text x="222.0" y="125.0" font-size="15" text-anchor="start" stroke="none" fill="#111">C</text>
+  <polyline points="50,180 290,180" fill="none"/>
+  <circle cx="200" cy="60" r="3.2" fill="#111"/>
+  <circle cx="200" cy="180" r="3.2" fill="#111"/>
+  <text x="310" y="125" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">vout</text>
+</g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280" width="380" height="280" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="220,30 300,30" fill="none"/>
+  <text x="305" y="35" font-size="13" text-anchor="start" stroke="none" fill="#111">+5 V</text>
+  <polyline points="240,30 240.0,55.0" fill="none"/>
+  <polyline points="240.0,95.0 240,120" fill="none"/>
+  <polyline points="240.0,55.0 233.0,60.7 247.0,66.4 233.0,72.1 247.0,77.9 233.0,83.6 247.0,89.3 240.0,95.0" fill="none"/>
+  <text x="262.0" y="80.0" font-size="15" text-anchor="start" stroke="none" fill="#111">RC (load)</text>
+  <polyline points="240,120 240,140" fill="none"/>
+  <polyline points="215,145 215,185" fill="none"/>
+  <polyline points="215,155 240,140" fill="none"/>
+  <polyline points="215,175 240,190" fill="none"/>
+  <polygon points="240,190 230,180 226,188" fill="#111"/>
+  <polyline points="240,190 240,240" fill="none"/>
+  <polyline points="240,240 240,248" fill="none"/>
+  <polyline points="228,248 252,248" fill="none"/>
+  <polyline points="232,252 248,252" fill="none"/>
+  <polyline points="236,256 244,256" fill="none"/>
+  <polyline points="100,165 137.5,165.0" fill="none"/>
+  <polyline points="177.5,165.0 215,165" fill="none"/>
+  <polyline points="137.5,165.0 143.2,172.0 148.9,158.0 154.6,172.0 160.4,158.0 166.1,172.0 171.8,158.0 177.5,165.0" fill="none"/>
+  <text x="157.5" y="143.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">Rb</text>
+  <polyline points="60,165 100,165" fill="none"/>
+  <text x="55" y="170" font-size="13" text-anchor="end" stroke="none" fill="#111">GPIO</text>
+  <text x="250" y="170" font-size="13" text-anchor="start" stroke="none" fill="#111">Q (NPN)</text>
+</g>
+</svg>

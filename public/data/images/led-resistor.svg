@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(20,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="60,60 60.0,117.0" fill="none"/>
+  <polyline points="60.0,153.0 60,210" fill="none"/>
+  <circle cx="60.0" cy="135.0" r="18" fill="none"/>
+  <polyline points="55.0,127.0 65.0,127.0" fill="none"/>
+  <polyline points="60.0,122.0 60.0,132.0" fill="none"/>
+  <polyline points="55.0,143.0 65.0,143.0" fill="none"/>
+  <text x="32.0" y="140.0" font-size="15" text-anchor="end" stroke="none" fill="#111">12 V</text>
+  <polyline points="60,60 110,60" fill="none"/>
+  <polyline points="110,60 145.0,60.0" fill="none"/>
+  <polyline points="185.0,60.0 220,60" fill="none"/>
+  <polyline points="145.0,60.0 150.7,67.0 156.4,53.0 162.1,67.0 167.9,53.0 173.6,67.0 179.3,53.0 185.0,60.0" fill="none"/>
+  <text x="165.0" y="38.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">R</text>
+  <polyline points="220,60 220.0,125.0" fill="none"/>
+  <polyline points="220.0,145.0 220,210" fill="none"/>
+  <polygon points="210.0,125.0 230.0,125.0 220.0,145.0" fill="none"/>
+  <polyline points="210.0,145.0 230.0,145.0" fill="none"/>
+  <text x="242.0" y="140.0" font-size="15" text-anchor="start" stroke="none" fill="#111">LED  Vf = 3.0 V</text>
+  <polyline points="60,210 220,210" fill="none"/>
+  <polyline points="140,210 140,218" fill="none"/>
+  <polyline points="128,218 152,218" fill="none"/>
+  <polyline points="132,222 148,222" fill="none"/>
+  <polyline points="136,226 144,226" fill="none"/>
+</g>
+</svg>

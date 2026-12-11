@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 230" width="500" height="230" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(40,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="60,50 60.0,97.0" fill="none"/>
+  <polyline points="60.0,133.0 60,180" fill="none"/>
+  <circle cx="60.0" cy="115.0" r="18" fill="none"/>
+  <path d="M51.0,115.0 q4.5,-9 9,0 t9,0" fill="none"/>
+  <text x="32.0" y="120.0" font-size="15" text-anchor="end" stroke="none" fill="#111">120 Vrms</text>
+  <polyline points="60,50 170,50" fill="none"/>
+  <polyline points="60,180 170,180" fill="none"/>
+  <polyline points="170,50 170.0,95.0" fill="none"/>
+  <polyline points="170.0,135.0 170,180" fill="none"/>
+  <path d="M170.0,95.0 A5,5 0 0,1 170.0,105.0 A5,5 0 0,1 170.0,115.0 A5,5 0 0,1 170.0,125.0 A5,5 0 0,1 170.0,135.0" fill="none"/>
+  <polyline points="230,180 230.0,135.0" fill="none"/>
+  <polyline points="230.0,95.0 230,50" fill="none"/>
+  <path d="M230.0,135.0 A5,5 0 0,1 230.0,125.0 A5,5 0 0,1 230.0,115.0 A5,5 0 0,1 230.0,105.0 A5,5 0 0,1 230.0,95.0" fill="none"/>
+  <polyline points="193,60 193,170" fill="none"/>
+  <polyline points="207,60 207,170" fill="none"/>
+  <polyline points="230,50 370,50" fill="none"/>
+  <polyline points="230,180 370,180" fill="none"/>
+  <polyline points="370,50 370.0,95.0" fill="none"/>
+  <polyline points="370.0,135.0 370,180" fill="none"/>
+  <polyline points="370.0,95.0 363.0,100.7 377.0,106.4 363.0,112.1 377.0,117.9 363.0,123.6 377.0,129.3 370.0,135.0" fill="none"/>
+  <text x="392.0" y="120.0" font-size="15" text-anchor="start" stroke="none" fill="#111">1 Ω</text>
+  <text x="200" y="30" font-size="14" text-anchor="middle" stroke="none" fill="#111">N1 = 10  :  N2 = 1</text>
+  <text x="270" y="90" font-size="15" text-anchor="middle" stroke="none" fill="#111">+</text>
+  <text x="272" y="120" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">V2</text>
+  <text x="270" y="152" font-size="15" text-anchor="middle" stroke="none" fill="#111">−</text>
+</g>
+</svg>

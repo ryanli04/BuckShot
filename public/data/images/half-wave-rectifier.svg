@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 230" width="380" height="230" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="60,60 60.0,102.0" fill="none"/>
+  <polyline points="60.0,138.0 60,180" fill="none"/>
+  <circle cx="60.0" cy="120.0" r="18" fill="none"/>
+  <path d="M51.0,120.0 q4.5,-9 9,0 t9,0" fill="none"/>
+  <text x="32.0" y="125.0" font-size="15" text-anchor="end" stroke="none" fill="#111">vin</text>
+  <polyline points="60,60 100,60" fill="none"/>
+  <polyline points="100,60 140.0,60.0" fill="none"/>
+  <polyline points="160.0,60.0 200,60" fill="none"/>
+  <polygon points="140.0,70.0 140.0,50.0 160.0,60.0" fill="none"/>
+  <polyline points="160.0,70.0 160.0,50.0" fill="none"/>
+  <text x="150.0" y="38.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">D</text>
+  <polyline points="200,60 260,60" fill="none"/>
+  <polyline points="260,60 260.0,100.0" fill="none"/>
+  <polyline points="260.0,140.0 260,180" fill="none"/>
+  <polyline points="260.0,100.0 253.0,105.7 267.0,111.4 253.0,117.1 267.0,122.9 253.0,128.6 267.0,134.3 260.0,140.0" fill="none"/>
+  <text x="238.0" y="125.0" font-size="15" text-anchor="end" stroke="none" fill="#111">RL</text>
+  <polyline points="60,180 260,180" fill="none"/>
+  <text x="300" y="125" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">vout</text>
+  <polyline points="160,180 160,188" fill="none"/>
+  <polyline points="148,188 172,188" fill="none"/>
+  <polyline points="152,192 168,192" fill="none"/>
+  <polyline points="156,196 164,196" fill="none"/>
+</g>
+</svg>

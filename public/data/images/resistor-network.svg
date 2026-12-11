@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" width="440" height="260" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(20,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="50,60 50.0,117.0" fill="none"/>
+  <polyline points="50.0,153.0 50,210" fill="none"/>
+  <circle cx="50.0" cy="135.0" r="18" fill="none"/>
+  <polyline points="45.0,127.0 55.0,127.0" fill="none"/>
+  <polyline points="50.0,122.0 50.0,132.0" fill="none"/>
+  <polyline points="45.0,143.0 55.0,143.0" fill="none"/>
+  <text x="22.0" y="140.0" font-size="15" text-anchor="end" stroke="none" fill="#111">12 V</text>
+  <polyline points="50,60 90,60" fill="none"/>
+  <polyline points="90,60 120.0,60.0" fill="none"/>
+  <polyline points="160.0,60.0 190,60" fill="none"/>
+  <polyline points="120.0,60.0 125.7,67.0 131.4,53.0 137.1,67.0 142.9,53.0 148.6,67.0 154.3,53.0 160.0,60.0" fill="none"/>
+  <text x="140.0" y="38.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">R1 = 4 kΩ</text>
+  <polyline points="190,60 300,60" fill="none"/>
+  <polyline points="190,60 190.0,115.0" fill="none"/>
+  <polyline points="190.0,155.0 190,210" fill="none"/>
+  <polyline points="190.0,115.0 183.0,120.7 197.0,126.4 183.0,132.1 197.0,137.9 183.0,143.6 197.0,149.3 190.0,155.0" fill="none"/>
+  <text x="168.0" y="140.0" font-size="15" text-anchor="end" stroke="none" fill="#111">R2 = 6 kΩ</text>
+  <polyline points="300,60 300.0,115.0" fill="none"/>
+  <polyline points="300.0,155.0 300,210" fill="none"/>
+  <polyline points="300.0,115.0 293.0,120.7 307.0,126.4 293.0,132.1 307.0,137.9 293.0,143.6 307.0,149.3 300.0,155.0" fill="none"/>
+  <text x="322.0" y="140.0" font-size="15" text-anchor="start" stroke="none" fill="#111">R3 = 12 kΩ</text>
+  <polyline points="50,210 300,210" fill="none"/>
+  <circle cx="190" cy="60" r="3.2" fill="#111"/>
+  <circle cx="190" cy="210" r="3.2" fill="#111"/>
+  <text x="240" y="140" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">Vx</text>
+</g>
+</svg>

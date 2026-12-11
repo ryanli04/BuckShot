@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <text x="40" y="45" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">TJ</text>
+  <polyline points="40,60 40,100 80,100" fill="none"/>
+  <polyline points="80,100 110.0,100.0" fill="none"/>
+  <polyline points="150.0,100.0 180,100" fill="none"/>
+  <polyline points="110.0,100.0 115.7,107.0 121.4,93.0 127.1,107.0 132.9,93.0 138.6,107.0 144.3,93.0 150.0,100.0" fill="none"/>
+  <text x="130.0" y="78.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">θJC</text>
+  <polyline points="180,100 215.0,100.0" fill="none"/>
+  <polyline points="255.0,100.0 290,100" fill="none"/>
+  <polyline points="215.0,100.0 220.7,107.0 226.4,93.0 232.1,107.0 237.9,93.0 243.6,107.0 249.3,93.0 255.0,100.0" fill="none"/>
+  <text x="235.0" y="78.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">θCS (pad)</text>
+  <polyline points="290,100 325.0,100.0" fill="none"/>
+  <polyline points="365.0,100.0 400,100" fill="none"/>
+  <polyline points="325.0,100.0 330.7,107.0 336.4,93.0 342.1,107.0 347.9,93.0 353.6,107.0 359.3,93.0 365.0,100.0" fill="none"/>
+  <text x="345.0" y="78.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">θSA (heatsink)</text>
+  <polyline points="400,100 440,100" fill="none"/>
+  <circle cx="180" cy="100" r="3.2" fill="#111"/>
+  <text x="180" y="140" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">TC</text>
+  <circle cx="290" cy="100" r="3.2" fill="#111"/>
+  <text x="290" y="140" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">TS</text>
+  <text x="470" y="105" font-size="15" text-anchor="start" stroke="none" fill="#111" font-style="italic">TA</text>
+  <rect x="10" y="150" width="120" height="36" rx="4" fill="none"/>
+  <text x="70.0" y="173.0" font-size="14" text-anchor="middle" stroke="none" fill="#111">P (W) = heat flow</text>
+  <text x="280" y="180" font-size="13" text-anchor="middle" stroke="none" fill="#111">ΔT = P × Σθ   (like V = I × R)</text>
+</g>
+</svg>

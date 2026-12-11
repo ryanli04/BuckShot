@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" width="460" height="280" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="40,60 130,60" fill="none"/>
+  <text x="40" y="50" font-size="13" text-anchor="start" stroke="none" fill="#111">+VBUS</text>
+  <polyline points="130,60 170.0,60.0" fill="none"/>
+  <polyline points="210.0,60.0 250,60" fill="none"/>
+  <polyline points="170.0,60.0 175.7,67.0 181.4,53.0 187.1,67.0 192.9,53.0 198.6,67.0 204.3,53.0 210.0,60.0" fill="none"/>
+  <text x="190.0" y="38.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">Rshunt</text>
+  <polyline points="250,60 360,60" fill="none"/>
+  <polyline points="360,60 360.0,120.0" fill="none"/>
+  <polyline points="360.0,160.0 360,220" fill="none"/>
+  <polyline points="360.0,120.0 353.0,125.7 367.0,131.4 353.0,137.1 367.0,142.9 353.0,148.6 367.0,154.3 360.0,160.0" fill="none"/>
+  <text x="382.0" y="145.0" font-size="15" text-anchor="start" stroke="none" fill="#111">Load</text>
+  <polyline points="360,220 360,228" fill="none"/>
+  <polyline points="348,228 372,228" fill="none"/>
+  <polyline points="352,232 368,232" fill="none"/>
+  <polyline points="356,236 364,236" fill="none"/>
+  <circle cx="150" cy="60" r="3.2" fill="#111"/>
+  <circle cx="230" cy="60" r="3.2" fill="#111"/>
+  <polyline points="150,60 150,140 170,140" fill="none"/>
+  <polyline points="230,60 230,120 210,120 210,140" fill="none"/>
+  <rect x="140" y="140" width="100" height="60" rx="4" fill="none"/>
+  <text x="190.0" y="166.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">Current-</text>
+  <text x="190.0" y="183.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">sense amp</text>
+  <polyline points="240,170 280,170" fill="none"/>
+  <text x="284" y="174" font-size="11" text-anchor="start" stroke="none" fill="#111">Vout → ADC</text>
+  <text x="190" y="105" font-size="11" text-anchor="middle" stroke="none" fill="#111">Kelvin</text>
+</g>
+</svg>

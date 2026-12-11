@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 300" width="470" height="300" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(10,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="50,100 50.0,132.0" fill="none"/>
+  <polyline points="50.0,168.0 50,200" fill="none"/>
+  <circle cx="50.0" cy="150.0" r="18" fill="none"/>
+  <path d="M41.0,150.0 q4.5,-9 9,0 t9,0" fill="none"/>
+  <text x="22.0" y="155.0" font-size="15" text-anchor="end" stroke="none" fill="#111">vin</text>
+  <polyline points="50,100 50,60 120,60 120,150 150,150" fill="none"/>
+  <polyline points="50,200 50,270 280,270 280,150 250,150" fill="none"/>
+  <polyline points="150,150 170.14357068821369,113.74157276121538" fill="none"/>
+  <polyline points="179.85642931178631,96.25842723878462 200,60" fill="none"/>
+  <polygon points="178.88514344942905,118.5980020730017 161.40199792699832,108.88514344942907 179.85642931178631,96.25842723878463" fill="none"/>
+  <polyline points="188.59800207300168,101.11485655057095 171.11485655057095,91.40199792699832" fill="none"/>
+  <polyline points="250,150 229.85642931178631,113.74157276121538" fill="none"/>
+  <polyline points="220.14357068821369,96.25842723878462 200,60" fill="none"/>
+  <polygon points="238.59800207300168,108.88514344942907 221.11485655057095,118.5980020730017 220.14357068821369,96.25842723878463" fill="none"/>
+  <polyline points="228.88514344942905,91.40199792699832 211.40199792699832,101.11485655057095" fill="none"/>
+  <polyline points="200,240 179.85642931178631,203.74157276121537" fill="none"/>
+  <polyline points="170.14357068821369,186.25842723878463 150,150" fill="none"/>
+  <polygon points="188.59800207300168,198.88514344942905 171.11485655057095,208.59800207300168 170.14357068821369,186.2584272387846" fill="none"/>
+  <polyline points="178.88514344942905,181.4019979269983 161.40199792699832,191.11485655057092" fill="none"/>
+  <polyline points="200,240 220.14357068821369,203.74157276121537" fill="none"/>
+  <polyline points="229.85642931178631,186.25842723878463 250,150" fill="none"/>
+  <polygon points="228.88514344942905,208.59800207300168 211.40199792699832,198.88514344942905 229.85642931178631,186.2584272387846" fill="none"/>
+  <polyline points="238.59800207300168,191.11485655057092 221.11485655057095,181.4019979269983" fill="none"/>
+  <polyline points="200,60 200,30 380,30 380,110" fill="none"/>
+  <polyline points="380,110 380.0,135.0" fill="none"/>
+  <polyline points="380.0,175.0 380,200" fill="none"/>
+  <polyline points="380.0,135.0 373.0,140.7 387.0,146.4 373.0,152.1 387.0,157.9 373.0,163.6 387.0,169.3 380.0,175.0" fill="none"/>
+  <text x="358.0" y="160.0" font-size="15" text-anchor="end" stroke="none" fill="#111">RL</text>
+  <polyline points="380,200 380,290 200,290 200,240" fill="none"/>
+  <text x="415" y="160" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">vout</text>
+  <text x="370" y="50" font-size="14" text-anchor="middle" stroke="none" fill="#111">+</text>
+</g>
+</svg>

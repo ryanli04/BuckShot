@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 253" width="440" height="253" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+  <line x1="64" y1="14" x2="64" y2="69" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,10 60,19 68,19" fill="#444"/>
+  <line x1="64" y1="54.9375" x2="356" y2="54.9375" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,54.9375 352,50.9375 352,58.9375" fill="#444"/>
+  <text x="350" y="69.9375" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="35.5" font-size="14" text-anchor="end" fill="#111" font-style="italic">CS</text>
+  <text x="60" y="58.9375" font-size="10" text-anchor="end" fill="#666">0</text>
+  <polyline points="64.0,28.1 78.2,28.1 78.2,54.9 333.8,54.9 333.8,28.1 348.0,28.1" fill="none" stroke="#888" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="64" y1="91" x2="64" y2="146" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,87 60,96 68,96" fill="#444"/>
+  <line x1="64" y1="131.9375" x2="356" y2="131.9375" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,131.9375 352,127.9375 352,135.9375" fill="#444"/>
+  <text x="350" y="146.9375" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="112.5" font-size="14" text-anchor="end" fill="#111" font-style="italic">SCLK</text>
+  <text x="60" y="135.9375" font-size="10" text-anchor="end" fill="#666">0</text>
+  <polyline points="64.0,131.9 92.4,131.9 92.4,105.1 120.8,105.1 120.8,131.9 149.2,131.9 149.2,105.1 177.6,105.1 177.6,131.9 206.0,131.9 206.0,105.1 234.4,105.1 234.4,131.9 262.8,131.9 262.8,105.1 291.2,105.1 291.2,131.9 319.6,131.9" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="64" y1="168" x2="64" y2="223" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,164 60,173 68,173" fill="#444"/>
+  <line x1="64" y1="208.9375" x2="356" y2="208.9375" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,208.9375 352,204.9375 352,212.9375" fill="#444"/>
+  <text x="350" y="223.9375" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="189.5" font-size="14" text-anchor="end" fill="#111" font-style="italic">MOSI</text>
+  <text x="60" y="212.9375" font-size="10" text-anchor="end" fill="#666">0</text>
+  <polyline points="64.0,195.5 83.9,195.5 86.7,182.1 143.5,182.1 146.4,208.9 200.3,208.9 203.2,182.1 257.1,182.1 260.0,208.9 313.9,208.9 319.6,195.5 348.0,195.5" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="106.6" y="213.0" font-size="11" fill="#333">sampled on ↑ edges</text>
+</svg>
