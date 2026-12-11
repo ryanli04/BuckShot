@@ -12,7 +12,6 @@ export default function About() {
       <p>
         Buckshot is a personal practice game for electrical engineering interviews, focused on <b>power electronics</b> and{' '}
         <b>PCB design</b>, aimed at intern and new-grad hardware <b>systems integration and validation</b> roles at places like Apple and Tesla.
-        It was inspired by <a href="https://geargrill.app/" target="_blank" rel="noreferrer">GearGrill</a>, which does the same for mechanical engineering.
       </p>
       <h2>How to use it</h2>
       <ul>
