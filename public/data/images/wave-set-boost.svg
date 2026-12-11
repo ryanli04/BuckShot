@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 422" width="440" height="422" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+  <line x1="64" y1="14" x2="64" y2="92" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,10 60,19 68,19" fill="#444"/>
+  <line x1="64" y1="77.2" x2="356" y2="77.2" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,77.2 352,73.2 352,81.2" fill="#444"/>
+  <text x="350" y="92.2" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="47.0" font-size="14" text-anchor="end" fill="#111" font-style="italic">gate</text>
+  <text x="60" y="81.2" font-size="10" text-anchor="end" fill="#666">0</text>
+  <polyline points="64.0,77.2 64.0,33.2 120.8,33.2 120.8,77.2 206.0,77.2 206.0,77.2 206.0,33.2 262.8,33.2 262.8,77.2 348.0,77.2" fill="none" stroke="#888" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="64" y1="114" x2="64" y2="192" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,110 60,119 68,119" fill="#444"/>
+  <line x1="64" y1="177.2" x2="356" y2="177.2" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,177.2 352,173.2 352,181.2" fill="#444"/>
+  <text x="350" y="192.2" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="147.0" font-size="14" text-anchor="end" fill="#111" font-style="italic">v<tspan dy="4" font-size="10">DS</tspan></text>
+  <text x="60" y="181.2" font-size="10" text-anchor="end" fill="#666">0</text>
+  <line x1="64" y1="133.2" x2="360" y2="133.2" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="368" y="137.2" font-size="11" text-anchor="start" fill="#555">V<tspan dy="4" font-size="8">out</tspan><tspan dy="-4"> + V</tspan><tspan dy="4" font-size="8">F</tspan></text>
+  <line x1="64" y1="150.8" x2="360" y2="150.8" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="368" y="154.8" font-size="11" text-anchor="start" fill="#555">V<tspan dy="4" font-size="8">in</tspan></text>
+  <polyline points="64.0,133.2 64.0,177.2 120.8,177.2 120.8,133.2 206.0,133.2 206.0,133.2 206.0,177.2 262.8,177.2 262.8,133.2 348.0,133.2" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="64" y1="214" x2="64" y2="292" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,210 60,219 68,219" fill="#444"/>
+  <line x1="64" y1="276.57142857142856" x2="356" y2="276.57142857142856" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,276.57142857142856 352,272.57142857142856 352,280.57142857142856" fill="#444"/>
+  <text x="350" y="291.57142857142856" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="247.0" font-size="14" text-anchor="end" fill="#111" font-style="italic">i<tspan dy="4" font-size="10">L</tspan></text>
+  <text x="60" y="280.57142857142856" font-size="10" text-anchor="end" fill="#666">0</text>
+  <line x1="64" y1="238.85714285714286" x2="360" y2="238.85714285714286" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="368" y="242.85714285714286" font-size="11" text-anchor="start" fill="#555">I<tspan dy="4" font-size="8">in</tspan></text>
+  <polyline points="64.0,248.3 120.8,229.4 206.0,248.3 206.0,248.3 262.8,229.4 348.0,248.3" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="64" y1="314" x2="64" y2="392" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,310 60,319 68,319" fill="#444"/>
+  <line x1="64" y1="376.57142857142856" x2="356" y2="376.57142857142856" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,376.57142857142856 352,372.57142857142856 352,380.57142857142856" fill="#444"/>
+  <text x="350" y="391.57142857142856" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="347.0" font-size="14" text-anchor="end" fill="#111" font-style="italic">v<tspan dy="4" font-size="10">out</tspan></text>
+  <text x="60" y="380.57142857142856" font-size="10" text-anchor="end" fill="#666">0</text>
+  <line x1="64" y1="348.2857142857143" x2="360" y2="348.2857142857143" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="368" y="352.2857142857143" font-size="11" text-anchor="start" fill="#555">V<tspan dy="4" font-size="8">in</tspan></text>
+  <polyline points="64.0,329.4 348.0,329.4" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 222" width="440" height="222" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+  <line x1="64" y1="14" x2="64" y2="92" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,10 60,19 68,19" fill="#444"/>
+  <line x1="64" y1="77.2" x2="356" y2="77.2" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,77.2 352,73.2 352,81.2" fill="#444"/>
+  <text x="350" y="92.2" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="47.0" font-size="14" text-anchor="end" fill="#111" font-style="italic">gate</text>
+  <text x="60" y="81.2" font-size="10" text-anchor="end" fill="#666">0</text>
+  <polyline points="64.0,77.2 64.0,33.2 120.8,33.2 120.8,77.2 206.0,77.2 206.0,77.2 206.0,33.2 262.8,33.2 262.8,77.2 348.0,77.2" fill="none" stroke="#888" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="64" y1="114" x2="64" y2="192" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,110 60,119 68,119" fill="#444"/>
+  <line x1="64" y1="176.57142857142858" x2="356" y2="176.57142857142858" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,176.57142857142858 352,172.57142857142858 352,180.57142857142858" fill="#444"/>
+  <text x="350" y="191.57142857142858" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="147.0" font-size="14" text-anchor="end" fill="#111" font-style="italic">i</text>
+  <text x="60" y="180.57142857142858" font-size="10" text-anchor="end" fill="#666">0</text>
+  <polyline points="64.0,157.7 120.8,129.4 206.0,157.7 206.0,157.7 262.8,129.4 348.0,157.7" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

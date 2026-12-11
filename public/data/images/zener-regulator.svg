@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 250" width="370" height="250" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(10,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="60,60 60.0,112.0" fill="none"/>
+  <polyline points="60.0,148.0 60,200" fill="none"/>
+  <circle cx="60.0" cy="130.0" r="18" fill="none"/>
+  <polyline points="55.0,122.0 65.0,122.0" fill="none"/>
+  <polyline points="60.0,117.0 60.0,127.0" fill="none"/>
+  <polyline points="55.0,138.0 65.0,138.0" fill="none"/>
+  <text x="32.0" y="135.0" font-size="15" text-anchor="end" stroke="none" fill="#111">12 V</text>
+  <polyline points="60,60 100,60" fill="none"/>
+  <polyline points="100,60 130.0,60.0" fill="none"/>
+  <polyline points="170.0,60.0 200,60" fill="none"/>
+  <polyline points="130.0,60.0 135.7,67.0 141.4,53.0 147.1,67.0 152.9,53.0 158.6,67.0 164.3,53.0 170.0,60.0" fill="none"/>
+  <text x="150.0" y="38.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">Rs</text>
+  <polyline points="200,60 280,60" fill="none"/>
+  <polyline points="200,200 200.0,140.0" fill="none"/>
+  <polyline points="200.0,120.0 200,60" fill="none"/>
+  <polygon points="210.0,140.0 190.0,140.0 200.0,120.0" fill="none"/>
+  <polyline points="210.0,120.0 190.0,120.0" fill="none"/>
+  <text x="178.0" y="135.0" font-size="15" text-anchor="end" stroke="none" fill="#111">Dz 5.1 V</text>
+  <polyline points="280,60 280.0,110.0" fill="none"/>
+  <polyline points="280.0,150.0 280,200" fill="none"/>
+  <polyline points="280.0,110.0 273.0,115.7 287.0,121.4 273.0,127.1 287.0,132.9 273.0,138.6 287.0,144.3 280.0,150.0" fill="none"/>
+  <text x="258.0" y="135.0" font-size="15" text-anchor="end" stroke="none" fill="#111">RL</text>
+  <polyline points="60,200 280,200" fill="none"/>
+  <circle cx="200" cy="60" r="3.2" fill="#111"/>
+  <circle cx="200" cy="200" r="3.2" fill="#111"/>
+  <text x="310" y="135" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">vout</text>
+</g>
+</svg>
