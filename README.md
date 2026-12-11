@@ -1,6 +1,6 @@
 # Buckshot
 
-A personal, single-player interview prep game for electrical engineering: power electronics, PCB design, and hardware systems integration and validation. Inspired by [GearGrill](https://geargrill.app/).
+A personal, single-player interview prep game for electrical engineering: power electronics, PCB design, and hardware systems integration and validation.
 
 - **Classic**: 5, 10 or 20 questions, scored with a speed bonus and a combo multiplier.
 - **Endless**: 3 lives, difficulty ramps up.
