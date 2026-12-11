@@ -1,0 +1,404 @@
+[
+  {
+    "id": 114,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "You add a second temperature sensor with the same part number to an existing I2C bus. Reads now return corrupted values. What's the most likely cause?",
+    "image": "i2c-bus.svg",
+    "choices": [
+      "The bus needs 120 Ω termination",
+      "The pull-ups are now too strong",
+      "The clock is too slow for two devices",
+      "Both parts answer the same 7-bit address and drive the bus at the same time; strap a different address pin, use a variant, or add an I2C mux"
+    ],
+    "answerIndex": 3,
+    "explanation": "Identical parts default to identical addresses. Many offer an ADDR pin; otherwise use a part variant, an I2C multiplexer, or a second bus.",
+    "source": "original",
+    "sourceId": "dig-001"
+  },
+  {
+    "id": 115,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "An I2C bus has 10 kΩ pull-ups and 150 pF of bus capacitance. Using t_r = 0.8473·R·C (30%→70%), what is the rise time, in µs?",
+    "image": "wave-i2c-sharkfin.svg",
+    "answer": 1.27095,
+    "tolerance": 0.03,
+    "units": "µs",
+    "explanation": "t_r = 0.8473 × 10 kΩ × 150 pF ≈ 1.27 µs. That's over the 1 µs Standard-mode limit and far over Fast-mode's 300 ns, which shows up on a scope as slow 'shark-fin' edges. Use stronger pull-ups or cut capacitance.",
+    "source": "original",
+    "sourceId": "dig-002"
+  },
+  {
+    "id": 116,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A logic analyzer shows SCL held low for 2 ms after an ACK, even though the controller tried to release it. What's going on?",
+    "image": "wave-i2c-stuck.svg",
+    "choices": [
+      "The bus is in SPI mode",
+      "A target is clock stretching: holding SCL low until it is ready (e.g. finishing an internal write or conversion)",
+      "The controller has crashed",
+      "The pull-up resistor has failed open"
+    ],
+    "answerIndex": 1,
+    "explanation": "SCL is open-drain, so any device can hold it low. The controller must wait until SCL actually goes high. Controllers or bridges that don't support stretching will misread the transaction.",
+    "source": "original",
+    "sourceId": "dig-003"
+  },
+  {
+    "id": 117,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C vs SPI",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What would go wrong if one I2C device drove SDA with a push-pull output?",
+    "choices": [
+      "Only the clock would be affected",
+      "The bus would need fewer pull-ups but work the same",
+      "When another device pulls the line low while it drives high, the outputs fight (shorting the rail through two drivers) and arbitration/ACK no longer work",
+      "Nothing; it would just be faster"
+    ],
+    "answerIndex": 2,
+    "explanation": "I2C depends on wired-AND: any device can pull low and nobody drives high, so there's no contention. That's also what makes ACKs, clock stretching and multi-controller arbitration possible. SPI avoids the issue by giving each line a single driver.",
+    "source": "original",
+    "sourceId": "dig-004"
+  },
+  {
+    "id": 118,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C vs SPI",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "Six SPI peripherals share one bus with an individual chip select each. How many MCU pins does that take?",
+    "answer": 9,
+    "tolerance": "±0.5",
+    "units": "pins",
+    "explanation": "SCLK, MOSI (COPI) and MISO (CIPO) are shared: 3 pins, plus one CS per device: 6. Total 9.",
+    "source": "original",
+    "sourceId": "dig-005"
+  },
+  {
+    "id": 119,
+    "topic": "digital-interfaces",
+    "subtopic": "SPI modes",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A sensor's datasheet says: 'SCLK idles low; data is sampled on the falling edge.' Which SPI mode is that?",
+    "choices": [
+      "Mode 1 (CPOL = 0, CPHA = 1)",
+      "Mode 3 (CPOL = 1, CPHA = 1)",
+      "Mode 0 (CPOL = 0, CPHA = 0)",
+      "Mode 2 (CPOL = 1, CPHA = 0)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Idle low means CPOL = 0, so the first edge is rising and the second is falling. Sampling on the second edge means CPHA = 1: Mode 1.",
+    "source": "original",
+    "sourceId": "dig-006"
+  },
+  {
+    "id": 120,
+    "topic": "digital-interfaces",
+    "subtopic": "UART",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A UART runs at 115200 baud, 8N1. What is the maximum payload throughput, in bytes per second?",
+    "image": "plot-uart-frame.svg",
+    "answer": 11520,
+    "tolerance": 0.03,
+    "units": "bytes/s",
+    "explanation": "Each byte costs 10 bit times (1 start, 8 data, 1 stop), so 115200 / 10 = 11520 bytes/s. The start bit's falling edge is what lets the receiver resynchronize each byte without a clock line.",
+    "source": "original",
+    "sourceId": "dig-007"
+  },
+  {
+    "id": 255,
+    "topic": "digital-interfaces",
+    "subtopic": "Interface choice",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Comparing I2C, SPI and UART, which statement is correct?",
+    "choices": [
+      "I2C is the fastest",
+      "SPI supports addressing in the protocol",
+      "UART requires a clock line",
+      "SPI is fastest (tens of MHz, full duplex, more pins); I2C uses 2 wires with addressing (slower, half duplex); UART is asynchronous point-to-point"
+    ],
+    "answerIndex": 3,
+    "explanation": "Selection depends on speed, pin count, distance, device count, and what peripherals support. Asked by many hiring managers (r/AskEngineers).",
+    "source": "web",
+    "sourceId": "dig-008"
+  },
+  {
+    "id": 256,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C pull-up",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "An I2C bus has 200 pF of capacitance and needs a rise time (30% to 70%) ≤ 300 ns. What's the maximum pull-up resistance, in kΩ?",
+    "image": "i2c-bus.svg",
+    "answer": 1.770329,
+    "tolerance": 0.03,
+    "units": "kΩ",
+    "explanation": "tr = 0.8473·Rp·Cb (from the I2C spec), so Rp(max) = 300 ns/(0.8473 × 200 pF) ≈ 1.77 kΩ. The minimum Rp is set by the 3 mA sink at VOL = 0.4 V: (3.3 − 0.4)/3 mA ≈ 967 Ω.",
+    "source": "web",
+    "sourceId": "dig-009"
+  },
+  {
+    "id": 257,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In an I2C transaction, what signals a START condition?",
+    "image": "i2c-bus.svg",
+    "choices": [
+      "Both lines go low simultaneously",
+      "A falling edge on SCL",
+      "SDA goes low while SCL is high",
+      "SCL goes low while SDA is high"
+    ],
+    "answerIndex": 2,
+    "explanation": "Data normally changes only while SCL is low. SDA transitions while SCL is high are reserved for START (falling) and STOP (rising).",
+    "source": "original",
+    "sourceId": "dig-010"
+  },
+  {
+    "id": 258,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "An I2C target doesn't ACK its address. Which is NOT a likely cause?",
+    "choices": [
+      "Target unpowered or held in reset",
+      "The SPI clock polarity is wrong",
+      "Missing pull-ups or SDA/SCL swapped",
+      "Wrong address (7-bit vs 8-bit shifted confusion)"
+    ],
+    "answerIndex": 1,
+    "explanation": "A classic gotcha: datasheets list addresses as 8-bit (including R/W) while libraries want 7-bit. Scope the bus to see the 9th-clock ACK.",
+    "source": "original",
+    "sourceId": "dig-011"
+  },
+  {
+    "id": 259,
+    "topic": "digital-interfaces",
+    "subtopic": "UART",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A UART link at 115200 baud spits out garbage characters. Most likely cause?",
+    "choices": [
+      "Too much bus capacitance",
+      "Missing pull-up resistors",
+      "Baud rate mismatch or wrong clock source (e.g. inaccurate internal RC oscillator), or mismatched frame format",
+      "Wrong SPI mode"
+    ],
+    "answerIndex": 2,
+    "explanation": "Measure the bit width with a scope (8.68 µs at 115200). Also check voltage levels (3.3 V vs RS-232 ±12 V), TX/RX swapped, and common ground.",
+    "source": "original",
+    "sourceId": "dig-012"
+  },
+  {
+    "id": 260,
+    "topic": "digital-interfaces",
+    "subtopic": "CAN",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why is CAN used in vehicles?",
+    "choices": [
+      "It needs no termination",
+      "It's single-ended for simplicity",
+      "Differential, multi-drop, robust to noise, with priority-based non-destructive arbitration and built-in error handling",
+      "It's the fastest serial bus"
+    ],
+    "answerIndex": 2,
+    "explanation": "120 Ω termination at each end (60 Ω total measured across CANH and CANL). CAN FD adds a faster data phase. It appears in the Apple Integration posting, and in Tesla vehicles generally.",
+    "source": "web",
+    "sourceId": "dig-013"
+  },
+  {
+    "id": 261,
+    "topic": "digital-interfaces",
+    "subtopic": "Logic levels",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Can a 3.3 V CMOS output reliably drive a 5 V CMOS input (VIH = 0.7·VDD)?",
+    "choices": [
+      "Yes, if the clock is slow",
+      "No: VIH = 3.5 V > 3.3 V. Use a level shifter or a 5 V part with TTL-compatible inputs (VIH ≈ 2 V)",
+      "Yes, always",
+      "Only with a pull-down"
+    ],
+    "answerIndex": 1,
+    "explanation": "Check VOH(min) against VIH(min) and VOL(max) against VIL(max) for noise margins. The reverse direction (5 V into 3.3 V) risks overstressing the input unless it's 5 V-tolerant.",
+    "source": "original",
+    "sourceId": "dig-014"
+  },
+  {
+    "id": 262,
+    "topic": "digital-interfaces",
+    "subtopic": "High-speed interfaces",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "USB 2.0 HS, PCIe, and DDR all appear in Apple's postings. What do they have in common for hardware design?",
+    "choices": [
+      "Controlled-impedance routing, tight length/skew matching, solid reference planes, and SI validation (eye diagrams, compliance tests)",
+      "They need pull-up resistors",
+      "They run at under 1 MHz",
+      "They're all single-ended"
+    ],
+    "answerIndex": 0,
+    "explanation": "Each has compliance specs. Validation engineers run eye or mask tests, jitter, and margining. DDR is single-ended data with differential strobes and clocks; PCIe and USB are differential.",
+    "source": "web",
+    "sourceId": "dig-015"
+  },
+  {
+    "id": 313,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C signal integrity",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The I2C bus shown has been extended with a long ribbon cable while keeping weak (tens of kΩ) pull-ups. Which SCL trace are you likely to capture?",
+    "image": "i2c-bus.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-i2c-sharkfin.svg",
+      "wave-i2c-clean.svg",
+      "wave-i2c-stuck.svg",
+      "wave-i2c-ringing.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "Devices pull the line low actively, so falling edges stay sharp, but the line only rises as the pull-up charges the cable's capacitance: a slow exponential edge that may not reach V_IH in time. Lower-value pull-ups or less capacitance fix it.",
+    "source": "original",
+    "sourceId": "dig-016"
+  },
+  {
+    "id": 358,
+    "topic": "digital-interfaces",
+    "subtopic": "UART",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The plot shows one UART frame (idle high, 1 start bit, 8 data bits LSB first, 1 stop bit). What byte value (decimal) is being sent?",
+    "image": "plot-uart-frame.svg",
+    "answer": 77,
+    "tolerance": "±0.5",
+    "units": "",
+    "explanation": "After the low start bit, the data bits in time order are 1,0,1,1,0,0,1,0. LSB first, that's b0 = 1, b2 = 1, b3 = 1, b6 = 1, so 1 + 4 + 8 + 64 = 77 = 0x4D (ASCII 'M').",
+    "source": "original",
+    "sourceId": "dig-017"
+  },
+  {
+    "id": 359,
+    "topic": "digital-interfaces",
+    "subtopic": "I2C",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What I2C bus condition does the plot show?",
+    "image": "plot-i2c-start.svg",
+    "choices": [
+      "STOP condition",
+      "An ACK bit",
+      "START condition: SDA falls while SCL is high",
+      "Clock stretching"
+    ],
+    "answerIndex": 2,
+    "explanation": "SDA is only allowed to change while SCL is low during data. A falling SDA with SCL high is START; a rising SDA with SCL high is STOP.",
+    "source": "original",
+    "sourceId": "dig-018"
+  },
+  {
+    "id": 360,
+    "topic": "digital-interfaces",
+    "subtopic": "SPI modes",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The plot shows an SPI transfer where SCLK idles low and data is sampled on rising edges. Which SPI mode is it?",
+    "image": "plot-spi-mode0.svg",
+    "choices": [
+      "Mode 0 (CPOL = 0, CPHA = 0)",
+      "Mode 1 (CPOL = 0, CPHA = 1)",
+      "Mode 2 (CPOL = 1, CPHA = 0)",
+      "Mode 3 (CPOL = 1, CPHA = 1)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Idle low means CPOL = 0. The first (leading) edge from idle-low is rising, and sampling on the leading edge means CPHA = 0. Mode 0 is the most common default.",
+    "source": "original",
+    "sourceId": "dig-019"
+  },
+  {
+    "id": 373,
+    "topic": "digital-interfaces",
+    "subtopic": "DDR",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "What is the peak bandwidth of a DDR4-3200 channel with a 64-bit data bus?",
+    "answer": 25.6,
+    "tolerance": 0.03,
+    "units": "GB/s",
+    "explanation": "DDR4-3200 transfers 3200 MT/s. A 64-bit bus moves 8 bytes per transfer, so peak = 3200e6 × 8 = 25.6 GB/s. The 3200 is transfers per second; the clock is 1600 MHz because data moves on both edges.",
+    "source": "original",
+    "sourceId": "dig-020"
+  },
+  {
+    "id": 374,
+    "topic": "digital-interfaces",
+    "subtopic": "PCIe",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "PCIe Gen3 runs at 8 GT/s per lane. What is the unit interval (one bit time)?",
+    "answer": 125,
+    "tolerance": 0.03,
+    "units": "ps",
+    "explanation": "UI = 1 / 8e9 = 125 ps. Eye width and jitter budgets are usually quoted as a fraction of the UI.",
+    "source": "original",
+    "sourceId": "dig-021"
+  },
+  {
+    "id": 375,
+    "topic": "digital-interfaces",
+    "subtopic": "DDR",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "During SoC bring-up, DRAM training passes on most boards but fails on a few. Which is the most useful first step?",
+    "choices": [
+      "Disable training and use default timings",
+      "Compare the training results (read/write delay and Vref margins) per byte lane on good and failing boards",
+      "Replace the SoC on every failing board",
+      "Lower the core voltage until it passes"
+    ],
+    "answerIndex": 1,
+    "explanation": "Per-lane training logs show whether one byte lane or one signal group has a narrow or shifted window, which points at layout, a solder joint, a DRAM part, or a VREF/termination problem. Changing voltages or skipping training hides the problem without explaining it.",
+    "source": "original",
+    "sourceId": "dig-022"
+  },
+  {
+    "id": 376,
+    "topic": "digital-interfaces",
+    "subtopic": "Standards",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What are the nominal differential impedances usually specified for USB and PCIe traces?",
+    "choices": [
+      "Both 50 Ω single-ended only",
+      "USB 120 Ω, PCIe 60 Ω",
+      "There is no impedance spec for either",
+      "USB ≈ 90 Ω, PCIe ≈ 85 Ω (100 Ω also common for PCIe)"
+    ],
+    "answerIndex": 3,
+    "explanation": "USB 2.0/3.x specifies 90 Ω differential. PCIe specifies 85 Ω differential (many boards route 100 Ω within the tolerance). CAN is the 120 Ω one.",
+    "source": "original",
+    "sourceId": "dig-023"
+  }
+]

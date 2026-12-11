@@ -1,0 +1,563 @@
+[
+  {
+    "id": 8,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Non-inverting amplifier",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "In the op-amp circuit shown, Vin = 1 V, Rf = 9 kΩ and Rg = 1 kΩ. Assuming an ideal op-amp, what is Vo?",
+    "image": "opamp-noninv-9k-1k.svg",
+    "answer": 10,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "Ideal rules: V− = V+ = Vin and no current enters the inputs. The current through Rg is Vin/Rg = 1 mA, and all of it flows through Rf too, so Vo = I·(Rf + Rg) = 1 mA × 10 kΩ = 10 V. Equivalent formula: Vo = Vin(1 + Rf/Rg).",
+    "source": "user-pdf",
+    "sourceId": "opamp-001"
+  },
+  {
+    "id": 9,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Ideal op-amp rules",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "In the non-inverting amplifier, why is the current through Rf exactly equal to the current through Rg?",
+    "image": "opamp-noninv-9k-1k.svg",
+    "choices": [
+      "An ideal op-amp input draws no current, so nothing leaves the feedback node into the inverting input",
+      "The output is a current source",
+      "Rf and Rg always have equal values",
+      "V+ is tied to ground"
+    ],
+    "answerIndex": 0,
+    "explanation": "Ideal op-amp inputs have infinite impedance (I+ = I− = 0). With no current entering the inverting pin, KCL at that node forces I(Rf) = I(Rg). Combined with V− = V+, that's all you need to solve the circuit.",
+    "source": "user-pdf",
+    "sourceId": "opamp-002"
+  },
+  {
+    "id": 19,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Voltage follower",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why add an op-amp voltage follower between a voltage divider and an ADC input?",
+    "image": "divider-buffer-daq.svg",
+    "choices": [
+      "It doubles the voltage so the ADC uses more of its range",
+      "It converts the voltage into a current",
+      "It presents a very high input impedance to the divider and a low output impedance to the ADC, so the ADC doesn't load the divider",
+      "It removes the need for a ground connection"
+    ],
+    "answerIndex": 2,
+    "explanation": "A follower has unity gain, (near) infinite input impedance and low output impedance. The divider ratio stays exact, and the ADC's sampling-capacitor kickback and input resistance are driven by the op-amp instead of the divider.",
+    "source": "user-pdf",
+    "sourceId": "opamp-003"
+  },
+  {
+    "id": 43,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Instrumentation amplifier",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is the main advantage of an instrumentation amplifier over a single op-amp difference amplifier?",
+    "image": "difference-amp.svg",
+    "choices": [
+      "Very high input impedance on both inputs and high CMRR, with gain set by a single resistor",
+      "It has an inverting gain only",
+      "It works only with AC signals",
+      "It needs no power supply"
+    ],
+    "answerIndex": 0,
+    "explanation": "A 3-op-amp INA buffers both inputs (so source impedance doesn't unbalance it), sets gain with one RG, and has high CMRR. A plain 4-resistor difference amp loads the source and its CMRR depends on resistor matching.",
+    "source": "user-pdf",
+    "sourceId": "opamp-004"
+  },
+  {
+    "id": 46,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Inverting amplifier",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "An inverting amplifier has Rin = 2 kΩ and Rf = 20 kΩ. With Vin = +0.3 V, what is Vout?",
+    "image": "opamp-inverting.svg",
+    "answer": -3,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "Av = −Rf/Rin = −10, so Vout = −3 V. The inverting node is a virtual ground, so input current = 0.3/2k = 150 µA, all through Rf.",
+    "source": "user-pdf",
+    "sourceId": "opamp-005"
+  },
+  {
+    "id": 47,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Non-inverting amplifier",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "What gain does a non-inverting amplifier with Rf = 47 kΩ and Rin = 4.7 kΩ have (V/V)?",
+    "image": "opamp-noninverting.svg",
+    "answer": 11,
+    "tolerance": 0.03,
+    "units": "V/V",
+    "explanation": "Av = 1 + Rf/Rin = 1 + 10 = 11.",
+    "source": "user-pdf",
+    "sourceId": "opamp-006"
+  },
+  {
+    "id": 48,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Comparator",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "An op-amp with no feedback, V+ = 2.0 V and V− = 2.1 V, powered from 0 V and 5 V. What does the output do?",
+    "image": "comparator.svg",
+    "choices": [
+      "Swings to near 5 V",
+      "Outputs −0.1 V",
+      "Swings to its low limit (near 0 V)",
+      "Outputs 2.05 V"
+    ],
+    "answerIndex": 2,
+    "explanation": "Open loop, the gain is ~10⁵ or more, so any difference saturates the output. V+ < V−, so the output goes to the negative rail. That's comparator behavior.",
+    "source": "user-pdf",
+    "sourceId": "opamp-007"
+  },
+  {
+    "id": 49,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Saturation",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A non-inverting amp with gain 20 on ±12 V rails gets a 1 V DC input. What is the output, approximately?",
+    "image": "opamp-noninverting.svg",
+    "choices": [
+      "0 V",
+      "+20 V",
+      "Saturated near +11 V (just below the positive rail)",
+      "−12 V"
+    ],
+    "answerIndex": 2,
+    "explanation": "The ideal output would be 20 V, but the output can't exceed the rails, and most op-amps stop 0.1–1.5 V short unless rail-to-rail. The output clips at its maximum swing.",
+    "source": "user-pdf",
+    "sourceId": "opamp-008"
+  },
+  {
+    "id": 147,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Current-sense amplifier",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A general-purpose op-amp powered from 3.3 V is wired across a shunt on a 48 V rail. Why won't it work?",
+    "image": "high-side-shunt.svg",
+    "choices": [
+      "Its inputs would sit at 48 V, far outside its input common-mode range and absolute maximum ratings",
+      "The shunt voltage is too large to measure",
+      "48 V rails don't carry DC current",
+      "It cannot amplify small signals"
+    ],
+    "answerIndex": 0,
+    "explanation": "Use a high-side current-sense amplifier rated for that common-mode voltage (it has precision gain set internally and high CMRR), or a difference amplifier whose resistors attenuate the common mode, at some cost in accuracy.",
+    "source": "original",
+    "sourceId": "opamp-009"
+  },
+  {
+    "id": 148,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Schmitt trigger",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "A non-inverting Schmitt trigger uses a rail-to-rail op-amp on 0–3.3 V. R1 = 10 kΩ runs from the input to the + pin, R2 = 47 kΩ from the output to the + pin, and the − pin is at 1.65 V. What is the hysteresis width, in V?",
+    "image": "schmitt-trigger.svg",
+    "answer": 0.702128,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "The + pin sees both the input and the output through the R1/R2 divider. When the output swings 3.3 V, the input threshold shifts by ΔVout·R1/R2 = 3.3 × 10/47 ≈ 0.70 V.",
+    "source": "original",
+    "sourceId": "opamp-010"
+  },
+  {
+    "id": 149,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Schmitt trigger",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A slowly changing thermistor voltage drives a comparator that controls a fan relay. Near the threshold the relay buzzes on and off rapidly. What fixes it?",
+    "image": "wave-chatter.svg",
+    "choices": [
+      "Increase the comparator's gain",
+      "Lower the supply voltage",
+      "Add hysteresis (positive feedback) so the turn-off threshold is separated from the turn-on threshold",
+      "Use a faster comparator"
+    ],
+    "answerIndex": 2,
+    "explanation": "Noise on a slow input crosses a single threshold many times. With hysteresis, once the output switches the threshold moves away, so small noise can't switch it back.",
+    "source": "original",
+    "sourceId": "opamp-011"
+  },
+  {
+    "id": 150,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Slew rate",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "What minimum slew rate does an op-amp need to output a 5 V-peak sine at 250 kHz without slew distortion, in V/µs?",
+    "answer": 7.853982,
+    "tolerance": 0.03,
+    "units": "V/µs",
+    "explanation": "The steepest slope of V·sin(ωt) is ωV = 2π × 250 kHz × 5 V ≈ 7.85 V/µs. A slower part turns the sine into a triangle.",
+    "source": "original",
+    "sourceId": "opamp-012"
+  },
+  {
+    "id": 151,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Op-amp specs",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "An op-amp with a 20 MHz gain-bandwidth product is used as a non-inverting amplifier with a gain of 50. What is its approximate closed-loop bandwidth, in kHz?",
+    "image": "opamp-noninverting.svg",
+    "answer": 400,
+    "tolerance": 0.03,
+    "units": "kHz",
+    "explanation": "For a voltage-feedback op-amp, bandwidth ≈ GBW / noise gain = 20 MHz / 50 = 400 kHz.",
+    "source": "original",
+    "sourceId": "opamp-013"
+  },
+  {
+    "id": 155,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Divider reference",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "An ADC samples a 100 kΩ / 100 kΩ divider. Readings are a few percent low and get noisier as you raise the sample rate. Why, and what's the fix?",
+    "image": "voltage-divider.svg",
+    "answer": "The ADC input is not an open circuit: a SAR ADC connects a sampling capacitor at each conversion, drawing a charge pulse, and the input also has leakage and finite resistance. Through a 50 kΩ Thevenin source resistance, the capacitor doesn't fully settle during the acquisition time, so readings come out low, worse at faster rates. Fix: buffer the divider with a unity-gain op-amp follower (high input impedance, low output impedance), add a small RC at the ADC pin to supply the charge pulse, or use smaller divider resistors and a longer acquisition time.",
+    "keyPoints": [
+      "Sampling capacitor draws charge",
+      "High source impedance → incomplete settling",
+      "Error grows with sample rate",
+      "Op-amp follower buffer",
+      "RC charge reservoir at ADC pin",
+      "Lower divider R / longer acquisition"
+    ],
+    "explanation": "Check the ADC datasheet's maximum source impedance for a given acquisition time.",
+    "source": "original",
+    "sourceId": "opamp-014"
+  },
+  {
+    "id": 160,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Single supply",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A unity-gain buffer powered from 0–5 V receives a 2 Vpp sine centered on 0 V. What happens, and what's a standard fix?",
+    "image": "rc-highpass.svg",
+    "choices": [
+      "It works perfectly",
+      "The output doubles",
+      "The negative half clips at ~0 V; AC-couple the input with a capacitor and bias it to mid-supply (2.5 V) with a divider",
+      "The positive half clips; add a series resistor"
+    ],
+    "answerIndex": 2,
+    "explanation": "A single-supply op-amp can't output below its negative rail (0 V). Add a coupling capacitor plus a mid-rail bias (Vcc/2 via a divider, decoupled), or use a split supply. Also check that the input common-mode range includes the signal. From an Apple interview report.",
+    "source": "web",
+    "sourceId": "opamp-015"
+  },
+  {
+    "id": 162,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Feedback type",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "An op-amp has resistors from its output to BOTH inputs. How do you decide whether the net feedback is positive or negative?",
+    "choices": [
+      "Compare the feedback fractions: if β to the − input exceeds β to the + input, the net feedback is negative (and vice versa)",
+      "It's always positive",
+      "It's always negative",
+      "It depends only on the supply voltage"
+    ],
+    "answerIndex": 0,
+    "explanation": "The net loop gain is A(β+ − β−). If β− > β+ it's stable negative feedback; if β+ > β− the output latches (hysteresis/oscillation). Asked at an Apple onsite.",
+    "source": "web",
+    "sourceId": "opamp-016"
+  },
+  {
+    "id": 163,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Ideal vs real",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which is NOT an ideal op-amp assumption?",
+    "choices": [
+      "Finite gain-bandwidth product",
+      "Infinite input impedance",
+      "Zero output impedance",
+      "Infinite open-loop gain"
+    ],
+    "answerIndex": 0,
+    "explanation": "Real limits: finite GBW, slew rate, input offset voltage and bias current, limited output swing and current, finite CMRR/PSRR, and stability with capacitive loads.",
+    "source": "web",
+    "sourceId": "opamp-017"
+  },
+  {
+    "id": 164,
+    "topic": "op-amps-and-analog",
+    "subtopic": "GBW",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "You need a closed-loop gain of 100 with at least 1 MHz bandwidth from a single voltage-feedback op-amp stage. What minimum GBW is required, in MHz?",
+    "answer": 100,
+    "tolerance": 0.03,
+    "units": "MHz",
+    "explanation": "GBW ≥ gain × bandwidth = 100 × 1 MHz = 100 MHz, plus margin. Alternatively, split into two gain-of-10 stages, each needing only 10 MHz. A common Apple-style follow-up.",
+    "source": "web",
+    "sourceId": "opamp-018"
+  },
+  {
+    "id": 305,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Inverting amplifier",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "The inverting amplifier shown has Rf = 2·Rin and a small sine input. Which plot is v_out?",
+    "image": "opamp-inverting.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-clipped.svg",
+      "wave-inv-gain2.svg",
+      "wave-inv-gain-half.svg",
+      "wave-noninv-gain2.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "Gain = −Rf/Rin = −2: twice the amplitude, 180° out of phase. The in-phase ×2 plot is a non-inverting gain of 2 (e.g. Rf = Rg).",
+    "source": "user-pdf",
+    "sourceId": "opamp-019"
+  },
+  {
+    "id": 306,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Saturation",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The non-inverting amp shown is set for a gain of 20 but the input is large enough that 20 × vin exceeds the rails. Which plot is v_out?",
+    "image": "opamp-noninverting.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-square-out.svg",
+      "wave-noninv-gain2.svg",
+      "wave-clipped.svg",
+      "wave-inv-gain2.svg"
+    ],
+    "answerIndex": 2,
+    "explanation": "The output follows the gain until it hits its maximum swing (saturation), then clips flat at ±V_sat, in phase with the input.",
+    "source": "user-pdf",
+    "sourceId": "opamp-020"
+  },
+  {
+    "id": 307,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Comparator",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "The open-loop comparator shown gets a sine input and a fixed Vref above 0 V. Which plot is v_out?",
+    "image": "comparator.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-halfwave.svg",
+      "wave-schmitt.svg",
+      "wave-comparator.svg",
+      "wave-clipped.svg"
+    ],
+    "answerIndex": 2,
+    "explanation": "With no feedback, the output slams high whenever vin > Vref and low otherwise. Because Vref is positive, the high time is shorter than half the period.",
+    "source": "user-pdf",
+    "sourceId": "opamp-021"
+  },
+  {
+    "id": 308,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Schmitt trigger",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A slow sine with noise on it feeds the circuit shown, where R2 returns the output to the + input. Which output trace do you expect?",
+    "image": "schmitt-trigger.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-square-out.svg",
+      "wave-clipped.svg",
+      "wave-chatter.svg",
+      "wave-schmitt.svg"
+    ],
+    "answerIndex": 3,
+    "explanation": "R2 provides positive feedback, so the switching threshold depends on the current output state: there are two thresholds, and once the output flips, noise smaller than the gap can't flip it back. Without that hysteresis, a comparator toggles many times at each slow crossing.",
+    "source": "original",
+    "sourceId": "opamp-022"
+  },
+  {
+    "id": 309,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Integrator",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A symmetric square wave drives the inverting integrator shown. Which plot is v_out (ignoring drift)?",
+    "image": "opamp-integrator.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-differentiator.svg",
+      "wave-inv-gain2.svg",
+      "wave-square-out.svg",
+      "wave-integrator.svg"
+    ],
+    "answerIndex": 3,
+    "explanation": "v_out = −(1/RC)∫vin dt. A constant positive input gives a downward ramp and a negative input an upward ramp, so the output is a triangle, inverted. The spiky plot is what a differentiator produces.",
+    "source": "original",
+    "sourceId": "opamp-023"
+  },
+  {
+    "id": 325,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Identify amplifier",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "The output is twice the input amplitude and inverted. Which circuit?",
+    "image": "wave-inv-gain2.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "opamp-noninverting.svg",
+      "rc-lowpass.svg",
+      "comparator.svg",
+      "opamp-inverting.svg"
+    ],
+    "answerIndex": 3,
+    "explanation": "An inverting amplifier with Rf/Rin = 2. A non-inverting stage can't invert, and a comparator would output a square wave.",
+    "source": "user-pdf",
+    "sourceId": "opamp-024"
+  },
+  {
+    "id": 326,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Identify amplifier",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A square-wave input produces a triangle-wave output. Which circuit?",
+    "image": "wave-integrator.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "rc-highpass.svg",
+      "opamp-inverting.svg",
+      "opamp-integrator.svg",
+      "schmitt-trigger.svg"
+    ],
+    "answerIndex": 2,
+    "explanation": "Integrating a constant gives a ramp, so a square wave in gives a triangle out. A high-pass would give decaying spikes (differentiation) instead.",
+    "source": "original",
+    "sourceId": "opamp-025"
+  },
+  {
+    "id": 327,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Identify comparator",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The captured output switches exactly once per slow input crossing, with the upward and downward transitions happening at different input levels. Which circuit produced it?",
+    "image": "wave-schmitt.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "schmitt-trigger.svg",
+      "comparator.svg",
+      "rc-highpass.svg",
+      "opamp-inverting.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "Different switching levels for rising and falling inputs is hysteresis, which comes from positive feedback around a comparator. A plain comparator switches at one level (and chatters on noise); a linear amplifier wouldn't switch at all.",
+    "source": "original",
+    "sourceId": "opamp-026"
+  },
+  {
+    "id": 332,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Difference amplifier",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "In the difference amp shown, R1 = 10 kΩ and R2 = 100 kΩ. V2 = 2.05 V and V1 = 2.00 V. What is vout, in V?",
+    "image": "difference-amp.svg",
+    "answer": 0.5,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "vout = (R2/R1)(V2 − V1) = 10 × 0.05 = 0.5 V. The 2 V common mode is rejected, but only as well as the resistor ratios match. A 1% mismatch gives a CMRR of only about 40 dB.",
+    "source": "original",
+    "sourceId": "opamp-027"
+  },
+  {
+    "id": 333,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Integrator",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "In the integrator shown, R = 10 kΩ, C = 10 nF and vin = +1 V DC. How fast does vout ramp, in V/ms (sign = direction)?",
+    "image": "opamp-integrator.svg",
+    "answer": -10,
+    "tolerance": 0.03,
+    "units": "V/ms",
+    "explanation": "dvout/dt = −vin/(RC) = −1/(100 µs) = −10 V/ms. The output ramps down until it saturates. Real integrators add a large resistor across C to limit DC gain and drift.",
+    "source": "original",
+    "sourceId": "opamp-028"
+  },
+  {
+    "id": 344,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Comparator",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "In the comparator shown, Vref = 1.0 V. vin is a 0–3 V triangle wave. For what fraction of the time is the output high (assuming a symmetric triangle)?",
+    "image": "comparator.svg",
+    "choices": [
+      "1/2",
+      "1/3",
+      "Always high",
+      "2/3"
+    ],
+    "answerIndex": 3,
+    "explanation": "The output is high whenever vin > 1 V. On a symmetric 0–3 V triangle, vin spends (3 − 1)/3 = 2/3 of the time above 1 V. This is exactly how a PWM generator works: comparator plus ramp.",
+    "source": "original",
+    "sourceId": "opamp-029"
+  }
+]

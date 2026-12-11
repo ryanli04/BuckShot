@@ -1,0 +1,417 @@
+[
+  {
+    "id": 64,
+    "topic": "protection-and-reliability",
+    "subtopic": "Inrush",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why does a board with 2,000 µF of input capacitance trip the bench supply's current limit at turn-on?",
+    "image": "plot-inrush.svg",
+    "choices": [
+      "The capacitors leak heavily",
+      "Capacitors draw constant current at DC",
+      "Discharged capacitors look like a short at power-up, so I = C·dV/dt can be very large (inrush)",
+      "The supply voltage is too low"
+    ],
+    "answerIndex": 2,
+    "explanation": "Charging 2 mF to 12 V in 1 ms needs 24 A. Fixes: soft-start, an inrush limiter (NTC), a hot-swap controller or load switch with controlled slew rate, or a slower supply ramp.",
+    "source": "user-pdf",
+    "sourceId": "prot-001"
+  },
+  {
+    "id": 74,
+    "topic": "protection-and-reliability",
+    "subtopic": "Fuse",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which specs matter when choosing a fuse?",
+    "choices": [
+      "Current rating, voltage rating, breaking (interrupt) capacity, and time-current (I²t) characteristic",
+      "Color and length",
+      "Only the current rating",
+      "Capacitance and ESR"
+    ],
+    "answerIndex": 0,
+    "explanation": "The voltage rating must cover the circuit; interrupt rating must exceed the prospective fault current; fast or slow-blow (I²t) must ride through inrush but clear faults.",
+    "source": "user-pdf",
+    "sourceId": "prot-002"
+  },
+  {
+    "id": 75,
+    "topic": "protection-and-reliability",
+    "subtopic": "TVS",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What does a TVS diode do?",
+    "choices": [
+      "Limits steady-state current",
+      "Converts AC to DC",
+      "Clamps fast overvoltage transients (ESD, surges) by avalanching and shunting the energy",
+      "Blocks reverse current like a Schottky"
+    ],
+    "answerIndex": 2,
+    "explanation": "A TVS is off below its standoff voltage and avalanches above breakdown, clamping to Vclamp at the surge current. Key specs: VRWM, Vbr, Vclamp at Ipp, peak power, and capacitance (for data lines).",
+    "source": "user-pdf",
+    "sourceId": "prot-003"
+  },
+  {
+    "id": 76,
+    "topic": "protection-and-reliability",
+    "subtopic": "Flyback diode",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why is a diode placed across a relay coil driven by a transistor?",
+    "image": "relay-flyback.svg",
+    "choices": [
+      "To rectify the coil voltage",
+      "When the transistor turns off, the coil's current needs a path; without one, L·di/dt creates a large voltage spike that can destroy the transistor",
+      "To provide reverse-polarity protection for the MCU",
+      "To make the relay switch faster"
+    ],
+    "answerIndex": 1,
+    "explanation": "The diode freewheels the coil current, clamping the switch node to Vsupply + 0.7 V. Tradeoff: the relay releases slower. A Zener+diode or TVS clamp speeds up release.",
+    "source": "user-pdf",
+    "sourceId": "prot-004"
+  },
+  {
+    "id": 77,
+    "topic": "protection-and-reliability",
+    "subtopic": "Reverse polarity",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why is a P-channel MOSFET often preferred over a series diode for reverse-polarity protection?",
+    "choices": [
+      "It needs no gate connection",
+      "It's cheaper than any diode",
+      "Its low RDS(on) gives a much smaller voltage drop and loss than a diode's ~0.4–0.7 V",
+      "It blocks AC"
+    ],
+    "answerIndex": 2,
+    "explanation": "A series diode loses Vf × I (0.5 V × 3 A = 1.5 W). A PMOS (gate to ground, body diode in the forward direction) turns on with correct polarity, giving I²R ≈ tens of mW, and blocks when reversed. You need a gate Zener if Vin > Vgs(max).",
+    "source": "user-pdf",
+    "sourceId": "prot-005"
+  },
+  {
+    "id": 78,
+    "topic": "protection-and-reliability",
+    "subtopic": "Creepage and clearance",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is the difference between creepage and clearance?",
+    "choices": [
+      "They're the same thing",
+      "Creepage only applies to low voltage",
+      "Creepage is the shortest path along the insulating surface; clearance is the shortest path through air",
+      "Clearance is measured along the PCB surface"
+    ],
+    "answerIndex": 2,
+    "explanation": "Clearance guards against arcing through air; creepage guards against surface tracking (contamination, humidity). Both scale with working voltage, pollution degree, and the standard (e.g. IEC 62368). Slots in the PCB increase creepage.",
+    "source": "user-pdf",
+    "sourceId": "prot-006"
+  },
+  {
+    "id": 79,
+    "topic": "protection-and-reliability",
+    "subtopic": "ESD",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Where should ESD protection diodes go on a connector-facing signal?",
+    "choices": [
+      "On the opposite side of the board from the connector",
+      "As close to the connector as possible, with a short, low-inductance path to ground",
+      "Next to the MCU pin, far from the connector",
+      "Anywhere on the net"
+    ],
+    "answerIndex": 1,
+    "explanation": "The goal is to divert the ESD current at the entry point before it couples across the board. Trace inductance between the connector and the diode, or between the diode and ground, adds L·di/dt voltage at the protected pin.",
+    "source": "user-pdf",
+    "sourceId": "prot-007"
+  },
+  {
+    "id": 80,
+    "topic": "protection-and-reliability",
+    "subtopic": "Derating",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why do engineers derate components (e.g. use a 50 V cap on a 24 V rail)?",
+    "choices": [
+      "To increase capacitance",
+      "To save cost",
+      "Because datasheets overstate values by 2×",
+      "Running parts below their maximum ratings improves reliability and margin over temperature, aging, and transients"
+    ],
+    "answerIndex": 3,
+    "explanation": "Stress accelerates failure. Ceramic caps also lose capacitance with DC bias, so voltage margin keeps more effective C. Typical guides: about 50–80% of voltage rating and a power derating curve versus temperature.",
+    "source": "user-pdf",
+    "sourceId": "prot-008"
+  },
+  {
+    "id": 81,
+    "topic": "protection-and-reliability",
+    "subtopic": "Relays",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A relay has a 5 V coil and contacts rated 10 A at 250 VAC / 30 VDC. Can it switch 10 A at 48 VDC?",
+    "image": "relay-flyback.svg",
+    "choices": [
+      "No, the DC contact rating is only 30 V; DC arcs don't self-extinguish like AC",
+      "Yes, if the coil voltage is raised to 48 V",
+      "Yes, 48 V is below 250 V",
+      "Only if the current is AC"
+    ],
+    "answerIndex": 0,
+    "explanation": "AC crosses zero every half-cycle, which quenches the arc; DC doesn't, so DC voltage ratings are much lower. Check the DC rating, inductive load derating, and electrical life.",
+    "source": "user-pdf",
+    "sourceId": "prot-009"
+  },
+  {
+    "id": 82,
+    "topic": "protection-and-reliability",
+    "subtopic": "Inductive kickback",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A 100 mH relay coil carries 50 mA and its current is interrupted in 1 µs with no flyback diode. Estimate the induced voltage magnitude, in V.",
+    "image": "relay-no-diode.svg",
+    "answer": 5000,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "V = L·di/dt = 0.1 × 0.05/10⁻⁶ = 5,000 V (in practice limited by breakdown of the transistor). This is why you always add a flyback clamp.",
+    "source": "user-pdf",
+    "sourceId": "prot-010"
+  },
+  {
+    "id": 83,
+    "topic": "protection-and-reliability",
+    "subtopic": "Motors",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why is a DC motor's stall current much larger than its running current?",
+    "choices": [
+      "The motor's inductance drops to zero",
+      "Friction draws extra current",
+      "When stalled there's no back-EMF, so current is limited only by winding resistance",
+      "The supply voltage doubles"
+    ],
+    "answerIndex": 2,
+    "explanation": "I = (V − back-EMF)/R. Running, back-EMF ∝ speed opposes the supply. Stalled, back-EMF = 0, so I = V/R. Drivers and fuses must handle or limit stall current.",
+    "source": "user-pdf",
+    "sourceId": "prot-011"
+  },
+  {
+    "id": 84,
+    "topic": "protection-and-reliability",
+    "subtopic": "H-bridge",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In an H-bridge driving a DC motor, what is 'shoot-through' and how is it prevented?",
+    "choices": [
+      "Current flowing through the body diodes during braking",
+      "Overvoltage on the gate",
+      "Both switches in the same leg conducting at once, shorting the supply; prevented with dead time between turning one off and the other on",
+      "The motor spinning backwards"
+    ],
+    "answerIndex": 2,
+    "explanation": "If the high-side and low-side FETs on one leg overlap, even briefly, a huge current flows rail to rail. Drivers insert dead time and interlock logic.",
+    "source": "user-pdf",
+    "sourceId": "prot-012"
+  },
+  {
+    "id": 85,
+    "topic": "protection-and-reliability",
+    "subtopic": "Reliability testing",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What is the purpose of burn-in testing?",
+    "image": "plot-bathtub.svg",
+    "choices": [
+      "Test cosmetic finish",
+      "Calibrate thermal sensors",
+      "Measure the product's maximum operating temperature",
+      "Screen out early-life ('infant mortality') failures by operating units under stress before shipping"
+    ],
+    "answerIndex": 3,
+    "explanation": "The bathtub curve has a high early failure rate, a flat random-failure period, then wear-out. Burn-in moves weak units' failures into the factory.",
+    "source": "user-pdf",
+    "sourceId": "prot-013"
+  },
+  {
+    "id": 86,
+    "topic": "protection-and-reliability",
+    "subtopic": "Reliability testing",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Thermal cycling mainly stresses which failure mechanism?",
+    "choices": [
+      "Electromigration in silicon",
+      "Fatigue from coefficient-of-thermal-expansion mismatch, e.g. solder joint cracking and via barrel cracks",
+      "Dielectric absorption",
+      "Oxidation of gold contacts"
+    ],
+    "answerIndex": 1,
+    "explanation": "Different materials expand at different rates (component vs FR-4 vs solder), so repeated cycles fatigue joints. Temperature soak instead tests steady-state behavior at an extreme.",
+    "source": "user-pdf",
+    "sourceId": "prot-014"
+  },
+  {
+    "id": 87,
+    "topic": "protection-and-reliability",
+    "subtopic": "FMEA",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "In an FMEA, the Risk Priority Number (RPN) is computed from which three ratings?",
+    "choices": [
+      "Voltage × Current × Temperature",
+      "Cost × Time × Quality",
+      "MTBF × MTTR × Availability",
+      "Severity × Occurrence × Detection"
+    ],
+    "answerIndex": 3,
+    "explanation": "Each failure mode gets 1–10 scores for how bad it is, how likely it is, and how hard it is to detect before it reaches the customer. High RPNs get mitigation first.",
+    "source": "user-pdf",
+    "sourceId": "prot-015"
+  },
+  {
+    "id": 88,
+    "topic": "protection-and-reliability",
+    "subtopic": "MTBF",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A fleet of 500 units runs 2,000 hours each with 4 failures. What is the observed MTBF, in hours?",
+    "answer": 250000,
+    "tolerance": 0.03,
+    "units": "h",
+    "explanation": "MTBF = total operating hours / failures = 1,000,000/4 = 250,000 h. MTBF doesn't mean a single unit lasts that long; it's a population failure rate (λ = 4 × 10⁻⁶/h).",
+    "source": "user-pdf",
+    "sourceId": "prot-016"
+  },
+  {
+    "id": 89,
+    "topic": "protection-and-reliability",
+    "subtopic": "Root cause",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A board fails intermittently in the field. Which is the best first step in a root cause analysis?",
+    "choices": [
+      "Ship a firmware update that resets the board more often",
+      "Increase all capacitor values",
+      "Replace the most expensive IC",
+      "Reproduce the failure under controlled conditions and gather data before changing anything"
+    ],
+    "answerIndex": 3,
+    "explanation": "Without reproducibility you can't verify a fix. Collect failure context (temperature, load, firmware, lot codes), reproduce, isolate variables, find the physical mechanism, then verify that the fix removes the failure and that removing the fix brings it back.",
+    "source": "user-pdf",
+    "sourceId": "prot-017"
+  },
+  {
+    "id": 90,
+    "topic": "protection-and-reliability",
+    "subtopic": "Accelerated life",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Accelerated life tests often use the Arrhenius model. What does it relate?",
+    "choices": [
+      "Vibration to frequency",
+      "Failure rate (or reaction rate) to temperature via activation energy",
+      "Humidity to capacitance",
+      "Voltage to current"
+    ],
+    "answerIndex": 1,
+    "explanation": "AF = exp[(Ea/k)(1/T_use − 1/T_stress)]. A rough rule of thumb is that rates double every ~10 °C. You must be careful that the stress doesn't introduce failure modes that never occur in use.",
+    "source": "user-pdf",
+    "sourceId": "prot-018"
+  },
+  {
+    "id": 310,
+    "topic": "protection-and-reliability",
+    "subtopic": "Inductive kickback",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The relay coil shown has a flyback diode across it. When the MOSFET turns off, which plot is its drain voltage?",
+    "image": "relay-flyback.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-boost-vsw.svg",
+      "wave-relay-spike.svg",
+      "wave-relay-clamped.svg",
+      "wave-relay-slow.svg"
+    ],
+    "answerIndex": 2,
+    "explanation": "The coil current continues through the diode, clamping the drain to Vcc + ~0.7 V until the current decays, then settling at Vcc. Without the diode, the drain would spike until the MOSFET avalanches.",
+    "source": "user-pdf",
+    "sourceId": "prot-019"
+  },
+  {
+    "id": 311,
+    "topic": "protection-and-reliability",
+    "subtopic": "Inductive kickback",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The same relay driver WITHOUT a flyback diode (shown). Which plot is the drain voltage when the FET turns off?",
+    "image": "relay-no-diode.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-relay-slow.svg",
+      "wave-relay-spike.svg",
+      "wave-relay-clamped.svg",
+      "wave-buck-vsw-async.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "With no path for the coil current, L·di/dt drives the drain up until the MOSFET breaks down (avalanche at V_(BR)DSS), then it rings down to Vcc. Repeated avalanche stresses or kills the FET.",
+    "source": "user-pdf",
+    "sourceId": "prot-020"
+  },
+  {
+    "id": 328,
+    "topic": "protection-and-reliability",
+    "subtopic": "Identify protection",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "At MOSFET turn-off, the drain rises only to about V_CC + 0.7 V and holds there while the coil current decays. Which circuit?",
+    "image": "wave-relay-clamped.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "boost-converter.svg",
+      "nmos-lowside-switch.svg",
+      "relay-flyback.svg",
+      "relay-no-diode.svg"
+    ],
+    "answerIndex": 2,
+    "explanation": "A diode across the coil clamps the drain one diode drop above the supply. Without it, the drain would spike to avalanche.",
+    "source": "user-pdf",
+    "sourceId": "prot-021"
+  },
+  {
+    "id": 345,
+    "topic": "protection-and-reliability",
+    "subtopic": "Flyback diode",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In the relay driver shown, which diode orientation is correct?",
+    "image": "relay-flyback.svg",
+    "choices": [
+      "Anode to +12 V, cathode to the drain",
+      "The diode goes from gate to source",
+      "Cathode to +12 V, anode to the drain/coil low side (reverse-biased in normal operation)",
+      "Either orientation works"
+    ],
+    "answerIndex": 2,
+    "explanation": "Normally the drain is low and the diode is reverse-biased. At turn-off the coil drives the drain above 12 V, forward-biasing the diode to freewheel the current. Installed backwards, it shorts the supply whenever the FET turns on.",
+    "source": "original",
+    "sourceId": "prot-022"
+  }
+]

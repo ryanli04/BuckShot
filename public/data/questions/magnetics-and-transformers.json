@@ -1,0 +1,206 @@
+[
+  {
+    "id": 4,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Ideal transformer",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "An ideal transformer has N1 = 10 primary turns and N2 = 1 secondary turn. The primary is driven from 120 V AC (RMS). What is the RMS secondary voltage V2?",
+    "image": "transformer-10to1.svg",
+    "answer": 12,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "Turns ratio a = N1/N2 = 10. Voltage scales with turns, so V2 = V1·N2/N1 = V1/a = 120/10 = 12 V RMS. (Careful: with a defined as N1/N2 you divide by a, you don't multiply. It's a step-down transformer.)",
+    "source": "user-pdf",
+    "sourceId": "mag-001"
+  },
+  {
+    "id": 5,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Ideal transformer",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "Same transformer (10:1, 120 V RMS primary) with a 1 Ω load on the secondary. What is the RMS primary current?",
+    "image": "transformer-10to1.svg",
+    "answer": 1.2,
+    "tolerance": 0.03,
+    "units": "A",
+    "explanation": "Secondary current = 12 V / 1 Ω = 12 A RMS. Current scales inversely with voltage in an ideal transformer: I1 = I2·N2/N1 = 12/10 = 1.2 A. Check with power: 120 V × 1.2 A = 12 V × 12 A = 144 W.",
+    "source": "user-pdf",
+    "sourceId": "mag-002"
+  },
+  {
+    "id": 6,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "AC quantities",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "The secondary of the transformer produces a pure sinusoidal AC voltage. What is its average (DC) value over one full cycle?",
+    "image": "transformer-10to1.svg",
+    "choices": [
+      "The peak value divided by √2",
+      "The RMS value",
+      "The peak value × 0.637",
+      "0 V"
+    ],
+    "answerIndex": 3,
+    "explanation": "A symmetric sine spends equal time positive and negative, so the average over a full cycle is 0 V. That's why AC is described by its RMS value instead. 0.637·Vpk is the average of a full-wave rectified sine, not of the raw AC.",
+    "source": "user-pdf",
+    "sourceId": "mag-003"
+  },
+  {
+    "id": 7,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "AC quantities",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "The secondary measures 12 V RMS. What is its peak voltage?",
+    "image": "transformer-10to1.svg",
+    "answer": 16.970563,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "For a sine wave, Vpk = √2 × Vrms = 1.414 × 12 ≈ 16.97 V. Peak-to-peak would be about 33.9 V.",
+    "source": "user-pdf",
+    "sourceId": "mag-004"
+  },
+  {
+    "id": 144,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "B-H curve",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A buck's inductor is rated Isat = 3 A. The load is 2.8 A with 1 A peak-to-peak ripple. What do you expect to see on the inductor current?",
+    "image": "plot-bh-loop.svg",
+    "choices": [
+      "The current drops to zero at the peak",
+      "The ripple halves",
+      "The 3.3 A peak exceeds Isat, so inductance collapses near the top of each cycle and the current ramps more steeply there, causing a sharper, higher peak",
+      "A perfectly linear triangle, because Isat is only a heating rating"
+    ],
+    "answerIndex": 2,
+    "explanation": "Past the knee of the B-H curve, permeability falls toward that of air, so L drops and di/dt = V/L rises. Choose Isat above the peak current (DC + ΔI/2) with margin at temperature; heating is a separate rating (Irms).",
+    "source": "original",
+    "sourceId": "mag-005"
+  },
+  {
+    "id": 209,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Inductor specs",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "When selecting a power inductor for a buck, which two current ratings must you check?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Leakage current and bias current",
+      "Saturation current (Isat, inductance drop) and RMS/thermal current (Irms, temperature rise)",
+      "Peak voltage and frequency",
+      "Only the inductance value"
+    ],
+    "answerIndex": 1,
+    "explanation": "Isat must exceed peak current (Iout + ΔI/2) at maximum temperature; Irms sets heating. Also check DCR, the SRF well above fsw, core loss at your ripple and frequency, and shielding for EMI.",
+    "source": "web",
+    "sourceId": "mag-006"
+  },
+  {
+    "id": 210,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Inductance",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A core with AL = 100 nH/turn² is wound with 10 turns. What is the inductance, in µH?",
+    "answer": 10,
+    "tolerance": 0.03,
+    "units": "µH",
+    "explanation": "L = AL·N² = 100 nH × 100 = 10 µH. Inductance scales with N², so doubling the turns quadruples L.",
+    "source": "original",
+    "sourceId": "mag-007"
+  },
+  {
+    "id": 211,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Air gap",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why add an air gap to a ferrite core in an inductor or flyback transformer?",
+    "choices": [
+      "To make it quieter only",
+      "To increase permeability",
+      "It stores most of the energy and raises the saturation current (at the cost of lower inductance per turn)",
+      "To reduce winding resistance"
+    ],
+    "answerIndex": 2,
+    "explanation": "The gap's reluctance dominates, linearizes the core and sets AL. Fringing fields near the gap can heat nearby windings.",
+    "source": "original",
+    "sourceId": "mag-008"
+  },
+  {
+    "id": 212,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Core losses",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What are the two main core-loss mechanisms in a magnetic core?",
+    "choices": [
+      "Hysteresis loss (B-H loop area × frequency) and eddy-current loss (induced circulating currents)",
+      "Dielectric loss and leakage",
+      "Radiation and convection",
+      "Copper loss and skin effect"
+    ],
+    "answerIndex": 0,
+    "explanation": "Steinmetz: Pv = k·f^α·B^β. Ferrites have high resistivity (low eddy loss) for high-frequency converters; laminated steel suits 50/60 Hz.",
+    "source": "original",
+    "sourceId": "mag-009"
+  },
+  {
+    "id": 213,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Skin effect",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "At high frequency, why does a winding's AC resistance exceed its DC resistance?",
+    "choices": [
+      "Skin and proximity effects crowd current toward conductor surfaces, reducing effective area",
+      "Core saturation",
+      "Insulation conducts",
+      "The wire gets longer"
+    ],
+    "answerIndex": 0,
+    "explanation": "Skin depth in copper ≈ 66/√f mm (≈0.09 mm at 500 kHz). Litz wire or foil windings help.",
+    "source": "original",
+    "sourceId": "mag-010"
+  },
+  {
+    "id": 214,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Leakage inductance",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is transformer leakage inductance and why does it matter in a flyback?",
+    "image": "flyback-converter.svg",
+    "choices": [
+      "Flux that doesn't couple both windings; its energy can't transfer and causes a voltage spike on the switch at turn-off, needing a clamp/snubber",
+      "Current leaking through insulation",
+      "The magnetizing inductance",
+      "Inductance of the PCB traces only"
+    ],
+    "answerIndex": 0,
+    "explanation": "Interleaved windings reduce leakage. The RCD clamp's loss is ≈ ½·Lleak·Ipk²·fsw.",
+    "source": "original",
+    "sourceId": "mag-011"
+  },
+  {
+    "id": 352,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Ideal transformer",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The 10:1 transformer shown has a 1 Ω load. What resistance does the 120 V source see looking into the primary, in Ω?",
+    "image": "transformer-10to1.svg",
+    "answer": 100,
+    "tolerance": 0.01,
+    "units": "Ω",
+    "explanation": "Impedance reflects by the turns ratio squared: Z_in = (N1/N2)² × RL = 100 × 1 = 100 Ω. Check: 120 V/100 Ω = 1.2 A, matching the primary current computed from power.",
+    "source": "original",
+    "sourceId": "mag-012"
+  }
+]

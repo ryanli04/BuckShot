@@ -1,0 +1,201 @@
+[
+  {
+    "id": 15,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Test automation",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "You've been asked to automate characterization of a buck converter board. How would you set it up and what would you measure?",
+    "answer": "Use a programmable bench supply for Vin, a programmable electronic load on Vout, DMMs (or the supply/load readback with remote sense) for accurate V and I on both sides, and a scope for ripple and transients. Control everything from Python over SCPI (PyVISA) via USB/LAN/GPIB. Script nested sweeps: Vin (min/nom/max) × load (0 to full in steps) × temperature if a chamber is available. At each point wait for settling, then log Vin, Iin, Vout, Iout, efficiency = Pout/Pin, ripple (scope with 20 MHz bandwidth limit and a short ground spring), and switching frequency. Add load-step tests for transient response, startup/soft-start, and protection checks (OCP, short circuit, UVLO). Write results to CSV/database, plot efficiency and regulation curves, and add pass/fail limits from the spec.",
+    "keyPoints": [
+      "Programmable PSU + electronic load + DMM + scope",
+      "SCPI control from Python (PyVISA)",
+      "Sweep Vin × Iout (× temperature)",
+      "Measure efficiency, line/load regulation, ripple, transients",
+      "Settling delays, logging, pass/fail limits",
+      "Safety interlocks and current limits"
+    ],
+    "explanation": "Asked as the follow-up to the buck converter ADC question at Heron Power. Interviewers want an equipment list, a sweep plan, and the metrics.",
+    "source": "user-pdf",
+    "sourceId": "auto-001"
+  },
+  {
+    "id": 23,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Byte decoding",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A device returns a frame where bytes 9 and 10 hold a big-endian uint16, scaled ÷10. If frame[9] = 0x04 and frame[10] = 0xD2, what is value_a?",
+    "answer": 123.4,
+    "tolerance": 0.001,
+    "units": "",
+    "explanation": "Big-endian means the high byte comes first: raw = (0x04 << 8) | 0xD2 = 0x04D2 = 1234. Divide by 10 to get 123.4. In Python: ((frame[9] << 8) | frame[10]) / 10 or int.from_bytes(frame[9:11], 'big') / 10.",
+    "source": "user-pdf",
+    "sourceId": "auto-002"
+  },
+  {
+    "id": 24,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Byte decoding",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What does `(frame[9] << 8) | frame[10]` compute in Python?",
+    "choices": [
+      "A 16-bit integer with frame[10] as the high byte (little-endian)",
+      "The sum of the two bytes times 8",
+      "frame[9] divided by 256 plus frame[10]",
+      "A 16-bit integer with frame[9] as the high byte and frame[10] as the low byte (big-endian)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Shifting left by 8 multiplies by 256 and moves the byte into the upper 8 bits; OR-ing in the second byte fills the lower 8 bits. Equivalent to frame[9]*256 + frame[10].",
+    "source": "user-pdf",
+    "sourceId": "auto-003"
+  },
+  {
+    "id": 25,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Byte decoding",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A status byte packs flags as bit0 = armed, bit1 = ready, bit2 = error. The byte reads 0x03. Which status dict is correct?",
+    "choices": [
+      "{'armed': False, 'ready': False, 'error': True}",
+      "{'armed': True, 'ready': True, 'error': False}",
+      "{'armed': True, 'ready': False, 'error': True}",
+      "{'armed': False, 'ready': True, 'error': True}"
+    ],
+    "answerIndex": 1,
+    "explanation": "0x03 = 0b011, so bits 0 and 1 are set and bit 2 is clear. Decode each with bool(status & (1 << n)). This matches the expected output in the interview prompt.",
+    "source": "user-pdf",
+    "sourceId": "auto-004"
+  },
+  {
+    "id": 26,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Python basics",
+    "difficulty": 1,
+    "type": "open",
+    "prompt": "Write the __init__ for a `Device` class that takes device_id and address (0–255), stores both as instance attributes, and also stores a timeout (float, default 0.0) and armed (bool, default False). Then add read_registers() that calls self._send_request() and returns decode_response() of the raw bytes.",
+    "answer": "class Device:\n    def __init__(self, device_id: int, address: int, timeout: float = 0.0):\n        if not 0 <= address <= 255:\n            raise ValueError('address must be 0-255')\n        self.device_id = device_id\n        self.address = address\n        self.timeout = timeout\n        self.armed = False\n\n    def read_registers(self) -> dict:\n        raw = self._send_request()\n        return decode_response(raw)",
+    "keyPoints": [
+      "Assign to self.<name> so values persist on the instance",
+      "Defaults for timeout and armed",
+      "Optional range check on address",
+      "read_registers chains _send_request() into decode_response() and returns the result"
+    ],
+    "explanation": "From the Heron Power coding round. It was basic syntax: storing instance attributes and passing a return value into another function.",
+    "source": "user-pdf",
+    "sourceId": "auto-005"
+  },
+  {
+    "id": 27,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Python basics",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Implement decode_response(frame: bytes) -> dict that decodes three big-endian uint16 registers: value_a from bytes 9–10 (÷10), value_b from bytes 11–12 (÷10), and a status register from bytes 13–14 where bit0 = armed, bit1 = ready, bit2 = error.",
+    "answer": "def decode_response(frame: bytes) -> dict:\n    def u16(i):\n        return (frame[i] << 8) | frame[i + 1]   # or int.from_bytes(frame[i:i+2], 'big')\n    status = u16(13)\n    return {\n        'value_a': u16(9) / 10,\n        'value_b': u16(11) / 10,\n        'status': {\n            'armed': bool(status & 0x1),\n            'ready': bool(status & 0x2),\n            'error': bool(status & 0x4),\n        },\n    }",
+    "keyPoints": [
+      "Big-endian: high byte << 8 | low byte",
+      "Scale ÷10 as float",
+      "Bit masks for status flags",
+      "Optionally validate frame length",
+      "struct.unpack('>HHH', frame[9:15]) also works"
+    ],
+    "explanation": "The byte offsets for value_b and status are illustrative; the interview gave value_a at bytes 9–10 and expected 123.4 and 5.5 for the sample frame.",
+    "source": "user-pdf",
+    "sourceId": "auto-006"
+  },
+  {
+    "id": 392,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Shell",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which shell command counts the lines containing \"FAIL\" in each .log file in the current directory?",
+    "choices": [
+      "grep -c FAIL *.log",
+      "ls *.log | grep FAIL",
+      "grep -l FAIL *.log",
+      "cat *.log | wc -l"
+    ],
+    "answerIndex": 0,
+    "explanation": "grep -c prints a count of matching lines per file. grep -l lists only the names of files that match. wc -l counts all lines, and ls | grep matches file names, not contents.",
+    "source": "original",
+    "sourceId": "auto-007"
+  },
+  {
+    "id": 393,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Lua",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "In Lua, given t = {10, 20, 30}, what is t[1]?",
+    "choices": [
+      "20",
+      "nil",
+      "10",
+      "An error"
+    ],
+    "answerIndex": 2,
+    "explanation": "Lua tables used as arrays start at index 1, so t[1] is 10 and t[0] is nil. This is a common source of off-by-one bugs when porting test scripts from Python.",
+    "source": "original",
+    "sourceId": "auto-008"
+  },
+  {
+    "id": 394,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Python",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A pandas DataFrame df has columns station and passed (True/False). Which expression gives the fail rate per station?",
+    "choices": [
+      "df.sort_values('station')",
+      "df.groupby('passed')['station'].count()",
+      "1 - df.groupby('station')['passed'].mean()",
+      "df['passed'].mean()"
+    ],
+    "answerIndex": 2,
+    "explanation": "The mean of a boolean column is the pass fraction, so 1 − mean per group is the fail rate per station. Plotting it by date as well shows whether one station drifted.",
+    "source": "original",
+    "sourceId": "auto-009"
+  },
+  {
+    "id": 395,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Log review",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "An automated test intermittently fails with a timeout. What is the best way to make it debuggable?",
+    "choices": [
+      "Increase every timeout to 60 s",
+      "Retry until it passes and only log the final result",
+      "Print nothing to keep the test fast",
+      "Log timestamps, instrument settings, readings and raw responses for each step, and save them with the unit's serial number"
+    ],
+    "answerIndex": 3,
+    "explanation": "Intermittent failures are solved from logs: you need to know which step failed, what the instrument returned and what the conditions were. Silent retries hide real problems and make yield data misleading.",
+    "source": "original",
+    "sourceId": "auto-010"
+  },
+  {
+    "id": 398,
+    "topic": "test-automation-and-scripting",
+    "subtopic": "Automation design",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Describe how you would structure a Python framework that characterizes a power rail across input voltage, load and temperature using a supply, an electronic load, a DMM and a thermal chamber.",
+    "answer": "Wrap each instrument in a class with connect, configure, measure and safe-shutdown methods (PyVISA and SCPI underneath). Drive the test from a config file listing the sweep values and limits. Loop over temperature (outer, with soak time), input voltage and load, wait for settling, take several readings, and log every point with timestamp, unit serial, instrument IDs and settings to CSV or a database. Handle errors with timeouts, retries that are recorded, and a guaranteed safe state (outputs off) on any exception. Analyze afterwards with pandas: efficiency, regulation, limit checks, plots.",
+    "keyPoints": [
+      "Instrument driver classes over PyVISA/SCPI",
+      "Config-driven sweeps and limits",
+      "Temperature outermost with soak; settling delays",
+      "Rich logging with metadata",
+      "Safe shutdown on errors; logged retries",
+      "Separate analysis and plots"
+    ],
+    "explanation": "The posting asks for building and maintaining automation and for optimizing test flows.",
+    "source": "original",
+    "sourceId": "auto-011"
+  }
+]

@@ -1,0 +1,265 @@
+[
+  {
+    "id": 58,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Linear dissipation",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A linear regulator drops 12 V to 5 V at 2 A. How much power does it dissipate as heat, in W?",
+    "image": "ldo-block.svg",
+    "answer": 14,
+    "tolerance": 0.03,
+    "units": "W",
+    "explanation": "P = (Vin − Vout) × Iout = 7 V × 2 A = 14 W (plus a little ground current), which needs a big heatsink. Efficiency ≈ 5/12 = 42%. A buck would dissipate perhaps 1 W.",
+    "source": "user-pdf",
+    "sourceId": "ldo-001"
+  },
+  {
+    "id": 94,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "LDO specs",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "An LDO makes 2.5 V from 3.3 V at 400 mA. It works on the bench but the board resets inside a hot enclosure. Which two specs were most likely not checked?",
+    "image": "ldo-block.svg",
+    "choices": [
+      "Output noise and PSRR",
+      "Quiescent current and soft-start time",
+      "Power dissipation against θJA at the enclosure temperature (thermal shutdown), and dropout at full load and high temperature",
+      "Enable-pin threshold and package height"
+    ],
+    "answerIndex": 2,
+    "explanation": "It dissipates (3.3 − 2.5) × 0.4 = 0.32 W; with a small package and little copper, that plus a hot ambient can trip thermal shutdown. Only 0.8 V of headroom also leaves little margin once dropout grows with current and temperature.",
+    "source": "original",
+    "sourceId": "ldo-002"
+  },
+  {
+    "id": 95,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Dropout",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A 3.3 V LDO has 300 mV dropout at your load. The input sags from 5 V to 3.4 V. What does the output do?",
+    "image": "ldo-block.svg",
+    "choices": [
+      "It drops out of regulation and follows the input at roughly Vin − 0.3 V ≈ 3.1 V",
+      "It shuts off completely",
+      "It rises to 3.4 V",
+      "It stays at 3.3 V because the LDO compensates"
+    ],
+    "answerIndex": 0,
+    "explanation": "Regulation needs Vin ≥ Vout + Vdropout = 3.6 V. Below that the pass device is fully on and the output just tracks the input minus the pass-element drop.",
+    "source": "original",
+    "sourceId": "ldo-003"
+  },
+  {
+    "id": 96,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "LDO feedback",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In the LDO shown (PMOS pass device, feedback divider into the error amp's + input, Vref into −), the load suddenly drops and Vout starts to overshoot. How does the loop respond?",
+    "image": "ldo-block.svg",
+    "choices": [
+      "The feedback node rises above Vref, the amp output rises toward the PMOS source, the PMOS conducts less, and Vout is pulled back down",
+      "The amp output falls, turning the PMOS on harder to absorb the extra charge",
+      "The PMOS switches off permanently until the input is cycled",
+      "The loop waits for the next clock edge before reacting"
+    ],
+    "answerIndex": 0,
+    "explanation": "Pulling the PMOS gate toward its source reduces |VGS|, so less current flows and the output capacitor discharges into the load. The PMOS stage inverts, which is why its feedback goes to the + input to make the overall loop negative.",
+    "source": "original",
+    "sourceId": "ldo-004"
+  },
+  {
+    "id": 97,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "LDO feedback",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "You replace an LDO's PMOS pass device with an NMOS source follower but keep the error-amp wiring (feedback on +, Vref on −). What happens?",
+    "choices": [
+      "Only the PSRR changes",
+      "The output becomes exactly Vref",
+      "The loop becomes positive feedback and the output latches to a rail; you must swap the error-amp inputs",
+      "It works the same, just with lower dropout"
+    ],
+    "answerIndex": 2,
+    "explanation": "The NMOS follower doesn't invert: a higher gate gives a higher Vout. With feedback on +, a rising Vout raises the gate further, so the error grows instead of shrinking. Put feedback on − (Vref on +) for an NMOS pass device.",
+    "source": "original",
+    "sourceId": "ldo-005"
+  },
+  {
+    "id": 98,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "PSRR",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "An LDO has 60 dB of PSRR at 100 kHz. The upstream buck leaves 50 mV of 100 kHz ripple on its input. How much ripple appears at the output, in µV?",
+    "image": "ldo-block.svg",
+    "answer": 50,
+    "tolerance": 0.03,
+    "units": "µV",
+    "explanation": "60 dB is a factor of 1000 in voltage, so 50 mV / 1000 = 50 µV. PSRR usually falls at higher frequencies, so check it at the switcher's actual frequency and its harmonics.",
+    "source": "original",
+    "sourceId": "ldo-006"
+  },
+  {
+    "id": 99,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "LDO efficiency",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "An LDO produces 1.8 V from a 3.3 V rail at 500 mA (ignore ground current). What is its efficiency, in percent?",
+    "image": "ldo-block.svg",
+    "answer": 54.545455,
+    "tolerance": 0.01,
+    "units": "%",
+    "explanation": "With input current equal to output current, η = Vout/Vin = 1.8/3.3 ≈ 54.5%. The other 1.5 V × 0.5 A = 0.75 W heats the package.",
+    "source": "original",
+    "sourceId": "ldo-007"
+  },
+  {
+    "id": 100,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "LDO implementation",
+    "difficulty": 1,
+    "type": "open",
+    "prompt": "You're reviewing a schematic: an adjustable LDO is drawn with only its two feedback resistors. What's missing, and why does each part matter?",
+    "image": "ldo-block.svg",
+    "answer": "Input capacitor placed at the IN pin, so the regulator sees a low source impedance during load steps and doesn't oscillate with long supply traces. Output capacitor with the value and ESR range the datasheet's stability section allows, because it sets the loop's dominant pole and the transient response. Depending on the part: a noise-reduction/soft-start capacitor on the reference, a defined EN connection (pull-up, or driven by a sequencer), and a pull-up on power-good. Thermal copper and vias under the exposed pad so dissipation stays within θJA.",
+    "keyPoints": [
+      "Input cap at IN pin",
+      "Output cap meeting the datasheet's stability (value/ESR) range",
+      "NR/SS cap if the part has one",
+      "EN and PG connections defined",
+      "Thermal copper / vias"
+    ],
+    "explanation": "A missing or wrong-type output capacitor is the classic cause of an oscillating LDO.",
+    "source": "original",
+    "sourceId": "ldo-008"
+  },
+  {
+    "id": 182,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Voltage divider as supply",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why shouldn't you use a resistor divider to power a 3.3 V load from 12 V?",
+    "image": "voltage-divider-loaded.svg",
+    "choices": [
+      "The output would be negative",
+      "Resistors can't handle DC",
+      "Dividers only work with AC",
+      "The output voltage depends on the load current (no regulation) and the divider wastes power"
+    ],
+    "answerIndex": 3,
+    "explanation": "The load parallels the bottom resistor, so Vout sags as current varies. Making the divider stiff wastes lots of current. Use a regulator. Dividers are fine for scaling signals into high-impedance inputs.",
+    "source": "web",
+    "sourceId": "ldo-009"
+  },
+  {
+    "id": 183,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Topology choice",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "You need +5 V at 50 mA from a 9 V battery for a noise-sensitive analog sensor. Best first choice?",
+    "image": "ldo-block.svg",
+    "choices": [
+      "A resistor divider",
+      "A flyback converter",
+      "A boost converter",
+      "An LDO: low noise, simple, and only 0.2 W lost at this current"
+    ],
+    "answerIndex": 3,
+    "explanation": "At 50 mA, (9 − 5) × 0.05 = 0.2 W is fine thermally, but efficiency is only 56%, which costs battery life. If battery life dominates, use a buck followed by an LDO or a low-noise buck. This is a common new-grad prompt (r/AskEngineers).",
+    "source": "web",
+    "sourceId": "ldo-010"
+  },
+  {
+    "id": 184,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Post-regulation",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A design needs high efficiency AND a very clean analog rail from a high input voltage. Typical architecture?",
+    "image": "ldo-block.svg",
+    "choices": [
+      "Resistor divider then LDO",
+      "Buck down to slightly above the target, then an LDO with good PSRR at the buck's switching frequency",
+      "Boost then LDO",
+      "One big LDO from the high input"
+    ],
+    "answerIndex": 1,
+    "explanation": "The buck handles the big step efficiently; the LDO (with ~300–500 mV of headroom) cleans up switching ripple. Check LDO PSRR at fsw.",
+    "source": "web",
+    "sourceId": "ldo-011"
+  },
+  {
+    "id": 185,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Quiescent current",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why does quiescent current (Iq) matter for a battery-powered regulator?",
+    "choices": [
+      "It sets the maximum output current",
+      "It's drawn continuously even at no load, draining the battery during sleep",
+      "It only matters at full load",
+      "It determines dropout"
+    ],
+    "answerIndex": 1,
+    "explanation": "Wearables spend most of their life asleep. A 50 µA Iq versus 1 µA can dominate standby battery life.",
+    "source": "web",
+    "sourceId": "ldo-012"
+  },
+  {
+    "id": 186,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Power sequencing",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why do SoCs and FPGAs often require power rails to come up in a specific sequence?",
+    "choices": [
+      "Because regulators can't start at the same time",
+      "To reduce cost",
+      "To avoid latch-up, I/O backfeeding through ESD diodes and undefined states; datasheets specify order and timing",
+      "To lower EMI"
+    ],
+    "answerIndex": 2,
+    "explanation": "E.g. core before I/O. Implemented with PG-to-EN chaining, RC delays, sequencer ICs or a PMIC. Validation checks timing on a multi-channel scope, which matches the Apple postings' 'SoC bring-up'.",
+    "source": "web",
+    "sourceId": "ldo-013"
+  },
+  {
+    "id": 340,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Feedback divider",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "In the LDO shown, Vref = 0.8 V and R2 (bottom) = 10 kΩ. What should R1 (top) be for Vout = 3.3 V, in kΩ?",
+    "image": "ldo-block.svg",
+    "answer": 31.25,
+    "tolerance": 0.03,
+    "units": "kΩ",
+    "explanation": "Vout = Vref(1 + R1/R2), so R1 = R2(Vout/Vref − 1) = 10k × 3.125 = 31.25 kΩ (use 31.6 kΩ, 1%). The same formula sets most buck converter outputs too.",
+    "source": "original",
+    "sourceId": "ldo-014"
+  },
+  {
+    "id": 341,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Feedback divider",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "Same LDO (Vref = 0.8 V, R1 = 31.6 kΩ, R2 = 10 kΩ, both ±1%). What is the worst-case maximum output from resistor tolerance alone, in V?",
+    "image": "ldo-block.svg",
+    "answer": 3.379071,
+    "tolerance": 0.005,
+    "units": "V",
+    "explanation": "Worst case high: R1 at +1% and R2 at −1%: 0.8 × (1 + 31.916/9.9) ≈ 3.379 V (nominal 3.328 V). Add the reference tolerance (often ±1–2%) for the full error budget.",
+    "source": "original",
+    "sourceId": "ldo-015"
+  }
+]

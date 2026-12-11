@@ -1,0 +1,453 @@
+[
+  {
+    "id": 93,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "MOSFET as a switch",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A 3.3 V microcontroller pin (8 mA max) must switch an LED strip that draws 300 mA from 5 V. Which approach is right?",
+    "image": "nmos-lowside-switch.svg",
+    "choices": [
+      "Wire the strip directly to the GPIO and lower the series resistor",
+      "A logic-level N-MOSFET as a low-side switch: strip from 5 V to the drain, source to ground, GPIO to the gate through a small resistor, with a gate pull-down",
+      "Parallel four GPIO pins to share the current",
+      "Put a large capacitor across the strip so the pin only supplies the average current"
+    ],
+    "answerIndex": 1,
+    "explanation": "The pin only charges the gate; the 5 V rail supplies the 300 mA through the FET. Pick a part whose RDS(on) is specified at VGS = 2.5–3.3 V, and add the pull-down so the strip stays off while the MCU is in reset.",
+    "source": "original",
+    "sourceId": "semi-001"
+  },
+  {
+    "id": 122,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Diodes",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A small-signal diode is reverse-biased beyond its rated reverse voltage. What happens?",
+    "image": "plot-diode-iv.svg",
+    "choices": [
+      "It blocks better as the voltage rises",
+      "It enters breakdown: reverse current rises sharply at nearly constant voltage and the part is damaged unless the current is limited",
+      "It starts conducting forward",
+      "Its capacitance drops to zero and nothing else changes"
+    ],
+    "answerIndex": 1,
+    "explanation": "Below breakdown only a small leakage current flows. Past it, avalanche multiplication makes current climb steeply. Zener diodes are designed to operate there safely; ordinary diodes are not.",
+    "source": "original",
+    "sourceId": "semi-002"
+  },
+  {
+    "id": 123,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Schottky",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "For an asynchronous 5 V → 3.3 V buck switching at 500 kHz, why choose a Schottky catch diode over a 1N4007?",
+    "choices": [
+      "The 1N4007 can't carry 1 A",
+      "Its forward drop is lower (≈0.3–0.45 V) and it has essentially no reverse recovery; the 1N4007 is a slow rectifier whose recovery current would add large losses at 500 kHz",
+      "Schottkys have higher reverse-voltage ratings",
+      "Schottkys have lower leakage when hot"
+    ],
+    "answerIndex": 1,
+    "explanation": "Schottkys are majority-carrier devices: no stored charge, so they turn off fast. The downsides are higher leakage (rising strongly with temperature) and usually lower voltage ratings.",
+    "source": "original",
+    "sourceId": "semi-003"
+  },
+  {
+    "id": 124,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Zener",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A 5.1 V Zener regulator runs from 12 V. The load draws 10 mA and the Zener needs at least 5 mA. What series resistance is needed, in Ω?",
+    "image": "zener-regulator.svg",
+    "answer": 460,
+    "tolerance": 0.01,
+    "units": "Ω",
+    "explanation": "The resistor carries load plus Zener current: 15 mA. R = (12 − 5.1)/15 mA = 460 Ω. At no load, the Zener takes all 15 mA, dissipating about 77 mW.",
+    "source": "original",
+    "sourceId": "semi-004"
+  },
+  {
+    "id": 125,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "MOSFET regions",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "An NMOS has Vth = 2 V and is driven with VGS = 5 V. Its VDS is 0.5 V. Which region is it in?",
+    "image": "plot-mosfet-iv.svg",
+    "choices": [
+      "Linear (ohmic), because VDS < VGS − Vth = 3 V; it behaves like a resistor (RDS(on))",
+      "Saturation, because VGS > Vth",
+      "Avalanche breakdown",
+      "Cutoff"
+    ],
+    "answerIndex": 0,
+    "explanation": "Saturation needs VDS ≥ VGS − Vth. Here 0.5 V < 3 V, so the channel is not pinched off and current is roughly proportional to VDS, which is where a switch should operate.",
+    "source": "original",
+    "sourceId": "semi-005"
+  },
+  {
+    "id": 126,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "MOSFET basics",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why does a MOSFET gate draw current only while switching, and essentially none while held on?",
+    "choices": [
+      "The body diode supplies the gate current",
+      "The gate is insulated from the channel by oxide, so it behaves like a capacitor: current flows only to change its charge",
+      "Gate current flows only when the drain is at a high voltage",
+      "The gate has a built-in current limiter"
+    ],
+    "answerIndex": 1,
+    "explanation": "The gate field inverts the region under the oxide to form the channel; no DC path exists. Switching takes charge Qg each transition, so gate drive power is Qg·Vdrv·fsw, which is near zero at DC.",
+    "source": "original",
+    "sourceId": "semi-006"
+  },
+  {
+    "id": 127,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Level shifting",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "Design a bidirectional 1.8 V ↔ 3.3 V translator for an open-drain line using a single NMOS, explain how it works in both directions, and state its limits.",
+    "answer": "Gate to 1.8 V, source to the 1.8 V-side line, drain to the 3.3 V-side line, with a pull-up on each side to its own rail. Idle: both lines high, VGS ≈ 0, FET off. If the 1.8 V side pulls low, VGS = 1.8 V, the FET turns on and pulls the 3.3 V side low. If the 3.3 V side pulls low, the body diode drags the 1.8 V side down until VGS passes Vth, then the channel finishes the job. Limits: rising edges come only from the pull-ups (RC limited, so speed is modest), the FET needs a Vth well below 1.8 V, and it only suits open-drain signals.",
+    "keyPoints": [
+      "Gate at the low rail; pull-ups on both sides",
+      "Low side pulls low: FET turns on",
+      "High side pulls low: body diode then channel",
+      "Needs low-Vth FET",
+      "Slow RC rise; open-drain only"
+    ],
+    "explanation": "For push-pull or faster signals, use a dedicated translator IC.",
+    "source": "original",
+    "sourceId": "semi-007"
+  },
+  {
+    "id": 187,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "BJT vs MOSFET",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A key practical difference between a BJT and a MOSFET as a switch:",
+    "image": "bjt-switch.svg",
+    "choices": [
+      "MOSFETs can't switch DC",
+      "MOSFETs always have higher on-resistance",
+      "BJTs have no saturation voltage",
+      "A BJT is current-controlled (needs continuous base current); a MOSFET is voltage-controlled (gate needs charge only when switching)"
+    ],
+    "answerIndex": 3,
+    "explanation": "BJT: Vce(sat) ≈ 0.1–0.3 V and Ib ≈ Ic/β(forced ~10–20). MOSFET: RDS(on) loss I²R and gate charge Qg. MOSFETs dominate power switching; BJTs remain common in cheap low-current and analog roles.",
+    "source": "web",
+    "sourceId": "semi-008"
+  },
+  {
+    "id": 188,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "BJT switch",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "An NPN switches a 100 mA load from a 3.3 V GPIO. Using a forced β of 20 and Vbe = 0.7 V, what base resistor should you use, in Ω?",
+    "image": "bjt-switch.svg",
+    "answer": 520,
+    "tolerance": 0.03,
+    "units": "Ω",
+    "explanation": "Ib = 100 mA/20 = 5 mA. Rb = (3.3 − 0.7)/5 mA = 520 Ω, so use 510 Ω. A forced β well below the datasheet hFE guarantees saturation.",
+    "source": "original",
+    "sourceId": "semi-009"
+  },
+  {
+    "id": 189,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Diode",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A half-wave rectifier with a silicon diode is fed a 10 V-peak sine. What is the peak output voltage across the resistive load, in V?",
+    "image": "half-wave-rectifier.svg",
+    "answer": 9.3,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "Vpk(out) = 10 − 0.7 = 9.3 V on positive half-cycles and 0 on negative half-cycles.",
+    "source": "original",
+    "sourceId": "semi-010"
+  },
+  {
+    "id": 190,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Rectifiers",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "How does a full-bridge rectifier differ from a half-wave rectifier?",
+    "image": "full-bridge-rectifier.svg",
+    "choices": [
+      "It outputs AC",
+      "It uses one diode",
+      "It conducts only on negative half-cycles",
+      "It conducts on both half-cycles (output ripple at 2× line frequency), with two diode drops in the path"
+    ],
+    "answerIndex": 3,
+    "explanation": "Four diodes steer both polarities to the same output polarity. Ripple at 120 Hz (on 60 Hz mains) needs half the filter capacitance of a half-wave design.",
+    "source": "web",
+    "sourceId": "semi-011"
+  },
+  {
+    "id": 191,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "MOSFET specs",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Selecting an N-MOSFET for a 12 V, 10 A low-side switch driven by 3.3 V logic: which spec set matters most?",
+    "image": "nmos-lowside-switch.svg",
+    "choices": [
+      "VDS rating with margin, RDS(on) specified at VGS = 2.5–3.3 V, current/thermal (θJA), and gate charge",
+      "Breakdown of the body diode in reverse",
+      "Only the VDS rating",
+      "Only the package size"
+    ],
+    "answerIndex": 0,
+    "explanation": "RDS(on) is often specified at 10 V; at 3.3 V it may be much higher or not guaranteed. VGS(th) is where the FET only starts conducting, not where it's fully on. Check SOA if it lingers in the linear region.",
+    "source": "web",
+    "sourceId": "semi-012"
+  },
+  {
+    "id": 192,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Body diode",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why does every power MOSFET have a 'body diode'?",
+    "choices": [
+      "It's only present in PMOS devices",
+      "It's a Zener for gate protection",
+      "It's added for ESD protection",
+      "It's an intrinsic PN junction formed by the source-body short and the drain region; it conducts when VDS reverses"
+    ],
+    "answerIndex": 3,
+    "explanation": "The body diode is used for freewheeling in bridges, but it's slow (reverse recovery) and lossy. This is why back-to-back FETs are needed for true bidirectional blocking.",
+    "source": "web",
+    "sourceId": "semi-013"
+  },
+  {
+    "id": 302,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Rectifiers",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which plot is the output of the half-wave rectifier shown (resistive load)?",
+    "image": "half-wave-rectifier.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-halfwave.svg",
+      "wave-sine-copy.svg",
+      "wave-fullwave.svg",
+      "wave-clipped.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "The diode conducts only on positive half-cycles (output ≈ vin − 0.7 V) and blocks the negative ones, so the output is 0 V then.",
+    "source": "original",
+    "sourceId": "semi-014"
+  },
+  {
+    "id": 303,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Rectifiers",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which plot is the output of the full-bridge rectifier shown?",
+    "image": "full-bridge-rectifier.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-sine-copy.svg",
+      "wave-fullwave.svg",
+      "wave-halfwave.svg",
+      "wave-halfwave-cap.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "Both half-cycles are steered to the same polarity, so the output has humps at twice the line frequency, each about two diode drops below the input peak.",
+    "source": "original",
+    "sourceId": "semi-015"
+  },
+  {
+    "id": 304,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Rectifiers",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A large filter capacitor is added across the half-wave rectifier's load. Which plot is now the output?",
+    "image": "half-wave-rectifier.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-halfwave-cap.svg",
+      "wave-fullwave.svg",
+      "wave-halfwave.svg",
+      "wave-sine-copy.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "The cap charges to the peak through the diode, then supplies the load between peaks and droops slowly (ripple ≈ I/(f·C)). The diode only conducts briefly near each peak, in high-current pulses.",
+    "source": "original",
+    "sourceId": "semi-016"
+  },
+  {
+    "id": 323,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Identify rectifier",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "The output has a positive hump on every half-cycle of the input sine. Which circuit?",
+    "image": "wave-fullwave.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "full-bridge-rectifier.svg",
+      "rc-highpass.svg",
+      "zener-regulator.svg",
+      "half-wave-rectifier.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "Full-wave rectification flips negative half-cycles positive. A half-wave rectifier would output nothing during the negative half.",
+    "source": "original",
+    "sourceId": "semi-017"
+  },
+  {
+    "id": 324,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Identify rectifier",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "The output follows positive half-cycles and is zero during negative ones. Which circuit?",
+    "image": "wave-halfwave.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "full-bridge-rectifier.svg",
+      "comparator.svg",
+      "half-wave-rectifier.svg",
+      "opamp-inverting.svg"
+    ],
+    "answerIndex": 2,
+    "explanation": "One series diode passes only the positive half-cycles to the load.",
+    "source": "original",
+    "sourceId": "semi-018"
+  },
+  {
+    "id": 330,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Zener regulator",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "In the Zener shunt regulator shown (12 V in, Rs = 100 Ω, Dz = 5.1 V), the load draws 30 mA. How much current flows through the Zener, in mA?",
+    "image": "zener-regulator.svg",
+    "answer": 39,
+    "tolerance": 0.03,
+    "units": "mA",
+    "explanation": "Current through Rs = (12 − 5.1)/100 = 69 mA. The load takes 30 mA, so the Zener takes 39 mA and dissipates 5.1 × 0.039 ≈ 0.2 W. With no load, the Zener would take all 69 mA (0.35 W), which is the worst case for its power rating.",
+    "source": "original",
+    "sourceId": "semi-019"
+  },
+  {
+    "id": 331,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Zener regulator",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "Same Zener regulator (12 V, Rs = 100 Ω, 5.1 V). What's the maximum load current before regulation is lost, assuming the Zener needs at least 5 mA, in mA?",
+    "image": "zener-regulator.svg",
+    "answer": 64,
+    "tolerance": 0.03,
+    "units": "mA",
+    "explanation": "I_Rs = 69 mA is fixed while regulating. The Zener needs at least 5 mA, so the load can take up to 64 mA. Beyond that, vout droops below 5.1 V.",
+    "source": "original",
+    "sourceId": "semi-020"
+  },
+  {
+    "id": 336,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Rectifiers",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The full-bridge rectifier shown is fed 12 V RMS. With 0.7 V per diode, what's the peak output voltage, in V?",
+    "image": "full-bridge-rectifier.svg",
+    "answer": 15.570563,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "Vpk = 12√2 = 16.97 V. Two diodes conduct in series each half-cycle, so 16.97 − 1.4 ≈ 15.6 V.",
+    "source": "original",
+    "sourceId": "semi-021"
+  },
+  {
+    "id": 337,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Rectifiers",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "A half-wave rectifier (60 Hz) feeds a 1,000 µF filter cap and draws 100 mA. Approximately what peak-to-peak ripple results, in V?",
+    "image": "half-wave-rectifier.svg",
+    "answer": 1.666667,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "ΔV ≈ I/(f·C) = 0.1/(60 × 0.001) ≈ 1.67 V. A full-wave rectifier recharges at 120 Hz, halving the ripple to about 0.83 V.",
+    "source": "original",
+    "sourceId": "semi-022"
+  },
+  {
+    "id": 343,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "BJT switch",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "In the NPN switch shown, a 3.3 V GPIO drives Rb = 1 kΩ (Vbe = 0.7 V). The load needs 150 mA and the transistor's minimum hFE is 100. Will it saturate? Give the base current, in mA.",
+    "image": "bjt-switch.svg",
+    "answer": 2.6,
+    "tolerance": 0.03,
+    "units": "mA",
+    "explanation": "Ib = (3.3 − 0.7)/1k = 2.6 mA. Required Ib at the edge of saturation = 150/100 = 1.5 mA, and the forced β = 150/2.6 ≈ 58 < 100, so yes, it saturates with margin.",
+    "source": "original",
+    "sourceId": "semi-023"
+  },
+  {
+    "id": 364,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Diodes",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "On the diode I-V curve shown, what is the current like for moderate reverse voltages (left of the origin, before the steep drop)?",
+    "image": "plot-diode-iv.svg",
+    "choices": [
+      "Exactly zero at all temperatures",
+      "Exponentially growing forward current",
+      "A tiny, nearly constant reverse leakage current",
+      "Large current proportional to voltage"
+    ],
+    "answerIndex": 2,
+    "explanation": "Reverse saturation (leakage) current is nA–µA for silicon PN diodes and higher for Schottkys, roughly doubling every ~10 °C. The steep drop further left is reverse breakdown.",
+    "source": "original",
+    "sourceId": "semi-024"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "name": "buckshot",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "preview:pages": "node scripts/serve-subpath.mjs",
+    "test": "vitest run",
+    "e2e": "node scripts/e2e-smoke.mjs",
+    "validate": "node scripts/validate-bank.mjs",
+    "next-id": "node scripts/next-id.mjs",
+    "import-bank": "node scripts/import-bank.mjs",
+    "upload-folder": "node scripts/make-upload.mjs"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.3.1",
+    "katex": "^0.16.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.49.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

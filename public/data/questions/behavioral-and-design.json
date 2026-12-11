@@ -1,0 +1,212 @@
+[
+  {
+    "id": 28,
+    "topic": "behavioral-and-design",
+    "subtopic": "Resume deep-dive",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "'Walk me through the architecture of [a project on your resume], end to end.' (In the user's interview this was an AI-assisted ETL trace analyzer at AMD.)",
+    "answer": "Structure it top-down: (1) the problem and who used it, (2) the interface, i.e. how a user interacts with it, (3) the main blocks and data flow, input to processing to output (e.g. engineer drops a trace, an agent interprets the question, calls internal parsing tools, aggregates metrics, produces a diagnosis), (4) your specific ownership and the hardest technical decision, (5) how you validated it worked (test cases, accuracy, users), and (6) results and what you'd change. Draw a block diagram if you have a whiteboard.",
+    "keyPoints": [
+      "Problem and user first",
+      "Block diagram / data flow",
+      "What YOU built vs the team",
+      "Key tradeoff or hard bug",
+      "How you validated it",
+      "Quantified result and next steps"
+    ],
+    "explanation": "Every interviewer in the user's notes started with resume projects. Have a 2-minute and a 10-minute version of each project.",
+    "source": "user-pdf",
+    "sourceId": "beh-001"
+  },
+  {
+    "id": 273,
+    "topic": "behavioral-and-design",
+    "subtopic": "Tell me about a failure",
+    "difficulty": 1,
+    "type": "open",
+    "prompt": "Tell me about a time a design or test didn't work the first time. What did you do?",
+    "answer": "Use STAR (Situation, Task, Action, Result) with technical depth. Situation: what you were building. Problem: the observed symptom with numbers. Actions: your hypotheses, the measurements that ruled each in or out, the root cause you found. Result: the fix, verification, and what you changed in your process (checklists, test points, reviews). Emphasize ownership and calm, structured debugging.",
+    "keyPoints": [
+      "Concrete symptom with data",
+      "Hypothesis-driven measurements",
+      "Root cause, not just a fix",
+      "Verification",
+      "Lesson/process change"
+    ],
+    "explanation": "Tesla interviewers listen for what you personally measured (Voltage Learning guide).",
+    "source": "web",
+    "sourceId": "beh-002"
+  },
+  {
+    "id": 274,
+    "topic": "behavioral-and-design",
+    "subtopic": "Explain to non-engineer",
+    "difficulty": 1,
+    "type": "open",
+    "prompt": "Explain how a buck converter works to a non-engineer (e.g. a program manager).",
+    "answer": "'It's like a very fast light switch plus a flywheel. The switch connects the input power on and off hundreds of thousands of times a second. The coil (inductor) and capacitor smooth those pulses into a steady, lower voltage, like a flywheel smoothing out pedal pushes. By changing how long the switch stays on each time, we set the output voltage. Because the switch is either fully on or fully off, very little energy is wasted as heat, which is why it's about 90%+ efficient compared with simply burning off the extra voltage.'",
+    "keyPoints": [
+      "Analogy (switch + flywheel/water)",
+      "On-time sets output",
+      "Why it's efficient",
+      "No jargon"
+    ],
+    "explanation": "Communication to all levels is a listed preferred qualification in both Apple postings.",
+    "source": "web",
+    "sourceId": "beh-003"
+  },
+  {
+    "id": 275,
+    "topic": "behavioral-and-design",
+    "subtopic": "Prioritization",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "You have three open hardware issues before a build deadline and can only fix one fully. How do you prioritize?",
+    "answer": "Assess each by severity (safety, data loss, functional, cosmetic), occurrence rate and units affected, detectability, and whether it blocks other teams or the build. Consider the cost and risk of each fix and whether workarounds exist. Communicate status and tradeoffs to the program manager and stakeholders early with data. Fix the highest-risk issue, and document or mitigate the others with a plan and owners.",
+    "keyPoints": [
+      "Severity/occurrence/detectability",
+      "Blocking impact",
+      "Workarounds and fix risk",
+      "Communicate early with data",
+      "Plan for the rest"
+    ],
+    "explanation": "Apple postings stress 'communicate status on concurrent priorities, open issues, and deadlines.'",
+    "source": "web",
+    "sourceId": "beh-004"
+  },
+  {
+    "id": 276,
+    "topic": "behavioral-and-design",
+    "subtopic": "Why this role",
+    "difficulty": 1,
+    "type": "open",
+    "prompt": "Why hardware validation/integration, and why this company?",
+    "answer": "Connect your hands-on experience (bring-up, debugging, test automation, a power-electronics project) to the role's duties. Show you enjoy finding root causes and building tools that make testing repeatable. Show specific interest in the product (e.g. the scale of Apple's consumer hardware or Tesla's vehicle and energy hardware) and what you want to learn. Keep it under 90 seconds and genuine.",
+    "keyPoints": [
+      "Concrete experiences mapped to duties",
+      "Root-cause / automation motivation",
+      "Specific product interest",
+      "Concise"
+    ],
+    "explanation": "",
+    "source": "original",
+    "sourceId": "beh-005"
+  },
+  {
+    "id": 277,
+    "topic": "behavioral-and-design",
+    "subtopic": "Design: sensor front end",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "System design: you're given four noisy gyroscope analog outputs and must send a clean signal to a microcontroller. What processing would you add?",
+    "answer": "Understand the signal first: bandwidth needed, noise spectrum, amplitude, output impedance. Analog path: buffer if needed, gain/offset to fit the ADC range, an anti-alias low-pass filter (cutoff above the signal band, well below fs/2), a good reference and clean supply (LDO/filtering), and differential routing. Digital path: oversample and average, digital filtering (FIR/IIR), and sensor fusion. Averaging N uncorrelated sensors improves SNR by √N. Calibrate offset and gain over temperature. Consider just using digital-output gyros.",
+    "keyPoints": [
+      "Characterize signal/noise bandwidth",
+      "Gain/offset to ADC range",
+      "Anti-alias filter",
+      "Clean reference/supply",
+      "Averaging 4 sensors improves SNR by √4 = 2×",
+      "Digital filtering and calibration"
+    ],
+    "explanation": "Asked at an Apple sensing onsite.",
+    "source": "web",
+    "sourceId": "beh-006"
+  },
+  {
+    "id": 278,
+    "topic": "behavioral-and-design",
+    "subtopic": "Design: motor drive",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Design a circuit to let a microcontroller drive a 12 V DC motor (one direction, variable speed).",
+    "image": "relay-flyback.svg",
+    "answer": "Use a low-side logic-level N-MOSFET with the motor from 12 V to drain, PWM from the MCU (e.g. 20 kHz+ to avoid audible noise) through a gate resistor, and a gate pulldown so it's off at boot. Put a flyback/freewheeling diode (Schottky) across the motor. Add bulk and ceramic caps at the supply. Size the MOSFET for stall current (V/Rwinding) and thermal. Add current sensing and a fuse for stall/short protection. Keep motor ground currents away from MCU ground (layout). Use an H-bridge if bidirectional.",
+    "keyPoints": [
+      "Logic-level low-side MOSFET + PWM",
+      "Gate resistor + pulldown",
+      "Freewheeling diode",
+      "Size for stall current",
+      "Decoupling, protection, current sense",
+      "H-bridge for reverse"
+    ],
+    "explanation": "Listed by a hiring manager on r/AskEngineers as a must-answer new-grad question.",
+    "source": "web",
+    "sourceId": "beh-007"
+  },
+  {
+    "id": 279,
+    "topic": "behavioral-and-design",
+    "subtopic": "Design: 5 V from 9 V",
+    "difficulty": 1,
+    "type": "open",
+    "prompt": "You need +5 V from a +9 V supply. How would you do it and what would you consider?",
+    "answer": "Ask about load current, noise sensitivity, efficiency and thermal limits, cost, size, and the input range and transients. At low current or for a noise-sensitive load, use an LDO (check dissipation = 4 V × I). At higher current or when on battery, use a buck (efficiency, but ripple, EMI and layout care). For both clean and efficient, use a buck followed by an LDO. Add input protection (reverse polarity, TVS), caps per datasheet, and verify ripple, transient response and thermal.",
+    "keyPoints": [
+      "Clarify load current and noise needs",
+      "LDO dissipation math",
+      "Buck for efficiency",
+      "Buck + LDO hybrid",
+      "Protection and validation"
+    ],
+    "explanation": "From r/AskEngineers new-grad list.",
+    "source": "web",
+    "sourceId": "beh-008"
+  },
+  {
+    "id": 280,
+    "topic": "behavioral-and-design",
+    "subtopic": "Schematic walk-through",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "The interviewer shows you an unfamiliar schematic page and asks what it does. How do you approach it?",
+    "answer": "Narrate as you go: find the power entry and rails first, then identify functional blocks by recognizable patterns (regulators, protection diodes, filters, op-amp stages, connectors, MCU interfaces), and circle them. For each block, state its function and why each part is there ('this TVS protects against ESD at the connector; this RC is an anti-alias filter at ~1 kHz'). Then trace signal flow input to output, and ask clarifying questions where it's ambiguous.",
+    "keyPoints": [
+      "Start at power",
+      "Group into functional blocks",
+      "Explain each part's purpose",
+      "Trace signal flow",
+      "Think aloud, ask questions"
+    ],
+    "explanation": "Reported as common by an r/ECE commenter.",
+    "source": "web",
+    "sourceId": "beh-009"
+  },
+  {
+    "id": 281,
+    "topic": "behavioral-and-design",
+    "subtopic": "Python test script",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Describe a test automation script you'd write to log a DUT's current over a 24-hour soak and flag anomalies.",
+    "answer": "Use PyVISA to connect to a DMM or power analyzer, configure the range, NPLC and trigger, and read at a fixed interval with timestamps. Write to CSV or a database incrementally (crash-safe), handle instrument timeouts and reconnects, and record ambient temperature. Post-process with pandas: rolling statistics, flag points beyond limits or more than nσ from the rolling mean, and detect step changes. Plot and summarize. Add a heartbeat, alerting, and metadata (DUT serial, firmware, fixture) so results are traceable.",
+    "keyPoints": [
+      "PyVISA/SCPI instrument control",
+      "Timestamped incremental logging",
+      "Error handling/reconnect",
+      "Anomaly detection (limits, rolling σ)",
+      "Metadata for traceability"
+    ],
+    "explanation": "Tesla's posting: 'write and maintain test software to automate test execution, data collection and analysis.'",
+    "source": "web",
+    "sourceId": "beh-010"
+  },
+  {
+    "id": 282,
+    "topic": "behavioral-and-design",
+    "subtopic": "HV safety",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Before working on a 400 V battery-pack test setup, what's a non-negotiable step?",
+    "choices": [
+      "Wear rubber shoes only",
+      "Just turn off the main switch",
+      "Follow lockout/tagout, verify absence of voltage with a rated meter (live-dead-live check), and use rated PPE and tools",
+      "Work quickly to minimize exposure"
+    ],
+    "answerIndex": 2,
+    "explanation": "HV DC above ~60 V is hazardous. Interviewers for Tesla HV validation teams value a safety mindset (Voltage Learning guide).",
+    "source": "web",
+    "sourceId": "beh-011"
+  }
+]

@@ -1,0 +1,455 @@
+[
+  {
+    "id": 121,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Differential signaling",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "LVDS swings only about ±350 mV. Why does it survive noise that would corrupt a 350 mV single-ended signal?",
+    "choices": [
+      "The lines are shielded by the PCB solder mask",
+      "The receiver looks at the difference between two tightly coupled lines, so noise that couples equally to both cancels as common mode",
+      "Each line carries a redundant copy of the data",
+      "LVDS uses much higher current, so noise is negligible"
+    ],
+    "answerIndex": 1,
+    "explanation": "Coupled noise and ground shifts appear on both lines nearly equally and are rejected. Equal and opposite currents also cut emissions. Keep the pair tightly coupled, at its specified differential impedance, and length-matched.",
+    "source": "original",
+    "sourceId": "sipi-001"
+  },
+  {
+    "id": 131,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Reflections",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A 3.3 V step from a 15 Ω driver enters a 60 Ω transmission line. What is the amplitude of the wave launched into the line, in V?",
+    "answer": 2.64,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "At first the line looks like a 60 Ω resistor, so the launch voltage is set by the divider: 3.3 × 60/(15 + 60) = 2.64 V.",
+    "source": "original",
+    "sourceId": "sipi-002"
+  },
+  {
+    "id": 132,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Reflections",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "Same 15 Ω driver and 60 Ω line, with an unterminated (open) far end. What voltage does the receiver see when the first wave arrives, in V?",
+    "answer": 5.28,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "At an open, Γ = +1, so the incident 2.64 V doubles to 5.28 V, a 60% overshoot on a 3.3 V signal that then rings down. A 45 Ω series resistor at the driver would launch 1.65 V and give exactly 3.3 V at the receiver.",
+    "source": "original",
+    "sourceId": "sipi-003"
+  },
+  {
+    "id": 133,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Reflections",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "What is the reflection coefficient Γ when a 50 Ω line drives a 75 Ω load?",
+    "answer": 0.2,
+    "tolerance": 0.02,
+    "units": "",
+    "explanation": "Γ = (ZL − Z0)/(ZL + Z0) = 25/125 = +0.2. A positive Γ means the reflection has the same polarity as the incident wave (a step up at the load).",
+    "source": "original",
+    "sourceId": "sipi-004"
+  },
+  {
+    "id": 134,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Transmission lines",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A signal has a 600 ps rise time and the trace delay is 170 ps/inch. Using the '1/6 of the rise time' rule, above what length (inches) should you treat it as a transmission line?",
+    "answer": 0.588235,
+    "tolerance": 0.03,
+    "units": "in",
+    "explanation": "Critical delay = 600/6 = 100 ps, so the length is 100/170 ≈ 0.59 in (about 15 mm). Rise time matters, not clock frequency: a slow clock with fast edges still needs care.",
+    "source": "original",
+    "sourceId": "sipi-005"
+  },
+  {
+    "id": 135,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Termination",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A driver with 12 Ω output impedance feeds a 50 Ω point-to-point line. What series termination resistor matches the source, in Ω?",
+    "answer": 38,
+    "tolerance": 0.03,
+    "units": "Ω",
+    "explanation": "Series termination makes Rdriver + Rs = Z0, so Rs = 38 Ω (use 39 Ω). The wave launches at half amplitude, doubles at the open receiver, and the reflection is absorbed back at the matched source.",
+    "source": "original",
+    "sourceId": "sipi-006"
+  },
+  {
+    "id": 137,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Return path",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A 5 Gb/s trace runs from L1 to L6 through a via, changing its reference from the L2 ground plane to the L5 ground plane. What should be placed right next to the signal via?",
+    "choices": [
+      "Nothing; return current doesn't change layers",
+      "One or more ground stitching vias connecting L2 and L5, giving the return current a short path between planes",
+      "A test point",
+      "A series resistor"
+    ],
+    "answerIndex": 1,
+    "explanation": "The return current flows on the reference plane under the trace and must also move from L2 to L5. A nearby ground via keeps that loop small; without it the return spreads out, causing an impedance discontinuity, crosstalk and radiation.",
+    "source": "original",
+    "sourceId": "sipi-007"
+  },
+  {
+    "id": 138,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Return path",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "One SPI clock line shows extra ringing and the board fails radiated emissions at its harmonics. The layout shows the trace crosses a gap between a 3.3 V and a 1.8 V plane island. Why does that matter?",
+    "choices": [
+      "Crossing a gap raises the trace's DC resistance",
+      "The return current can't flow under the trace at the gap and detours around it, creating a large loop with high inductance that rings and radiates",
+      "The two plane voltages add to the signal",
+      "It only matters for analog signals"
+    ],
+    "answerIndex": 1,
+    "explanation": "Reroute over a continuous reference, or stitch the two islands with capacitors right at the crossing point if a reroute is impossible.",
+    "source": "original",
+    "sourceId": "sipi-008"
+  },
+  {
+    "id": 139,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Differential pairs",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A differential pair has a 5 mm length mismatch, and the propagation delay is 6.7 ps/mm. How much intra-pair skew does that cause, in ps?",
+    "answer": 33.5,
+    "tolerance": 0.03,
+    "units": "ps",
+    "explanation": "Skew = 5 × 6.7 ≈ 33.5 ps. At 10 Gb/s (100 ps UI) that's a third of a bit. Skew converts differential signal into common mode, closing the eye and raising emissions.",
+    "source": "original",
+    "sourceId": "sipi-009"
+  },
+  {
+    "id": 140,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Crosstalk",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "A quiet trace picks up glitches whenever the adjacent bus switches. How would you tell whether the coupling is mainly capacitive or inductive, and what layout changes reduce it?",
+    "answer": "Capacitive coupling injects current proportional to Cm·dV/dt of the aggressor; inductive coupling induces voltage proportional to Lm·dI/dt. Clues: capacitive noise scales with the aggressor's voltage edges and with the victim's impedance (worse on high-impedance nodes); inductive noise scales with the aggressor's current and the loop area, and shows near-end vs far-end polarity differences. Fixes: more spacing (3W rule or more), a thinner dielectric to the reference plane, shorter parallel runs, orthogonal routing on adjacent layers, stripline instead of microstrip, guard traces stitched to ground, and slower edges where allowed.",
+    "keyPoints": [
+      "Mutual C: dV/dt",
+      "Mutual L: dI/dt",
+      "Distinguish by scaling with voltage edges vs current/loop",
+      "Spacing / 3W",
+      "Close reference plane",
+      "Short parallel runs, orthogonal layers",
+      "Guard traces, slower edges"
+    ],
+    "explanation": "In homogeneous stripline the far-end contributions largely cancel; in microstrip they don't.",
+    "source": "original",
+    "sourceId": "sipi-010"
+  },
+  {
+    "id": 223,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Characteristic impedance",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What is a transmission line's characteristic impedance for a lossless line with per-length L and C?",
+    "choices": [
+      "Z0 = L·C",
+      "Z0 = √(C/L)",
+      "Z0 = √(L/C)",
+      "Z0 = 1/(2π√LC)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Typical PCB targets: 50 Ω single-ended, 85–100 Ω differential. Propagation velocity v = 1/√(LC).",
+    "source": "web",
+    "sourceId": "sipi-011"
+  },
+  {
+    "id": 224,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Eye diagram",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What does an eye diagram show during high-speed validation?",
+    "image": "plot-eye.svg",
+    "choices": [
+      "Clock frequency only",
+      "Many overlaid bit periods; eye height/width reveal noise, jitter, ISI and margin to the receiver mask",
+      "The DC voltage of a rail",
+      "Thermal performance"
+    ],
+    "answerIndex": 1,
+    "explanation": "A closing eye means losses, reflections, crosstalk or jitter. BERTs and scopes with mask testing are listed in the Apple validation posting.",
+    "source": "web",
+    "sourceId": "sipi-012"
+  },
+  {
+    "id": 225,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "VNA / S-parameters",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What do S11 and S21 tell you about a channel measured with a VNA?",
+    "choices": [
+      "Both measure power supply noise",
+      "S11 = DC resistance; S21 = capacitance",
+      "S11 = crosstalk; S21 = jitter",
+      "S11 = reflection at port 1 (return loss, impedance match); S21 = transmission from port 1 to 2 (insertion loss)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Return loss = −20·log|S11|. Insertion loss vs frequency shows channel attenuation. TDR reveals impedance discontinuities along the trace.",
+    "source": "web",
+    "sourceId": "sipi-013"
+  },
+  {
+    "id": 226,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Loss",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why do long PCB traces attenuate high-frequency content more than low?",
+    "choices": [
+      "Copper resistance is constant",
+      "Conductor loss rises with √f (skin effect) and dielectric loss rises with f (loss tangent), causing ISI",
+      "Traces are inductors that block DC",
+      "Solder mask amplifies high frequencies"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mitigation: low-loss materials, shorter routes, wider traces, smooth copper, equalization (CTLE/FFE) in SerDes.",
+    "source": "original",
+    "sourceId": "sipi-014"
+  },
+  {
+    "id": 227,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Propagation delay",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "Signals travel about 6.7 ps/mm in FR-4 stripline. How long is the delay of a 150 mm trace, in ns?",
+    "answer": 1.005,
+    "tolerance": 0.03,
+    "units": "ns",
+    "explanation": "≈1.0 ns. That's why DDR and parallel buses need length matching within tight skew budgets.",
+    "source": "original",
+    "sourceId": "sipi-015"
+  },
+  {
+    "id": 228,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "PDN",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is the 'target impedance' in power-integrity design?",
+    "choices": [
+      "The characteristic impedance of signal traces",
+      "The maximum PDN impedance (vs frequency) that keeps ripple within tolerance: Ztarget = Vdd·ripple% / ΔI",
+      "The input impedance of the VRM's controller",
+      "The impedance of the bulk cap at DC"
+    ],
+    "answerIndex": 1,
+    "explanation": "E.g. 0.8 V, 3% ripple, 10 A transient gives 2.4 mΩ. The VRM, bulk caps, ceramics, package and die capacitance each cover a frequency band.",
+    "source": "web",
+    "sourceId": "sipi-016"
+  },
+  {
+    "id": 229,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Ground bounce",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is ground bounce (simultaneous switching noise)?",
+    "choices": [
+      "Ringing on a single trace due to reflections",
+      "A mechanical vibration of the PCB",
+      "Thermal expansion of ground copper",
+      "Many outputs switching at once drive large di/dt through shared package/ground inductance, creating L·di/dt voltage shifts in the chip's ground"
+    ],
+    "answerIndex": 3,
+    "explanation": "Mitigation: more ground pins/vias, decoupling, slower edge rates, staggered switching.",
+    "source": "original",
+    "sourceId": "sipi-017"
+  },
+  {
+    "id": 230,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Measuring ripple",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What's the right way to measure a converter's output ripple with a scope?",
+    "choices": [
+      "Long ground clip, full bandwidth, 10× probe anywhere on the trace",
+      "Measure at the input connector",
+      "Use a DMM in AC mode",
+      "Tip-and-barrel or a short ground spring at the output cap, 20 MHz bandwidth limit (if the spec says so), AC coupling, 1× or low-attenuation probe"
+    ],
+    "answerIndex": 3,
+    "explanation": "A 15 cm ground lead forms a loop antenna that picks up switching-edge noise as fake spikes. Measure where the load sees the voltage.",
+    "source": "web",
+    "sourceId": "sipi-018"
+  },
+  {
+    "id": 350,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Microstrip vs stripline",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "For the same trace width and dielectric height, which has the faster signal propagation and why?",
+    "image": "microstrip-vs-stripline.svg",
+    "choices": [
+      "They're identical",
+      "Stripline, because it's thinner",
+      "Microstrip, because part of its field is in air, so its effective dielectric constant is lower than stripline's",
+      "Stripline, because it's shielded"
+    ],
+    "answerIndex": 2,
+    "explanation": "v = c/√εeff. Microstrip εeff ≈ 3.0–3.4 on FR-4 vs stripline εr ≈ 4.0–4.3. Stripline has less radiation and crosstalk and essentially no far-end crosstalk.",
+    "source": "original",
+    "sourceId": "sipi-019"
+  },
+  {
+    "id": 365,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "BERT",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "You want to show a 10 Gb/s link has BER ≤ 1e-12 at 95% confidence. With zero errors observed, roughly how long must the BERT run?",
+    "image": "plot-bathtub.svg",
+    "answer": 300,
+    "tolerance": 0.05,
+    "units": "s",
+    "explanation": "With zero errors, the bits needed for 95% confidence are about −ln(0.05)/BER ≈ 3/BER = 3e12 bits. At 10 Gb/s that takes 3e12 / 1e10 = 300 s. This is why BER targets are often checked by extrapolating a bathtub curve instead of running for hours.",
+    "source": "original",
+    "sourceId": "sipi-020"
+  },
+  {
+    "id": 366,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Jitter",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "A link has 10 ps of deterministic jitter (DJ) and 1 ps RMS of random jitter (RJ). Using the dual-Dirac model at BER = 1e-12 (Q ≈ 7.03), what is total jitter TJ?",
+    "image": "plot-eye.svg",
+    "answer": 24.06,
+    "tolerance": 0.03,
+    "units": "ps",
+    "explanation": "TJ(BER) = DJ + 2·Q(BER)·RJ = 10 + 2 × 7.03 × 1 ≈ 24.1 ps. RJ is Gaussian and unbounded, so its contribution grows with how low a BER you specify. DJ is bounded and adds directly.",
+    "source": "original",
+    "sourceId": "sipi-021"
+  },
+  {
+    "id": 367,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "BERT",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What does a bit error rate tester (BERT) actually do?",
+    "choices": [
+      "Sends a known pattern (e.g. PRBS) through the link and counts received bits that differ from it",
+      "Measures the link's characteristic impedance versus distance",
+      "Measures S-parameters of the channel with a swept sine",
+      "Decodes protocol packets and checks CRCs only"
+    ],
+    "answerIndex": 0,
+    "explanation": "A BERT has a pattern generator and an error detector. It compares received bits with the known transmitted pattern, which lets it measure BER directly and, by sweeping sampling time and voltage, bathtub curves and eye contours. Impedance versus distance is TDR, and S-parameters come from a VNA.",
+    "source": "original",
+    "sourceId": "sipi-022"
+  },
+  {
+    "id": 368,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "BERT",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why stress a high-speed link with PRBS31 instead of PRBS7 during validation?",
+    "choices": [
+      "PRBS31 runs at a higher bit rate",
+      "PRBS7 cannot be checked for errors",
+      "PRBS31 is DC-balanced and PRBS7 is not",
+      "PRBS31 has much longer runs of identical bits and a lower-frequency spectrum, which stresses CDR, equalization and baseline wander harder"
+    ],
+    "answerIndex": 3,
+    "explanation": "PRBS7 repeats every 127 bits and has at most 7 identical bits in a row. PRBS31 contains up to 31 identical bits in a row and nearly every bit pattern, which is closer to worst-case real traffic for clock recovery and AC-coupled links. The bit rate is set by the link, not by the pattern.",
+    "source": "original",
+    "sourceId": "sipi-023"
+  },
+  {
+    "id": 369,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Jitter",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Which statement about jitter components is correct?",
+    "choices": [
+      "All jitter adds as RMS, so TJ = √(DJ² + RJ²)",
+      "Deterministic jitter is unbounded and random jitter is bounded",
+      "Random jitter is unbounded (Gaussian), so total jitter depends on the BER you specify; deterministic jitter is bounded",
+      "Jitter only matters for clocks, not data"
+    ],
+    "answerIndex": 2,
+    "explanation": "Random jitter comes from thermal and shot noise and is quoted as an RMS value. Deterministic jitter (data-dependent, duty-cycle distortion, periodic, crosstalk) has a bounded peak-to-peak value. The two do not add as RMS; the dual-Dirac model gives TJ = DJ + 2·Q·RJ.",
+    "source": "original",
+    "sourceId": "sipi-024"
+  },
+  {
+    "id": 370,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "VNA",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Before measuring a channel with a VNA you run a SOLT calibration at the cable ends. What does it remove?",
+    "choices": [
+      "Random noise from the DUT",
+      "The DUT's own insertion loss",
+      "The need to de-embed test fixtures on the board",
+      "The systematic errors of the instrument, cables and adapters up to the reference plane"
+    ],
+    "answerIndex": 3,
+    "explanation": "SOLT (short, open, load, thru) moves the reference plane to the calibration point and removes systematic directivity, source/load match and tracking errors. Fixture traces and connectors on the board beyond that plane still have to be de-embedded (e.g. with 2x-thru) if you want the DUT alone.",
+    "source": "original",
+    "sourceId": "sipi-025"
+  },
+  {
+    "id": 371,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "VNA",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A channel's S21 is −6 dB at the Nyquist frequency. What fraction of the transmitted voltage amplitude reaches the receiver at that frequency?",
+    "answer": 0.501187,
+    "tolerance": 0.02,
+    "units": "× (ratio)",
+    "explanation": "|S21| = 10^(−6/20) ≈ 0.50, so about half the voltage amplitude (a quarter of the power) arrives. This is insertion loss, and receiver equalization has to make up for it.",
+    "source": "original",
+    "sourceId": "sipi-026"
+  },
+  {
+    "id": 372,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "TDR",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A TDR trace of a 85 Ω differential channel shows a short dip to about 70 Ω at a connector. What does that most likely indicate?",
+    "choices": [
+      "Extra series inductance at the connector",
+      "An open circuit",
+      "A perfectly matched transition",
+      "Extra capacitance at the connector (e.g. large pads or a via stub)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Low impedance (a dip) means excess capacitance; a bump up means excess inductance. Large pads, antipads that are too small and via stubs are common causes. An open would jump the trace to a very high impedance.",
+    "source": "original",
+    "sourceId": "sipi-027"
+  }
+]

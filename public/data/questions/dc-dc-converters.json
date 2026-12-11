@@ -1,0 +1,1138 @@
+[
+  {
+    "id": 10,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck converter",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What kind of circuit is this (switch from the source, diode to ground, series inductor, shunt capacitor, load)?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Half-wave rectifier",
+      "Boost converter",
+      "Inverting buck-boost converter",
+      "Asynchronous buck (step-down) converter"
+    ],
+    "answerIndex": 3,
+    "explanation": "The switch chops Vin into a square wave at the switch node; the diode freewheels inductor current when the switch is off; the LC low-pass filter averages the square wave to a DC output = D·Vin. Topology clue: switch in series with the input, inductor in series with the output.",
+    "source": "user-pdf",
+    "sourceId": "dcdc-001"
+  },
+  {
+    "id": 11,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck converter",
+    "difficulty": 1,
+    "type": "open",
+    "prompt": "Explain how this buck converter produces a lower DC output voltage. What do the switch, diode, inductor and capacitor each do?",
+    "image": "buck-converter.svg",
+    "answer": "The switch opens and closes at a fixed frequency, so the switch node sees a square wave between Vin and roughly 0 V (minus a diode drop). Its average is D·Vin, where D is the fraction of time the switch is on. The inductor and capacitor form a second-order low-pass filter well below the switching frequency, so they pass the DC (average) component and reject the switching frequency and its harmonics, leaving Vo ≈ D·Vin with small ripple. When the switch is off, the inductor current can't stop instantly, so the diode turns on and gives that current a path (freewheeling). The capacitor supplies load transients and absorbs inductor ripple current.",
+    "keyPoints": [
+      "Switch node is a square wave from 0 to Vin",
+      "Average of the square wave = D·Vin",
+      "LC is a low-pass filter with cutoff far below fsw",
+      "Diode freewheels inductor current when the switch is off",
+      "Output capacitor smooths ripple and handles load steps"
+    ],
+    "explanation": "This is the exact framing asked at Heron Power: the source/switch makes a square wave and the LC filter keeps only the low-frequency (DC) content.",
+    "source": "user-pdf",
+    "sourceId": "dcdc-002"
+  },
+  {
+    "id": 59,
+    "topic": "dc-dc-converters",
+    "subtopic": "Duty cycle",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "An ideal buck converts 12 V to 3.3 V. What is the duty cycle, in percent?",
+    "image": "buck-converter.svg",
+    "answer": 27.5,
+    "tolerance": 0.03,
+    "units": "%",
+    "explanation": "D = Vout/Vin = 3.3/12 = 27.5%. Real converters need slightly more to cover switch and inductor losses.",
+    "source": "user-pdf",
+    "sourceId": "dcdc-003"
+  },
+  {
+    "id": 60,
+    "topic": "dc-dc-converters",
+    "subtopic": "Efficiency",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A converter draws 2.0 A from 12 V and delivers 4.5 A at 5 V. What is its efficiency, in percent?",
+    "answer": 93.75,
+    "tolerance": 0.03,
+    "units": "%",
+    "explanation": "Pin = 24 W, Pout = 22.5 W, η = 93.75%. 1.5 W becomes heat.",
+    "source": "user-pdf",
+    "sourceId": "dcdc-004"
+  },
+  {
+    "id": 61,
+    "topic": "dc-dc-converters",
+    "subtopic": "PWM",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What does PWM control in a switching converter or motor drive?",
+    "image": "wave-buck-vsw-async.svg",
+    "choices": [
+      "The peak voltage of the source",
+      "The average voltage or power delivered, by varying the on-time fraction (duty cycle) at a fixed frequency",
+      "The resistance of the load",
+      "The frequency of the AC mains"
+    ],
+    "answerIndex": 1,
+    "explanation": "PWM keeps the switch either fully on or fully off (low loss) and sets the average by duty cycle. Filters (LC, or the motor's inductance) smooth it.",
+    "source": "user-pdf",
+    "sourceId": "dcdc-005"
+  },
+  {
+    "id": 62,
+    "topic": "dc-dc-converters",
+    "subtopic": "Transient response",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A 1.0 V rail dips 80 mV when the load steps from 1 A to 10 A, then recovers in 40 µs. What mainly determines the size of the initial dip?",
+    "image": "plot-load-transient.svg",
+    "choices": [
+      "The PCB's solder mask color",
+      "The input fuse rating",
+      "The switching frequency of a different converter",
+      "Output capacitance/ESR/ESL and how fast the control loop responds (loop bandwidth)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Right after the step, the output caps supply the difference until the loop slews the inductor current up. ΔV ≈ ΔI·ESR + ΔI·ESL/dt + charge deficit/C. Higher loop bandwidth and more low-ESR capacitance reduce the dip.",
+    "source": "user-pdf",
+    "sourceId": "dcdc-006"
+  },
+  {
+    "id": 101,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck sizing",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Two buck designs share the same Vin, Vout and ripple-current target. Design B switches four times faster than design A. Roughly how much inductance does B need?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "About half of A's",
+      "The same as A's",
+      "About one quarter of A's",
+      "Four times A's"
+    ],
+    "answerIndex": 2,
+    "explanation": "ΔI = (Vin − Vout)·D/(L·fsw): for the same ΔI, L scales as 1/fsw. The output capacitance for a given ripple voltage also shrinks with frequency. The price is higher switching and gate-drive loss.",
+    "source": "original",
+    "sourceId": "dcdc-007"
+  },
+  {
+    "id": 102,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck waveforms",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A buck converts 12 V to 5 V with a 10 µH inductor in CCM. What is the inductor current's rising slope during the on-time, in A/µs?",
+    "image": "buck-converter.svg",
+    "answer": 0.7,
+    "tolerance": 0.03,
+    "units": "A/µs",
+    "explanation": "During the on-time the inductor sees Vin − Vout = 7 V, so di/dt = 7 V / 10 µH = 0.7 A/µs. During the off-time it falls at Vout/L = 0.5 A/µs, giving the familiar triangle around the load current.",
+    "source": "original",
+    "sourceId": "dcdc-008"
+  },
+  {
+    "id": 103,
+    "topic": "dc-dc-converters",
+    "subtopic": "Volt-second balance",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "In steady state, a buck's inductor sees +19 V for 2 µs, then −5 V for the rest of the cycle. How long is the off-time, in µs?",
+    "image": "buck-converter.svg",
+    "answer": 7.6,
+    "tolerance": 0.03,
+    "units": "µs",
+    "explanation": "The average inductor voltage must be zero, so 19 V × 2 µs = 5 V × t_off, giving t_off = 7.6 µs. The period is 9.6 µs, so D = 2/9.6 ≈ 0.21, which matches 5/24 for a 24 V input.",
+    "source": "original",
+    "sourceId": "dcdc-009"
+  },
+  {
+    "id": 104,
+    "topic": "dc-dc-converters",
+    "subtopic": "Duty extremes",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A buck controller running at 1 MHz needs a minimum off-time of 100 ns. Ideally, what is the highest output it can produce from 5 V, in V?",
+    "image": "buck-converter.svg",
+    "answer": 4.5,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "The period is 1 µs, so the maximum duty is (1 µs − 0.1 µs)/1 µs = 0.9 and Vout(max) = 0.9 × 5 = 4.5 V. Parts with a 100% duty (dropout) mode get around this by skipping off-times.",
+    "source": "original",
+    "sourceId": "dcdc-010"
+  },
+  {
+    "id": 105,
+    "topic": "dc-dc-converters",
+    "subtopic": "Synchronous rectification",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A buck converts 5 V to 1 V at 6 A (D = 0.2). Its 0.45 V Schottky is replaced by an 8 mΩ low-side MOSFET. About how much off-time conduction loss is saved, in W?",
+    "image": "sync-buck.svg",
+    "answer": 1.9296,
+    "tolerance": 0.03,
+    "units": "W",
+    "explanation": "Diode: Vf·I·(1 − D) = 0.45 × 6 × 0.8 = 2.16 W. FET: I²·R·(1 − D) = 36 × 0.008 × 0.8 ≈ 0.23 W. Saving ≈ 1.93 W, which is about a third of the 6 W output, and why low-voltage bucks are almost always synchronous.",
+    "source": "original",
+    "sourceId": "dcdc-011"
+  },
+  {
+    "id": 106,
+    "topic": "dc-dc-converters",
+    "subtopic": "CCM vs DCM",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "An asynchronous buck has 0.8 A peak-to-peak inductor ripple. Below what load current does it enter discontinuous conduction, in A?",
+    "image": "buck-converter.svg",
+    "answer": 0.4,
+    "tolerance": 0.03,
+    "units": "A",
+    "explanation": "The inductor current's valley is I_load − ΔI/2. It reaches zero when I_load = ΔI/2 = 0.4 A, and the diode then blocks any reverse current, so the current sits at zero for part of each cycle.",
+    "source": "original",
+    "sourceId": "dcdc-012"
+  },
+  {
+    "id": 107,
+    "topic": "dc-dc-converters",
+    "subtopic": "Remove a part",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "An asynchronous buck is built without its catch diode by mistake. What is the most likely result at the first switch turn-off?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "The converter runs normally but less efficiently",
+      "The output simply sits at 0 V with no damage",
+      "The inductor current has nowhere to go, so the switch node swings far negative until the switch breaks down, likely destroying it",
+      "The output rises to the input voltage"
+    ],
+    "answerIndex": 2,
+    "explanation": "An inductor's current can't stop instantly. With the diode missing, v = L·di/dt becomes very large and negative at the switch node, avalanching the high-side switch.",
+    "source": "original",
+    "sourceId": "dcdc-013"
+  },
+  {
+    "id": 108,
+    "topic": "dc-dc-converters",
+    "subtopic": "Remove a part",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A buck is fed from a bench supply through a metre of wire and its input ceramic capacitor was never fitted. What will you see?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "No difference, because the bench supply regulates the input",
+      "The inductor saturating at light load",
+      "Large spikes and ringing on the input, since the pulsed switch current must flow through the wire's inductance; noise, possible instability and FET overstress follow",
+      "A lower output voltage only"
+    ],
+    "answerIndex": 2,
+    "explanation": "A buck draws its input current in pulses at the switching frequency. The input capacitor supplies those edges locally and closes the hot loop; without it the loop includes the cable and its microhenries.",
+    "source": "original",
+    "sourceId": "dcdc-014"
+  },
+  {
+    "id": 109,
+    "topic": "dc-dc-converters",
+    "subtopic": "Remove a part",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A buck's output capacitor cracks open. The inductor ripple is 1 A peak-to-peak and the load is a 2 Ω resistor. Roughly how much peak-to-peak ripple appears at the output, in V?",
+    "image": "buck-converter.svg",
+    "answer": 2,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "With no capacitor to absorb the AC current, the whole triangle flows through the load: ΔV = ΔI × R = 1 A × 2 Ω = 2 V p-p. The loop's designed LC double pole is also gone, so regulation suffers.",
+    "source": "original",
+    "sourceId": "dcdc-015"
+  },
+  {
+    "id": 110,
+    "topic": "dc-dc-converters",
+    "subtopic": "Remove a part",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "During rework, someone bridges a buck's inductor with a 0 Ω jumper. What happens when the switch closes?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Efficiency improves because the inductor's loss is gone",
+      "The output becomes D·Vin with less ripple",
+      "The switch connects Vin straight onto the output capacitor, causing very high current pulses limited only by parasitic resistance; the output is no longer a filtered DC",
+      "The output reverses polarity"
+    ],
+    "answerIndex": 2,
+    "explanation": "The inductor limits di/dt and stores energy between cycles. Without it, the output capacitor is hard-charged each cycle and the switch and capacitor see destructive current pulses.",
+    "source": "original",
+    "sourceId": "dcdc-016"
+  },
+  {
+    "id": 111,
+    "topic": "dc-dc-converters",
+    "subtopic": "Switching frequency",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "For a wearable, you can choose a 400 kHz or a 3 MHz version of the same buck IC. What is the main trade-off?",
+    "image": "sync-buck.svg",
+    "choices": [
+      "400 kHz needs smaller parts",
+      "3 MHz is both smaller and more efficient",
+      "3 MHz allows a much smaller inductor and capacitors but costs efficiency, because switching and gate-charge losses scale with frequency",
+      "Frequency only affects EMI, not size or efficiency"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ripple scales as 1/fsw, so passives shrink, but each transition costs energy (V·I overlap, Coss, Qg·Vdrv). Space-constrained products often accept a few percent of efficiency for the smaller footprint.",
+    "source": "original",
+    "sourceId": "dcdc-017"
+  },
+  {
+    "id": 112,
+    "topic": "dc-dc-converters",
+    "subtopic": "Losses",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Your buck measures 82% efficient at full load against a 90% target. How would you find where the power goes, and what would you change?",
+    "image": "sync-buck.svg",
+    "answer": "Estimate each loss bucket and compare with the measured loss (Pin − Pout). High-side FET: conduction I²·RDS(on)·D plus switching overlap and Coss loss, which grow with fsw and Vin. Low-side: I²·RDS(on)·(1 − D), or Vf·I·(1 − D) with a diode, plus dead-time body-diode conduction and reverse recovery. Gate drive Qg·Vdrv·fsw. Inductor DCR (I²·DCR) and core loss. Capacitor ESR·Irms². PCB copper. Check with a thermal camera which part is hottest. Fixes follow the biggest bucket: a lower-RDS(on) or lower-Qg FET, synchronous rectification, lower fsw, a lower-DCR or lower-core-loss inductor, wider copper.",
+    "keyPoints": [
+      "Measured loss vs estimated buckets",
+      "FET conduction and switching loss",
+      "Diode/body-diode and dead time",
+      "Gate charge loss",
+      "Inductor DCR and core loss",
+      "Thermal camera to locate the hot part",
+      "Fix the dominant loss"
+    ],
+    "explanation": "At light load, fixed losses dominate instead, so the answer there is usually PFM/skip mode.",
+    "source": "original",
+    "sourceId": "dcdc-018"
+  },
+  {
+    "id": 113,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck vs linear",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "You need 5 V at 2 A from 12 V. How many more watts does an LDO dissipate than a 90%-efficient buck?",
+    "image": "buck-converter.svg",
+    "answer": 12.888889,
+    "tolerance": 0.03,
+    "units": "W",
+    "explanation": "LDO loss = (12 − 5) × 2 = 14 W. Buck loss = Pout/η − Pout = 10/0.9 − 10 ≈ 1.11 W. The difference is ≈ 12.9 W, which is a heatsink problem for the LDO.",
+    "source": "original",
+    "sourceId": "dcdc-019"
+  },
+  {
+    "id": 165,
+    "topic": "dc-dc-converters",
+    "subtopic": "Boost",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "An ideal boost converter steps 5 V up to 12 V in CCM. What is the duty cycle, in percent?",
+    "image": "boost-converter.svg",
+    "answer": 58.333333,
+    "tolerance": 0.03,
+    "units": "%",
+    "explanation": "Vout = Vin/(1 − D), so D = 1 − Vin/Vout = 1 − 5/12 ≈ 58.3%.",
+    "source": "original",
+    "sourceId": "dcdc-020"
+  },
+  {
+    "id": 166,
+    "topic": "dc-dc-converters",
+    "subtopic": "Boost",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A boost converter outputs 12 V at 1 A from 5 V at 90% efficiency. What is the average input current, in A?",
+    "image": "boost-converter.svg",
+    "answer": 2.666667,
+    "tolerance": 0.03,
+    "units": "A",
+    "explanation": "Pin = 12 W/0.9 = 13.33 W, so Iin = 13.33/5 = 2.67 A. Boost input current is larger than output current, so size the inductor and switch for it.",
+    "source": "original",
+    "sourceId": "dcdc-021"
+  },
+  {
+    "id": 167,
+    "topic": "dc-dc-converters",
+    "subtopic": "Boost",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why can't a simple boost converter disconnect its output from the input (e.g. during shutdown or a short)?",
+    "image": "boost-converter.svg",
+    "choices": [
+      "The switch is normally closed",
+      "The inductor and diode form a DC path from input to output even with the switch off; Vout ≈ Vin − Vf",
+      "The control IC has no enable pin",
+      "The output capacitor blocks DC"
+    ],
+    "answerIndex": 1,
+    "explanation": "A shorted output draws unlimited current through L and D. Synchronous boosts with true load-disconnect add back-to-back FETs.",
+    "source": "original",
+    "sourceId": "dcdc-022"
+  },
+  {
+    "id": 168,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck-boost",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "An inverting buck-boost runs from 12 V at 40% duty in CCM. What is the output voltage, in V?",
+    "image": "buck-boost-inverting.svg",
+    "answer": -8,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "Vout = −Vin·D/(1 − D) = −12 × 0.4/0.6 = −8 V. The output is inverted with respect to ground.",
+    "source": "original",
+    "sourceId": "dcdc-023"
+  },
+  {
+    "id": 169,
+    "topic": "dc-dc-converters",
+    "subtopic": "Flyback",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A flyback has Np:Ns = 4:1, Vin = 48 V and duty cycle 0.4 in CCM. What is the ideal output voltage, in V?",
+    "image": "flyback-converter.svg",
+    "answer": 8,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "Vout = Vin·(Ns/Np)·D/(1 − D) = 48 × 0.25 × 0.667 = 8 V (ignoring diode drop).",
+    "source": "original",
+    "sourceId": "dcdc-024"
+  },
+  {
+    "id": 170,
+    "topic": "dc-dc-converters",
+    "subtopic": "Flyback",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "Same flyback (48 V in, 4:1, Vout = 8 V, diode drop ignored). What does the switch's drain see while it's off, excluding leakage spike, in V?",
+    "image": "flyback-converter.svg",
+    "answer": 80,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "The secondary voltage reflects to the primary: V_reflected = (Np/Ns)·Vout = 32 V. Vds = Vin + Vreflected = 80 V, plus a leakage-inductance spike on top, which is why flybacks need a snubber/clamp.",
+    "source": "original",
+    "sourceId": "dcdc-025"
+  },
+  {
+    "id": 171,
+    "topic": "dc-dc-converters",
+    "subtopic": "Flyback",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "How does a flyback transformer differ from a regular transformer?",
+    "image": "flyback-converter.svg",
+    "choices": [
+      "It transfers energy simultaneously like a forward converter",
+      "It's really a coupled inductor that stores energy in its (gapped) core while the switch is on and releases it to the secondary while off",
+      "It has no magnetizing inductance",
+      "It works only at 50/60 Hz"
+    ],
+    "answerIndex": 1,
+    "explanation": "The dot polarity is reversed so the secondary diode blocks during on-time. The air gap stores energy and prevents saturation. Leakage inductance energy must be clamped (RCD snubber).",
+    "source": "original",
+    "sourceId": "dcdc-026"
+  },
+  {
+    "id": 172,
+    "topic": "dc-dc-converters",
+    "subtopic": "Inductor ripple",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A 12 V to 3.3 V buck runs at 500 kHz with a 4.7 µH inductor. What is the peak-to-peak inductor ripple current, in A?",
+    "image": "buck-converter.svg",
+    "answer": 1.018085,
+    "tolerance": 0.03,
+    "units": "A",
+    "explanation": "ΔI = (Vin − Vout)·D/(L·fsw) = 8.7 × 0.275/(4.7 µH × 500 kHz) ≈ 1.02 A. A common target is 20–40% of full-load current.",
+    "source": "web",
+    "sourceId": "dcdc-027"
+  },
+  {
+    "id": 173,
+    "topic": "dc-dc-converters",
+    "subtopic": "Output ripple",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "With ΔI = 1 A p-p at 500 kHz and a 22 µF output cap (ESR negligible), what's the capacitive output ripple, in mV?",
+    "image": "buck-converter.svg",
+    "answer": 11.363636,
+    "tolerance": 0.03,
+    "units": "mV",
+    "explanation": "ΔV = ΔI/(8·C·fsw) = 1/(8 × 22 µF × 500 kHz) ≈ 11.4 mV. Remember ceramic DC-bias derating can halve the effective C.",
+    "source": "original",
+    "sourceId": "dcdc-028"
+  },
+  {
+    "id": 174,
+    "topic": "dc-dc-converters",
+    "subtopic": "Conduction loss",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A buck's high-side FET has RDS(on) = 20 mΩ, the load is 5 A and D = 0.3. Estimate the high-side conduction loss, in mW.",
+    "image": "sync-buck.svg",
+    "answer": 150,
+    "tolerance": 0.03,
+    "units": "mW",
+    "explanation": "P ≈ I²·R·D = 25 × 0.02 × 0.3 = 150 mW (ignoring ripple, which adds ΔI²/12). The low-side FET conducts for 1 − D, giving 350 mW if it's identical.",
+    "source": "web",
+    "sourceId": "dcdc-029"
+  },
+  {
+    "id": 175,
+    "topic": "dc-dc-converters",
+    "subtopic": "Design",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "Design a buck converter: 12 V in, 3.3 V out, 3 A. Walk through your choices.",
+    "image": "buck-converter.svg",
+    "answer": "Choose a controller or integrated regulator rated above 12 V (with margin for transients, e.g. a 17–24 V part) and ≥3 A. Pick fsw (e.g. 500 kHz to 1 MHz) to trade size against efficiency. D ≈ 0.275. Inductor: target ripple 30% of 3 A ≈ 0.9 A, so L = (12 − 3.3)·0.275/(0.9 × 500k) ≈ 5.3 µH; pick 4.7–5.6 µH with Isat > 3.45 A plus margin and low DCR. Output cap: from ripple and transient targets (e.g. ΔV ≈ ΔI/(8Cf) for 10 mV gives ~22 µF; use 2–3 × 22 µF ceramics, accounting for DC bias). Input caps: ceramics for RMS current ≈ Iout·√(D(1 − D)) ≈ 1.3 A, placed tight to the FETs. Feedback divider sets 3.3 V. Compensation per datasheet. Check losses and thermal, soft-start, OCP, layout (small hot loop, short switch node, quiet feedback routing). Validate: efficiency, regulation, ripple, load transient, startup, thermal.",
+    "keyPoints": [
+      "Pick IC: voltage/current margin, fsw",
+      "D ≈ Vout/Vin",
+      "L from ripple target, Isat & DCR",
+      "Cout from ripple/transient, DC-bias derating",
+      "Cin for RMS current, tight hot loop",
+      "Compensation, soft-start, protection",
+      "Layout and validation plan"
+    ],
+    "explanation": "A common Tesla/Apple-style design prompt (cleverprep, Voltage Learning guides).",
+    "source": "web",
+    "sourceId": "dcdc-030"
+  },
+  {
+    "id": 178,
+    "topic": "dc-dc-converters",
+    "subtopic": "Switch-node ringing",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The buck's switch node shows high-frequency ringing on every rising edge. What causes it?",
+    "image": "sync-buck.svg",
+    "choices": [
+      "The inductor's DC resistance",
+      "Parasitic inductance in the hot loop (input cap to FETs) resonating with the FET output capacitance (Coss)",
+      "Too much output capacitance",
+      "Feedback divider tolerance"
+    ],
+    "answerIndex": 1,
+    "explanation": "f_ring = 1/(2π√(Lloop·Coss)). Fixes: shrink the hot loop (input cap right at the FETs), slow the turn-on (gate resistor, bootstrap resistor), add an RC snubber. Verify with proper probing (short ground spring), since long ground leads add fake ringing.",
+    "source": "web",
+    "sourceId": "dcdc-031"
+  },
+  {
+    "id": 179,
+    "topic": "dc-dc-converters",
+    "subtopic": "PFM",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why do many bucks switch to PFM/skip mode at light load?",
+    "image": "plot-efficiency.svg",
+    "choices": [
+      "To cut fixed switching and gate-drive losses, improving light-load efficiency (at the cost of variable-frequency ripple)",
+      "To protect against overcurrent",
+      "To increase output voltage",
+      "To raise the switching frequency"
+    ],
+    "answerIndex": 0,
+    "explanation": "At light load, switching loss ∝ fsw dominates. PFM switches only as needed. The tradeoff is larger, variable-frequency ripple that may land in audio or sensitive bands.",
+    "source": "original",
+    "sourceId": "dcdc-032"
+  },
+  {
+    "id": 180,
+    "topic": "dc-dc-converters",
+    "subtopic": "Multiphase",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why do CPU/SoC core supplies use multiphase buck converters?",
+    "choices": [
+      "To raise output voltage",
+      "To eliminate the need for inductors",
+      "Interleaved phases share current, cancel ripple, reduce capacitor needs and give faster transient response at very high currents",
+      "To reduce component count"
+    ],
+    "answerIndex": 2,
+    "explanation": "N phases shifted by 360°/N multiply the effective ripple frequency by N and partly cancel ripple, which spreads heat and improves transient response.",
+    "source": "web",
+    "sourceId": "dcdc-033"
+  },
+  {
+    "id": 181,
+    "topic": "dc-dc-converters",
+    "subtopic": "Light-load efficiency",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "When can an LDO actually be more efficient than a buck?",
+    "image": "plot-efficiency.svg",
+    "choices": [
+      "When the input is AC",
+      "Whenever the load is above 1 A",
+      "When Vin is barely above Vout (efficiency ≈ Vout/Vin is high) and/or at very light loads where the buck's fixed losses dominate",
+      "Never"
+    ],
+    "answerIndex": 2,
+    "explanation": "E.g. 3.6 V to 3.3 V gives an LDO 92%. A buck at 10 µA load with 30 µA Iq is terrible. From Monty Choy's list.",
+    "source": "web",
+    "sourceId": "dcdc-034"
+  },
+  {
+    "id": 283,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck waveforms",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "The asynchronous buck shown runs in continuous conduction. Which trace is the current through L?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-ic.svg",
+      "wave-buck-il.svg",
+      "wave-square-il.svg",
+      "wave-buck-isw.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "The inductor current is a triangle sitting on the load current: it ramps up while S is closed (slope (Vin − Vout)/L) and down while D conducts (slope −Vout/L), and in CCM it never touches zero. The trapezoid that drops to zero is the switch current; the zero-centered triangle is the capacitor current.",
+    "source": "original",
+    "sourceId": "dcdc-035"
+  },
+  {
+    "id": 284,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck waveforms",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Probe the node between S, D and L in the asynchronous buck shown. Which trace do you expect?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-vl.svg",
+      "wave-buck-vsw-async.svg",
+      "wave-buck-vsw-sync.svg",
+      "wave-boost-vsw.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "While S is closed the node sits at Vin. When S opens, the inductor current forces D on, so the node goes about one diode drop below ground for the whole off-time. A node that sits near 0 V with brief notches belongs to a synchronous buck; a node that's low during the on-time is a boost switch.",
+    "source": "original",
+    "sourceId": "dcdc-036"
+  },
+  {
+    "id": 285,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck waveforms",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In the asynchronous buck shown, which trace is the current through the catch diode D?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-ic.svg",
+      "wave-buck-forced-ccm-il.svg",
+      "wave-buck-isw.svg",
+      "wave-buck-id.svg"
+    ],
+    "answerIndex": 3,
+    "explanation": "D conducts only after S opens, picking up the inductor current at its peak and following it down; it carries nothing during the on-time. The switch current is the complementary on-time piece.",
+    "source": "original",
+    "sourceId": "dcdc-037"
+  },
+  {
+    "id": 286,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck waveforms",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Which trace is the current through switch S in the asynchronous buck shown (the current drawn from the input before the input capacitor)?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-continuous-tri.svg",
+      "wave-buck-ic.svg",
+      "wave-buck-id.svg",
+      "wave-buck-isw.svg"
+    ],
+    "answerIndex": 3,
+    "explanation": "S carries the inductor current only while closed: it jumps to the valley value, ramps up to the peak, then drops to zero at turn-off. That pulsed current is what the input capacitor has to supply locally.",
+    "source": "original",
+    "sourceId": "dcdc-038"
+  },
+  {
+    "id": 287,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck waveforms",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Which trace is the voltage across L in the asynchronous buck shown?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-vout-ripple.svg",
+      "wave-buck-il.svg",
+      "wave-buck-vsw-async.svg",
+      "wave-buck-vl.svg"
+    ],
+    "answerIndex": 3,
+    "explanation": "v_L is the switch node minus the output: about Vin − Vout while S is closed and about −Vout while D conducts. In steady state the positive and negative areas are equal, which is where D = Vout/Vin comes from.",
+    "source": "original",
+    "sourceId": "dcdc-039"
+  },
+  {
+    "id": 288,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck waveforms",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In steady-state CCM, which trace is the current into the output capacitor C of the buck shown?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-ic.svg",
+      "wave-buck-id.svg",
+      "wave-buck-il.svg",
+      "wave-buck-vl.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "The load takes the DC part of i_L, so C only sees the ripple: a triangle centered on zero (its average must be zero in steady state). Integrating that current gives the output ripple voltage.",
+    "source": "original",
+    "sourceId": "dcdc-040"
+  },
+  {
+    "id": 289,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck waveforms",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "Which plot shows the AC ripple on the buck's output voltage (ceramic caps, ESR negligible)?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-il.svg",
+      "wave-buck-vl.svg",
+      "wave-buck-ic.svg",
+      "wave-buck-vout-ripple.svg"
+    ],
+    "answerIndex": 3,
+    "explanation": "The ripple is the integral of the triangular capacitor current, so it's made of parabolic segments. It looks almost sinusoidal and is 90° behind i_C (it peaks where i_C crosses zero going negative). With high-ESR electrolytics, the ripple instead looks like a scaled copy of the triangle.",
+    "source": "original",
+    "sourceId": "dcdc-041"
+  },
+  {
+    "id": 290,
+    "topic": "dc-dc-converters",
+    "subtopic": "CCM vs DCM",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The asynchronous buck shown is lightly loaded: the load current is smaller than half the inductor ripple. Which trace is the inductor current?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-dcm-il.svg",
+      "wave-buck-forced-ccm-il.svg",
+      "wave-buck-il.svg",
+      "wave-buck-isw.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "The current ramps down to zero and the diode then blocks it from reversing, so it rests at zero until the next on-time: discontinuous conduction. The trace that dips below zero needs a synchronous low-side FET in forced-PWM mode.",
+    "source": "original",
+    "sourceId": "dcdc-042"
+  },
+  {
+    "id": 291,
+    "topic": "dc-dc-converters",
+    "subtopic": "CCM vs DCM",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "Same light-load asynchronous buck in DCM. Which plot is the switch-node voltage?",
+    "image": "buck-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-vsw-sync.svg",
+      "wave-boost-vsw.svg",
+      "wave-buck-dcm-vsw.svg",
+      "wave-buck-vsw-async.svg"
+    ],
+    "answerIndex": 2,
+    "explanation": "After the inductor current hits zero, the diode stops conducting and the switch node floats. The inductor resonates with the switch-node capacitance, so the node rings around Vout. Seeing this ringing on a scope is a quick way to identify DCM.",
+    "source": "original",
+    "sourceId": "dcdc-043"
+  },
+  {
+    "id": 292,
+    "topic": "dc-dc-converters",
+    "subtopic": "Synchronous buck",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "A synchronous buck in forced-PWM (forced CCM) mode at light load. Which plot is i_L?",
+    "image": "sync-buck.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-il.svg",
+      "wave-buck-dcm-il.svg",
+      "wave-buck-id.svg",
+      "wave-buck-forced-ccm-il.svg"
+    ],
+    "answerIndex": 3,
+    "explanation": "The low-side FET conducts in both directions, so i_L stays continuous and dips negative (energy flows back from the output cap). It keeps the frequency fixed and ripple low, but costs light-load efficiency compared with skip/PFM mode.",
+    "source": "original",
+    "sourceId": "dcdc-044"
+  },
+  {
+    "id": 293,
+    "topic": "dc-dc-converters",
+    "subtopic": "Boost waveforms",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "For the boost converter shown, which plot is the drain voltage v_DS of the low-side switch?",
+    "image": "boost-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-vsw-async.svg",
+      "wave-boost-vsw.svg",
+      "wave-buck-vl.svg",
+      "wave-flyback-vds.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "On: the switch shorts the node to ground (≈0 V). Off: the inductor forces current through the diode, so the node goes to Vout + V_F, which is above Vin. A buck's switch node is the inverse (high during on-time).",
+    "source": "original",
+    "sourceId": "dcdc-045"
+  },
+  {
+    "id": 294,
+    "topic": "dc-dc-converters",
+    "subtopic": "Boost waveforms",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Which plot is the output diode current in the boost converter?",
+    "image": "boost-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-boost-id.svg",
+      "wave-square-il.svg",
+      "wave-continuous-tri.svg",
+      "wave-buck-isw.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "The diode conducts only during the off-time, carrying the falling inductor current. Its average equals I_out, so its peak is much higher than I_out. That pulsed output current is why boosts need more output capacitance than bucks.",
+    "source": "original",
+    "sourceId": "dcdc-046"
+  },
+  {
+    "id": 295,
+    "topic": "dc-dc-converters",
+    "subtopic": "Flyback waveforms",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "For the flyback shown, which plot is the primary switch's drain voltage?",
+    "image": "flyback-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-flyback-vds.svg",
+      "wave-boost-vsw.svg",
+      "wave-buck-vsw-async.svg",
+      "wave-buck-dcm-vsw.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "On: ≈0 V. Off: Vin + reflected output voltage (Np/Ns)·Vout, with a leakage-inductance spike and ringing at turn-off. That spike sets the FET's voltage rating and the need for an RCD clamp.",
+    "source": "original",
+    "sourceId": "dcdc-047"
+  },
+  {
+    "id": 296,
+    "topic": "dc-dc-converters",
+    "subtopic": "Flyback waveforms",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Which plot is the secondary (output diode) current in the CCM flyback?",
+    "image": "flyback-converter.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-buck-ic.svg",
+      "wave-flyback-isec.svg",
+      "wave-flyback-ipri.svg",
+      "wave-continuous-tri.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "Energy is stored during on-time (primary current ramps up, secondary diode reverse-biased by the dot convention) and released during off-time (secondary current jumps up and ramps down). Primary and secondary never conduct together.",
+    "source": "original",
+    "sourceId": "dcdc-048"
+  },
+  {
+    "id": 314,
+    "topic": "dc-dc-converters",
+    "subtopic": "Identify topology",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "These waveforms were captured on a converter: the switch node goes from V_in to slightly below 0, the inductor current ramps up during on-time, and v_out is below V_in. Which circuit produced them?",
+    "image": "wave-set-buck.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "boost-converter.svg",
+      "buck-converter.svg",
+      "buck-boost-inverting.svg",
+      "flyback-converter.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "A switch node toggling between Vin and −V_F, plus a DC output lower than Vin, is a buck. A boost's switch node is low during on-time and its output is above Vin.",
+    "source": "original",
+    "sourceId": "dcdc-049"
+  },
+  {
+    "id": 315,
+    "topic": "dc-dc-converters",
+    "subtopic": "Identify topology",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Here the switch drain is ~0 V during on-time and jumps to V_out + V_F during off-time, the inductor current rises during on-time, and v_out sits above V_in. Which circuit?",
+    "image": "wave-set-boost.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "flyback-converter.svg",
+      "boost-converter.svg",
+      "buck-converter.svg",
+      "buck-boost-inverting.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "The inductor charges from Vin through the switch to ground, then its voltage adds to Vin to push current through the diode into a higher output: a boost. A flyback would show a leakage spike and isolated primary and secondary currents.",
+    "source": "original",
+    "sourceId": "dcdc-050"
+  },
+  {
+    "id": 316,
+    "topic": "dc-dc-converters",
+    "subtopic": "Identify topology",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The inductor sees +V_in during on-time and a negative voltage during off-time, and the output voltage is negative. Which circuit?",
+    "image": "wave-set-buckboost.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "boost-converter.svg",
+      "buck-converter.svg",
+      "buck-boost-inverting.svg",
+      "rc-lowpass.svg"
+    ],
+    "answerIndex": 2,
+    "explanation": "In the inverting buck-boost, the inductor connects across Vin when the switch is on and across the (negative) output through the diode when off. Vout = −Vin·D/(1 − D).",
+    "source": "original",
+    "sourceId": "dcdc-051"
+  },
+  {
+    "id": 317,
+    "topic": "dc-dc-converters",
+    "subtopic": "Identify topology",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The drain voltage shows a turn-off spike and ringing above V_in + V_R, the primary current flows only during on-time, and a second current flows only during off-time. Which circuit?",
+    "image": "wave-set-flyback.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "flyback-converter.svg",
+      "boost-converter.svg",
+      "buck-boost-inverting.svg",
+      "buck-converter.svg"
+    ],
+    "answerIndex": 0,
+    "explanation": "Energy stored in the coupled inductor during on-time transfers to the secondary during off-time. The reflected voltage plus the leakage spike on the drain is the flyback signature.",
+    "source": "original",
+    "sourceId": "dcdc-052"
+  },
+  {
+    "id": 318,
+    "topic": "dc-dc-converters",
+    "subtopic": "Async vs sync",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "A buck's switch node sits at about −0.5 V for the entire off-time. Which circuit is it?",
+    "image": "wave-set-async-vsw.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "boost-converter.svg",
+      "sync-buck.svg",
+      "lc-lowpass.svg",
+      "buck-converter.svg"
+    ],
+    "answerIndex": 3,
+    "explanation": "A Schottky freewheeling diode conducting the whole off-time holds the node at −V_F (≈ −0.3 to −0.5 V). In a synchronous buck the low-side FET makes it only a few tens of mV below ground, with brief −0.7 V body-diode notches during dead time.",
+    "source": "original",
+    "sourceId": "dcdc-053"
+  },
+  {
+    "id": 319,
+    "topic": "dc-dc-converters",
+    "subtopic": "Async vs sync",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "This switch node shows brief −0.7 V notches only at the edges of the off-time and sits near 0 V otherwise. Which circuit?",
+    "image": "wave-set-sync-vsw.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "boost-converter.svg",
+      "half-wave-rectifier.svg",
+      "sync-buck.svg",
+      "buck-converter.svg"
+    ],
+    "answerIndex": 2,
+    "explanation": "The notches are body-diode conduction during dead time (both FETs off). Once the low-side FET turns on, the drop is only I·RDS(on). That's synchronous rectification.",
+    "source": "original",
+    "sourceId": "dcdc-054"
+  },
+  {
+    "id": 353,
+    "topic": "dc-dc-converters",
+    "subtopic": "Boost",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "In the boost shown (5 V to 12 V, D ≈ 0.583, 1 MHz), the inductor is 2.2 µH. What is the peak-to-peak inductor ripple current, in A?",
+    "image": "boost-converter.svg",
+    "answer": 1.325758,
+    "tolerance": 0.03,
+    "units": "A",
+    "explanation": "During on-time, VL = Vin, so ΔI = Vin·D/(L·fsw) = 5 × 0.583/(2.2 µH × 1 MHz) ≈ 1.33 A.",
+    "source": "original",
+    "sourceId": "dcdc-055"
+  },
+  {
+    "id": 354,
+    "topic": "dc-dc-converters",
+    "subtopic": "Buck-boost",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In the inverting buck-boost shown, what is the voltage stress on the switch when it's off?",
+    "image": "buck-boost-inverting.svg",
+    "choices": [
+      "Vin − |Vout|",
+      "Vin only",
+      "|Vout| only",
+      "Vin + |Vout|"
+    ],
+    "answerIndex": 3,
+    "explanation": "When the switch is off, the diode connects the inductor's top node to −|Vout| while the switch's other terminal is at Vin, so the switch blocks Vin + |Vout|. The diode sees the same stress when the switch is on.",
+    "source": "original",
+    "sourceId": "dcdc-056"
+  },
+  {
+    "id": 355,
+    "topic": "dc-dc-converters",
+    "subtopic": "Flyback",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In the flyback shown, why are the transformer dots on opposite ends of the windings?",
+    "image": "flyback-converter.svg",
+    "choices": [
+      "To double the output voltage",
+      "So the secondary diode is reverse-biased while the primary stores energy, and conducts only when the switch turns off",
+      "So it works as a forward converter",
+      "Dots don't matter in flybacks"
+    ],
+    "answerIndex": 1,
+    "explanation": "The opposite polarity is what makes it a flyback (store then release). Same-polarity dots with a diode conducting during on-time make a forward converter, which needs a separate output inductor.",
+    "source": "original",
+    "sourceId": "dcdc-057"
+  }
+]

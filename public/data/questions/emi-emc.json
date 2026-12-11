@@ -1,0 +1,147 @@
+[
+  {
+    "id": 231,
+    "topic": "emi-emc",
+    "subtopic": "CM vs DM",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What's the difference between differential-mode and common-mode noise?",
+    "choices": [
+      "CM only exists in AC systems",
+      "They are the same",
+      "DM is always larger",
+      "DM flows out on one conductor and back on the other; CM flows in the same direction on both and returns through ground/chassis (often via parasitic capacitance)"
+    ],
+    "answerIndex": 3,
+    "explanation": "DM noise is filtered with X caps and series inductors; CM noise with CM chokes and Y caps. CM currents on cables are the main radiators.",
+    "source": "web",
+    "sourceId": "emi-001"
+  },
+  {
+    "id": 232,
+    "topic": "emi-emc",
+    "subtopic": "Sources",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In a switching converter, what are the main EMI sources?",
+    "image": "sync-buck.svg",
+    "choices": [
+      "The DC output voltage",
+      "The feedback resistor values",
+      "High di/dt loops (hot loop) causing magnetic radiation, and high dv/dt nodes (switch node) coupling capacitively to cables/chassis",
+      "The controller's quiescent current"
+    ],
+    "answerIndex": 2,
+    "explanation": "Minimize loop area and switch-node copper, control edge rates (gate resistors, snubbers), use shielded inductors, input filters and spread spectrum.",
+    "source": "web",
+    "sourceId": "emi-002"
+  },
+  {
+    "id": 233,
+    "topic": "emi-emc",
+    "subtopic": "LISN",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is a LISN used for?",
+    "choices": [
+      "It measures radiated emissions",
+      "It's a type of current probe for DC",
+      "It's an ESD gun",
+      "It provides a defined source impedance and couples conducted emissions from the DUT's power lines to the spectrum analyzer"
+    ],
+    "answerIndex": 3,
+    "explanation": "A line impedance stabilization network gives repeatable conducted-emission measurements (e.g. CISPR 25 for automotive, CISPR 32 for consumer).",
+    "source": "web",
+    "sourceId": "emi-003"
+  },
+  {
+    "id": 234,
+    "topic": "emi-emc",
+    "subtopic": "Spread spectrum",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "How does spread-spectrum frequency modulation of a converter's clock help with EMI tests?",
+    "choices": [
+      "It spreads energy over a band, lowering the peak amplitude seen by the receiver's bandwidth (total energy unchanged)",
+      "It reduces ripple to zero",
+      "It eliminates switching harmonics",
+      "It increases efficiency"
+    ],
+    "answerIndex": 0,
+    "explanation": "Typical dither is ±5–10% of fsw. It's effective against quasi-peak and peak detectors, but can create audible tones if the modulation rate is low.",
+    "source": "original",
+    "sourceId": "emi-004"
+  },
+  {
+    "id": 235,
+    "topic": "emi-emc",
+    "subtopic": "Ferrite beads",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What does a ferrite bead do and what's a common pitfall?",
+    "choices": [
+      "It's a capacitor for low frequencies",
+      "It increases ripple",
+      "It's resistive at high frequency, dissipating noise; pitfalls are DC bias reducing its impedance and LC resonance with downstream caps",
+      "It blocks DC current"
+    ],
+    "answerIndex": 2,
+    "explanation": "Check impedance curves at your DC current. A bead with a large downstream cap forms a resonant filter that can amplify noise near its resonance.",
+    "source": "original",
+    "sourceId": "emi-005"
+  },
+  {
+    "id": 236,
+    "topic": "emi-emc",
+    "subtopic": "Cables",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A board passes conducted emissions but fails radiated emissions at 150 MHz, driven by an attached cable. Likely mechanism?",
+    "choices": [
+      "A slow I2C clock",
+      "The DC resistance of the cable",
+      "Common-mode current on the cable (from ground noise/poor return paths) makes it an antenna",
+      "Too much bulk capacitance"
+    ],
+    "answerIndex": 2,
+    "explanation": "Just a few µA of CM current radiates enough to fail. Fixes: CM choke or ferrite at the connector, better connector grounding to chassis, filtering, fixing return-path discontinuities.",
+    "source": "original",
+    "sourceId": "emi-006"
+  },
+  {
+    "id": 237,
+    "topic": "emi-emc",
+    "subtopic": "Loop area",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why does reducing current loop area reduce radiated emissions?",
+    "choices": [
+      "Magnetic (loop antenna) radiation scales with loop area × current × frequency²",
+      "It lowers the clock frequency",
+      "It increases resistance",
+      "Smaller loops carry more current"
+    ],
+    "answerIndex": 0,
+    "explanation": "A return path directly under the signal (solid plane) minimizes loop area.",
+    "source": "original",
+    "sourceId": "emi-007"
+  },
+  {
+    "id": 238,
+    "topic": "emi-emc",
+    "subtopic": "ESD testing",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In IEC 61000-4-2 ESD testing, what's the difference between contact and air discharge?",
+    "choices": [
+      "Air discharge uses a lower voltage always",
+      "They're identical",
+      "Contact discharge applies the pulse directly to conductive surfaces (e.g. ±8 kV); air discharge approaches insulating surfaces until an arc forms (e.g. ±15 kV)",
+      "Contact discharge is for cables only"
+    ],
+    "answerIndex": 2,
+    "explanation": "Pass criteria range from 'no effect' to 'self-recovers' to 'operator reset'. Consumer products typically target ±8 kV contact / ±15 kV air.",
+    "source": "original",
+    "sourceId": "emi-008"
+  }
+]

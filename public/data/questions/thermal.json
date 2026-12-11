@@ -1,0 +1,167 @@
+[
+  {
+    "id": 201,
+    "topic": "thermal",
+    "subtopic": "Junction temperature",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A regulator dissipates 1.5 W with θJA = 50 °C/W at 40 °C ambient. What's its junction temperature, in °C?",
+    "image": "thermal-network.svg",
+    "answer": 115,
+    "tolerance": 0.03,
+    "units": "°C",
+    "explanation": "TJ = TA + P·θJA = 40 + 75 = 115 °C. That's under a typical 125 °C maximum, but with little margin.",
+    "source": "original",
+    "sourceId": "therm-001"
+  },
+  {
+    "id": 202,
+    "topic": "thermal",
+    "subtopic": "Max power",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A part has TJ(max) = 125 °C and θJA = 62.5 °C/W. What is the maximum dissipation at 85 °C ambient, in W?",
+    "image": "thermal-network.svg",
+    "answer": 0.64,
+    "tolerance": 0.03,
+    "units": "W",
+    "explanation": "P = (TJmax − TA)/θJA = 40/62.5 = 0.64 W.",
+    "source": "original",
+    "sourceId": "therm-002"
+  },
+  {
+    "id": 203,
+    "topic": "thermal",
+    "subtopic": "Thermal resistance chain",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A MOSFET with θJC = 1 °C/W sits on a thermal pad (0.5 °C/W) and heatsink (3 °C/W). At 10 W and 50 °C ambient, what is TJ, in °C?",
+    "image": "thermal-network.svg",
+    "answer": 95,
+    "tolerance": 0.03,
+    "units": "°C",
+    "explanation": "Series thermal resistances add: 4.5 °C/W × 10 W = 45 °C rise, so TJ = 95 °C. It's like Ohm's law with heat flow as current.",
+    "source": "original",
+    "sourceId": "therm-003"
+  },
+  {
+    "id": 204,
+    "topic": "thermal",
+    "subtopic": "PCB thermal",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What's the most effective way to help a QFN regulator dissipate heat into the PCB?",
+    "choices": [
+      "Add solder mask over the pad",
+      "Solder the exposed pad to a copper pour with an array of thermal vias to inner/bottom planes",
+      "Put the part near the board edge only",
+      "Use thinner copper"
+    ],
+    "answerIndex": 1,
+    "explanation": "θJA in datasheets assumes a specific JEDEC board. Your real θJA depends heavily on copper area, layer count and vias (filled or tented to avoid solder wicking).",
+    "source": "original",
+    "sourceId": "therm-004"
+  },
+  {
+    "id": 205,
+    "topic": "thermal",
+    "subtopic": "Thermal validation",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "How would you verify a board's thermal design in the lab?",
+    "choices": [
+      "Run worst-case load at maximum ambient (chamber), measure hotspots with thermocouples/IR camera (emissivity-corrected) and compute junction temps from case temps and θJC",
+      "Touch the parts",
+      "Simulate only",
+      "Run at room temperature at no load"
+    ],
+    "answerIndex": 0,
+    "explanation": "IR cameras need emissivity correction (shiny metal reads low). Validate that all parts have margin to their limits at the worst corner; also check thermal-shutdown behavior.",
+    "source": "web",
+    "sourceId": "therm-005"
+  },
+  {
+    "id": 206,
+    "topic": "thermal",
+    "subtopic": "Temperature effects",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "How does a MOSFET's RDS(on) change with temperature, and why does it matter?",
+    "choices": [
+      "It decreases significantly",
+      "It doesn't change",
+      "It increases (often ~1.5× from 25 °C to 125 °C), raising conduction loss, which raises temperature further",
+      "It goes to zero"
+    ],
+    "answerIndex": 2,
+    "explanation": "Always use the hot RDS(on) for loss calculations. The positive temperature coefficient does help paralleled FETs share current.",
+    "source": "original",
+    "sourceId": "therm-006"
+  },
+  {
+    "id": 207,
+    "topic": "thermal",
+    "subtopic": "Copper current",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What mostly limits how much current a PCB trace can carry?",
+    "choices": [
+      "Solder mask color",
+      "Trace length only",
+      "Signal frequency",
+      "Temperature rise from I²R heating, set by cross-section (width × copper weight), internal vs external layer, and allowed ΔT (IPC-2152)"
+    ],
+    "answerIndex": 3,
+    "explanation": "E.g. 1 oz outer copper is ~1 A at 0.3 mm (12 mil) for a 10 °C rise, but use an IPC-2152 calculator. Inner layers run hotter. Also consider voltage drop.",
+    "source": "original",
+    "sourceId": "therm-007"
+  },
+  {
+    "id": 208,
+    "topic": "thermal",
+    "subtopic": "Fans and airflow",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why does forced airflow reduce component temperatures so much?",
+    "choices": [
+      "It greatly increases the convective heat transfer coefficient, lowering effective θ(case-to-ambient)",
+      "It reduces the supply voltage",
+      "Air is a better conductor than copper",
+      "It lowers the power dissipation"
+    ],
+    "answerIndex": 0,
+    "explanation": "Datasheets often give θJA at 0, 200 and 400 LFM. Natural convection is weak, so sealed consumer products rely on spreading heat into the enclosure.",
+    "source": "original",
+    "sourceId": "therm-008"
+  },
+  {
+    "id": 346,
+    "topic": "thermal",
+    "subtopic": "Thermal network",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "Using the thermal network shown: θJC = 2 °C/W, θCS = 0.5 °C/W, θSA = 5 °C/W, P = 8 W, TA = 45 °C. What is the case temperature TC, in °C?",
+    "image": "thermal-network.svg",
+    "answer": 89,
+    "tolerance": 0.03,
+    "units": "°C",
+    "explanation": "TC = TA + P(θCS + θSA) = 45 + 8 × 5.5 = 89 °C, and TJ = TC + 8 × 2 = 105 °C. Measuring TC with a thermocouple and adding P·θJC is how you estimate TJ in the lab.",
+    "source": "original",
+    "sourceId": "therm-009"
+  },
+  {
+    "id": 347,
+    "topic": "thermal",
+    "subtopic": "Thermal network",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "Same network, but TJ must stay below 110 °C at 8 W and 45 °C ambient. What is the largest θSA (heatsink) allowed, in °C/W?",
+    "image": "thermal-network.svg",
+    "answer": 5.625,
+    "tolerance": 0.03,
+    "units": "°C/W",
+    "explanation": "Total allowed θ = (110 − 45)/8 = 8.125 °C/W. Subtract θJC + θCS = 2.5, leaving θSA ≤ 5.6 °C/W.",
+    "source": "original",
+    "sourceId": "therm-010"
+  }
+]

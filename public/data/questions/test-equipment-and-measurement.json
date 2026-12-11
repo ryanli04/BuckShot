@@ -1,0 +1,660 @@
+[
+  {
+    "id": 12,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Sampling",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "The buck converter switches at 10 kHz. By the Nyquist criterion, what is the minimum sample rate (kS/s) needed just to identify the switching frequency without aliasing?",
+    "image": "buck-converter.svg",
+    "answer": 20,
+    "tolerance": 0.01,
+    "units": "kS/s",
+    "explanation": "Nyquist: fs must exceed 2 × the highest frequency of interest, so > 20 kS/s for a 10 kHz fundamental. That only tells you the frequency; it doesn't capture the waveform's shape.",
+    "source": "user-pdf",
+    "sourceId": "meas-001"
+  },
+  {
+    "id": 13,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Sampling",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "To capture the actual peak-to-peak ripple and edge shape of that 10 kHz switching waveform (not just its frequency), what sample rate is a sensible practical choice?",
+    "choices": [
+      "1 kS/s with averaging",
+      "At least 5–10× the switching frequency, and more if you care about edges (e.g. ≥100 kS/s)",
+      "10 kS/s, matched to the switching frequency",
+      "Exactly 20 kS/s"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nyquist only guarantees you can recover a sinusoid's frequency. A square or triangle ripple has many harmonics, and to see its true peaks you need several samples per period: 5–10× is a common rule of thumb, and much higher if you want to resolve switching edges and ringing. Sampling at exactly fsw aliases the signal to DC.",
+    "source": "user-pdf",
+    "sourceId": "meas-002"
+  },
+  {
+    "id": 14,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "ADC resolution",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A 12-bit ADC has a 5 V full-scale range. What voltage does one code step (1 LSB) represent, in mV?",
+    "answer": 1.220703,
+    "tolerance": 0.01,
+    "units": "mV",
+    "explanation": "LSB = Vfs / 2^N = 5 / 4096 ≈ 1.22 mV. (The notes say 'voltage per byte'. The right term is per LSB or per code, since 12 bits is 1.5 bytes.) Some texts use 2^N − 1 = 4095, giving 1.221 mV. The difference doesn't matter here.",
+    "source": "user-pdf",
+    "sourceId": "meas-003"
+  },
+  {
+    "id": 16,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Signal conditioning",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Tesla question: Your load runs at 50 V but your NI DAQ input is only rated to 10 V. How would you set up an automated measurement of the load voltage?",
+    "image": "divider-buffer-daq.svg",
+    "answer": "Scale the signal down with a resistive voltage divider rather than building a converter. A buck converter is the wrong tool: it regulates power, it doesn't faithfully scale a signal, and it takes time to design. Choose a 5:1 ratio (e.g. R1 = 40 kΩ, R2 = 10 kΩ) so 50 V becomes 10 V, or better, leave headroom (e.g. 6:1 so the maximum is about 8.3 V) to cover transients. Keep the resistors large enough that the divider draws negligible current and dissipates little power, but small compared with the DAQ input impedance, or buffer the midpoint with an op-amp voltage follower so the DAQ's input resistance doesn't load R2. In software, multiply the reading by the inverse ratio (×5). Add protection (clamp diodes or a TVS, series resistance), consider an isolated or differential input if the 50 V return isn't the DAQ ground, check resistor voltage and power ratings and tolerance (calibrate the ratio), and log the data with a Python/LabVIEW script.",
+    "keyPoints": [
+      "Resistive divider, not a buck converter",
+      "Ratio with headroom (5:1 minimum)",
+      "Loading: DAQ input impedance parallels R2, so buffer with a follower or use high-Z input",
+      "Scale back in software and calibrate",
+      "Protection and grounding/isolation",
+      "Resistor power and voltage rating"
+    ],
+    "explanation": "This one is from the user's notes. Leading with 'build a buck converter' is a known trap: the interviewer wanted the quick, linear answer.",
+    "source": "user-pdf",
+    "sourceId": "meas-004"
+  },
+  {
+    "id": 17,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Signal conditioning",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "You want a divider that maps 50 V to 10 V for a DAQ. If R2 (the bottom resistor) is 10 kΩ, what should R1 be, in kΩ?",
+    "image": "divider-buffer-daq.svg",
+    "answer": 40,
+    "tolerance": 0.01,
+    "units": "kΩ",
+    "explanation": "10/50 = R2/(R1+R2) means R1 + R2 = 50 kΩ, so R1 = 40 kΩ: a 4:1 upper-to-lower ratio. The divider draws 1 mA at 50 V and dissipates 50 mW total.",
+    "source": "user-pdf",
+    "sourceId": "meas-005"
+  },
+  {
+    "id": 18,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Loading effect",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The 40 kΩ / 10 kΩ divider is connected directly (no buffer) to a DAQ input with only 10 kΩ input impedance. With 50 V applied, what voltage does the DAQ actually read?",
+    "image": "divider-buffer-daq.svg",
+    "answer": 5.555556,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "The 10 kΩ input parallels R2: 10k ∥ 10k = 5 kΩ. Vout = 50 × 5/(40 + 5) ≈ 5.56 V instead of 10 V, a huge error. Real DAQ inputs are often ≥1 MΩ, but this shows why you buffer with a voltage follower or choose R2 much smaller than Rin.",
+    "source": "user-pdf",
+    "sourceId": "meas-006"
+  },
+  {
+    "id": 20,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Current measurement",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which current-measurement method is the best fit for a precise, low-cost measurement of a modest current (a few amps) on a low-voltage board?",
+    "image": "high-side-shunt.svg",
+    "choices": [
+      "Thermal imaging",
+      "Rogowski coil",
+      "Shunt resistor and amplifier",
+      "Current transformer"
+    ],
+    "answerIndex": 2,
+    "explanation": "A small shunt (mΩ range) gives V = I·R that you can amplify with a current-sense amp. It's cheap, accurate, and works at DC. The downsides are I²R loss and no isolation, which matter more at high current or high voltage.",
+    "source": "user-pdf",
+    "sourceId": "meas-007"
+  },
+  {
+    "id": 21,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Current measurement",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "You need to measure a large DC current (hundreds of amps) in a high-voltage system without breaking the circuit or burning lots of power. Which sensor fits best?",
+    "choices": [
+      "Current transformer",
+      "Voltage divider",
+      "Shunt resistor",
+      "Hall-effect sensor (clamp or closed-loop module)"
+    ],
+    "answerIndex": 3,
+    "explanation": "A Hall sensor measures the magnetic field around the conductor, so it's isolated, adds essentially no loss, and works at DC. A shunt would dissipate I²R (e.g. 300 A in 100 µΩ is 9 W) and sit at high voltage. A current transformer can't measure DC because it needs changing flux. (The real driver is high current plus isolation, not 'high voltage' alone.)",
+    "source": "user-pdf",
+    "sourceId": "meas-008"
+  },
+  {
+    "id": 22,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Current measurement",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why can't a standard current transformer (CT) measure a DC current?",
+    "choices": [
+      "DC current is too small to measure",
+      "DC current flows on the outside of the conductor",
+      "CTs only work below 1 A",
+      "A transformer only couples a changing magnetic flux; DC produces constant flux and induces no secondary current"
+    ],
+    "answerIndex": 3,
+    "explanation": "Faraday's law: induced EMF ∝ dΦ/dt. Constant DC gives dΦ/dt = 0, so a CT outputs nothing (and a DC offset can even saturate its core). CTs suit high AC currents; Hall sensors or shunts handle DC.",
+    "source": "user-pdf",
+    "sourceId": "meas-009"
+  },
+  {
+    "id": 40,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Measurement scaling",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A DAQ reads 7.3 V through a divider with R1 = 40 kΩ and R2 = 10 kΩ. What is the actual voltage being measured?",
+    "image": "divider-buffer-daq.svg",
+    "answer": 36.5,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "The divider ratio is 10/50 = 1/5. Multiply by the inverse: 7.3 × 5 = 36.5 V.",
+    "source": "user-pdf",
+    "sourceId": "meas-010"
+  },
+  {
+    "id": 41,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Loading effect",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why is a high input impedance preferred for a voltmeter or DAQ voltage input?",
+    "image": "voltage-divider-loaded.svg",
+    "choices": [
+      "It draws negligible current, so it doesn't disturb (load) the voltage being measured",
+      "It improves current measurements",
+      "It increases the measured voltage",
+      "It reduces the instrument's bandwidth"
+    ],
+    "answerIndex": 0,
+    "explanation": "The instrument's input resistance appears in parallel with whatever you probe. If it's comparable to the source impedance, it forms a divider and reads low. DMMs are typically 10 MΩ; scope 10× probes present 10 MΩ.",
+    "source": "user-pdf",
+    "sourceId": "meas-011"
+  },
+  {
+    "id": 42,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Differential measurement",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "You need to measure the small voltage across a high-side shunt sitting at 48 V. Why use a differential (or instrumentation) amplifier instead of two ground-referenced measurements subtracted in software?",
+    "image": "high-side-shunt.svg",
+    "choices": [
+      "Subtracting two large, ground-referenced readings amplifies their errors; a differential amp rejects the 48 V common-mode and amplifies only the small difference",
+      "Differential amps are cheaper",
+      "Ground-referenced readings can't measure DC",
+      "Software subtraction is too slow"
+    ],
+    "answerIndex": 0,
+    "explanation": "Two 48 V readings, each with 0.1% error (48 mV), would swamp a 50 mV shunt signal. A differential input with high CMRR rejects the common-mode and amplifies only Vdiff.",
+    "source": "user-pdf",
+    "sourceId": "meas-012"
+  },
+  {
+    "id": 44,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Isolation",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why might you use an isolated DAQ channel or isolation amplifier on a test stand?",
+    "choices": [
+      "To provide more gain",
+      "To break ground loops and protect the instrument/operator when the DUT's reference is at a different (possibly hazardous) potential",
+      "To increase measurement bandwidth",
+      "To reduce the sampling rate"
+    ],
+    "answerIndex": 1,
+    "explanation": "Isolation (transformer, capacitive or optical) lets you measure a signal referenced to a floating or high-voltage node without connecting grounds. That prevents ground-loop currents, noise, and damage, which matters a lot on HV battery and inverter test benches.",
+    "source": "user-pdf",
+    "sourceId": "meas-013"
+  },
+  {
+    "id": 45,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Signal conditioning",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which of these is NOT a typical signal-conditioning function before an ADC?",
+    "choices": [
+      "Increasing the ADC's resolution",
+      "Anti-alias filtering",
+      "Attenuation / scaling",
+      "Buffering and protection"
+    ],
+    "answerIndex": 0,
+    "explanation": "Conditioning prepares the analog signal: scale, filter, buffer, isolate, protect. Resolution is a property of the ADC itself. (Conditioning can use more of the ADC's range, which improves effective resolution of the signal.)",
+    "source": "user-pdf",
+    "sourceId": "meas-014"
+  },
+  {
+    "id": 63,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Shunt",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A 10 mΩ shunt shows 35 mV across it. What is the current, in A?",
+    "image": "high-side-shunt.svg",
+    "answer": 3.5,
+    "tolerance": 0.03,
+    "units": "A",
+    "explanation": "I = V/R = 0.035/0.010 = 3.5 A. Shunt dissipation = I²R = 122 mW.",
+    "source": "user-pdf",
+    "sourceId": "meas-015"
+  },
+  {
+    "id": 65,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Bench supply",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "During first power-up of a new board, why set the bench supply's current limit low (just above the expected draw)?",
+    "choices": [
+      "To make the supply regulate voltage more accurately",
+      "Because the board needs constant current",
+      "To make the board run faster",
+      "So a short or assembly fault limits current instead of burning parts or traces"
+    ],
+    "answerIndex": 3,
+    "explanation": "Bring-up rule: start current-limited, watch for the supply flipping into CC mode (a short), check rail-to-ground resistance before power, then raise the limit gradually.",
+    "source": "user-pdf",
+    "sourceId": "meas-016"
+  },
+  {
+    "id": 66,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Electronic load",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "An electronic load in constant-current (CC) mode is set to 3 A on a 5 V supply. If the supply sags to 4.5 V, what does the load draw?",
+    "choices": [
+      "3.33 A",
+      "Still 3 A",
+      "2.7 A",
+      "0 A"
+    ],
+    "answerIndex": 1,
+    "explanation": "CC mode regulates current regardless of voltage. CR mode would draw less as V drops, and CP mode would draw more (3.33 A). Choose the mode that mimics the real load; DC-DC converters downstream behave like constant power.",
+    "source": "user-pdf",
+    "sourceId": "meas-017"
+  },
+  {
+    "id": 67,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Kelvin measurement",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What is the purpose of a 4-wire (Kelvin) resistance measurement?",
+    "image": "high-side-shunt.svg",
+    "choices": [
+      "To measure AC impedance",
+      "To measure four resistors at once",
+      "Separate force and sense leads so lead and contact resistance don't add to the reading",
+      "To double the test current"
+    ],
+    "answerIndex": 2,
+    "explanation": "Current flows in the force leads; the sense leads carry ~0 current, so there's no I·R drop in them. Essential for mΩ shunts, contact resistance, and remote voltage sense.",
+    "source": "user-pdf",
+    "sourceId": "meas-018"
+  },
+  {
+    "id": 68,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "ADC resolution",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "How many discrete levels does a 16-bit ADC have?",
+    "answer": 65536,
+    "tolerance": "±0.5",
+    "units": "levels",
+    "explanation": "2^16 = 65,536 codes.",
+    "source": "user-pdf",
+    "sourceId": "meas-019"
+  },
+  {
+    "id": 69,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Nyquist",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A 3 kHz sine is sampled at 4 kS/s. What frequency appears in the sampled data?",
+    "choices": [
+      "7 kHz",
+      "3 kHz",
+      "1 kHz (aliased)",
+      "4 kHz"
+    ],
+    "answerIndex": 2,
+    "explanation": "fs/2 = 2 kHz < 3 kHz, so it aliases to |fs − f| = 1 kHz. Prevent this with an anti-alias low-pass filter before the ADC and fs > 2f.",
+    "source": "user-pdf",
+    "sourceId": "meas-020"
+  },
+  {
+    "id": 70,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Quantization",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is the ideal quantization noise (RMS) of an ADC in terms of its LSB size q?",
+    "choices": [
+      "q",
+      "q/√12",
+      "q/2",
+      "q²"
+    ],
+    "answerIndex": 1,
+    "explanation": "Uniform error over ±q/2 has RMS q/√12 ≈ 0.29 LSB. This gives the ideal SNR ≈ 6.02N + 1.76 dB.",
+    "source": "user-pdf",
+    "sourceId": "meas-021"
+  },
+  {
+    "id": 71,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Accuracy vs precision",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Ten readings of a 5.000 V reference are 5.102, 5.101, 5.103, 5.102 … The meter is:",
+    "choices": [
+      "Neither",
+      "Precise but not accurate",
+      "Both accurate and precise",
+      "Accurate but not precise"
+    ],
+    "answerIndex": 1,
+    "explanation": "The readings are tightly grouped (repeatable = precise) but ~100 mV off the true value (inaccurate). That's a calibration/offset problem.",
+    "source": "user-pdf",
+    "sourceId": "meas-022"
+  },
+  {
+    "id": 72,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Calibration",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What does calibrating an instrument involve?",
+    "choices": [
+      "Replacing its fuse",
+      "Setting it to factory defaults",
+      "Comparing it against a more accurate traceable reference and correcting or documenting the error",
+      "Running it for 24 hours"
+    ],
+    "answerIndex": 2,
+    "explanation": "Calibration compares against a reference (traceable to national standards) and records offsets and gains or adjusts them. Test stations also do periodic self-checks against golden units.",
+    "source": "user-pdf",
+    "sourceId": "meas-023"
+  },
+  {
+    "id": 73,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Scope grounding",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "You clip a standard (non-isolated) scope probe's ground lead to the switch node of a mains-powered, non-isolated converter. What happens?",
+    "choices": [
+      "Nothing, the probe is 10×",
+      "You short that node to earth ground through the scope, likely causing damage",
+      "The scope automatically isolates it",
+      "The reading is inverted but safe"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bench scope grounds are tied to protective earth. Use a high-voltage differential probe, an isolated scope or channel, or an isolation transformer on the DUT, never on the scope.",
+    "source": "user-pdf",
+    "sourceId": "meas-024"
+  },
+  {
+    "id": 145,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Kelvin connection",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A 2 mΩ shunt is sensed at the far ends of its copper pads, which adds 0.5 mΩ of copper and solder into the sense path. At 10 A, what is the measurement error, in percent?",
+    "image": "high-side-shunt.svg",
+    "answer": 25,
+    "tolerance": 0.03,
+    "units": "%",
+    "explanation": "The sensed resistance is 2.5 mΩ instead of 2 mΩ, so the reading is 25% high. Kelvin connections tap the voltage at the resistor's own terminals so the high-current copper isn't in the measurement.",
+    "source": "original",
+    "sourceId": "meas-025"
+  },
+  {
+    "id": 146,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "High-side vs low-side",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A board uses a low-side shunt (between the load's return and ground). The load shorts to the metal chassis, which is grounded. What does the current monitor report?",
+    "choices": [
+      "A negative current",
+      "Little or nothing, because the fault current returns through the chassis and bypasses the shunt",
+      "Twice the normal load current",
+      "The full fault current"
+    ],
+    "answerIndex": 1,
+    "explanation": "Low-side sensing is simple (common mode near 0 V) but misses faults that return to ground elsewhere, and it lifts the load's ground by the shunt drop. High-side sensing sees every amp leaving the supply.",
+    "source": "original",
+    "sourceId": "meas-026"
+  },
+  {
+    "id": 161,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "System thinking",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "You have an unknown resistor, a known reference resistor and a microcontroller with an ADC. How do you measure the unknown resistance?",
+    "image": "voltage-divider.svg",
+    "answer": "Put the unknown Rx in series with a known Rref across a known supply (ideally the ADC reference, making the measurement ratiometric) and read the midpoint with the ADC: Vm = Vref·Rx/(Rref + Rx), so Rx = Rref·Vm/(Vref − Vm). Choose Rref near the expected Rx for best sensitivity, average multiple samples, and buffer if Rx is large compared with the ADC input impedance. Alternatives: an RC time-constant measurement with a GPIO and timer (charge a known C through Rx and time the threshold crossing), or a constant-current source.",
+    "keyPoints": [
+      "Divider with known Rref",
+      "Ratiometric to ADC reference",
+      "Rx = Rref·Vm/(Vref − Vm)",
+      "Pick Rref ≈ Rx",
+      "RC timing alternative"
+    ],
+    "explanation": "From an Apple interview report: 'think from a system perspective; use a microcontroller.'",
+    "source": "web",
+    "sourceId": "meas-027"
+  },
+  {
+    "id": 239,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Scope probes",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What does compensating a 10× passive scope probe do?",
+    "choices": [
+      "Increases bandwidth beyond the scope's",
+      "Removes DC",
+      "Calibrates the vertical offset",
+      "Adjusts its capacitance so the probe/scope divider is flat across frequency, preventing over- or undershoot on square waves"
+    ],
+    "answerIndex": 3,
+    "explanation": "Connect to the scope's 1 kHz calibration square and trim until the corners are square.",
+    "source": "web",
+    "sourceId": "meas-028"
+  },
+  {
+    "id": 240,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Scope bandwidth",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "To measure a 1 ns rise time with less than ~3% error, what scope/probe bandwidth do you need?",
+    "choices": [
+      "100 MHz",
+      "≳1.5 GHz (BW ≈ 0.35/tr gives 350 MHz just to see it; use 3–5× that)",
+      "20 MHz",
+      "350 MHz exactly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Measured tr ≈ √(tr_signal² + tr_scope² + tr_probe²). A system rise time 3–5× faster than the signal keeps the error small.",
+    "source": "web",
+    "sourceId": "meas-029"
+  },
+  {
+    "id": 241,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Current probes",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "When would you use a DC current probe (Hall + transformer) instead of a shunt on a scope?",
+    "choices": [
+      "To see inductor/switch current waveforms without breaking the circuit, with isolation, accepting limited bandwidth and the need for degauss/zeroing",
+      "To measure voltage",
+      "Only for AC mains",
+      "To measure µA sleep currents"
+    ],
+    "answerIndex": 0,
+    "explanation": "For µA–mA sleep currents, use a precision shunt or a source-measure/power analyzer (e.g. Joulescope). For inductor current, a loop of wire through a current probe is common.",
+    "source": "web",
+    "sourceId": "meas-030"
+  },
+  {
+    "id": 242,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "SMU",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is a source-measure unit (SMU) and when is it preferred over a bench supply?",
+    "choices": [
+      "An electronic load only",
+      "A spectrum analyzer",
+      "A precision instrument that sources V or I while measuring both, with four-quadrant operation and fine resolution, used for I-V curves and leakage",
+      "A scope with a built-in supply"
+    ],
+    "answerIndex": 2,
+    "explanation": "Used for device characterization (diode/MOSFET curves), sleep currents, and battery emulation.",
+    "source": "original",
+    "sourceId": "meas-031"
+  },
+  {
+    "id": 243,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Spectrum analyzer",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What does RBW (resolution bandwidth) do on a spectrum analyzer?",
+    "choices": [
+      "Sets the maximum input voltage",
+      "Sets the center frequency",
+      "Sets the filter width used to sweep; narrower RBW separates close tones and lowers the noise floor but sweeps slower",
+      "Has no effect"
+    ],
+    "answerIndex": 2,
+    "explanation": "EMI pre-scans use the standard RBW (e.g. 9 kHz for 150 kHz–30 MHz, 120 kHz for 30 MHz–1 GHz).",
+    "source": "original",
+    "sourceId": "meas-032"
+  },
+  {
+    "id": 244,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Thermocouple",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which temperature sensor suits measuring a hot component surface over a wide range in a test chamber?",
+    "choices": [
+      "A Hall sensor",
+      "A Type K thermocouple taped or epoxied to the part, read by a DAQ with cold-junction compensation",
+      "A strain gauge",
+      "A photodiode"
+    ],
+    "answerIndex": 1,
+    "explanation": "RTDs and thermistors are more accurate over narrower ranges. Thermocouples are cheap, small, and wide-range, but need CJC and careful noise handling.",
+    "source": "original",
+    "sourceId": "meas-033"
+  },
+  {
+    "id": 245,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Oscilloscope triggering",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "You're hunting a rare glitch on a power rail. Which scope feature is most useful?",
+    "choices": [
+      "AC coupling at the input only",
+      "Auto-scale",
+      "An edge/runt/window trigger with single-shot or segmented memory capture",
+      "Averaging"
+    ],
+    "answerIndex": 2,
+    "explanation": "Set a window trigger just outside the rail's tolerance and leave it armed overnight. Use persistence mode to see outliers.",
+    "source": "original",
+    "sourceId": "meas-034"
+  },
+  {
+    "id": 338,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Current sense",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "In the high-side sensing circuit shown, Rshunt = 10 mΩ and the current-sense amp has a gain of 50 V/V. At 2 A load, what is Vout, in V?",
+    "image": "high-side-shunt.svg",
+    "answer": 1,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "Vshunt = 2 × 0.01 = 20 mV; × 50 = 1.0 V. Shunt loss = I²R = 40 mW. Choose R × gain so full-scale current maps near the ADC's full scale.",
+    "source": "original",
+    "sourceId": "meas-035"
+  },
+  {
+    "id": 339,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Current sense",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "Same circuit: the CSA has a ±100 µV input offset. What current error does that represent, in mA?",
+    "image": "high-side-shunt.svg",
+    "answer": 10,
+    "tolerance": 0.03,
+    "units": "mA",
+    "explanation": "Ierr = Vos/Rshunt = 100 µV/10 mΩ = 10 mA, which is 0.5% of 2 A but 10% at 100 mA. This is the core shunt tradeoff: a larger R improves accuracy at low current but costs I²R loss at high current.",
+    "source": "original",
+    "sourceId": "meas-036"
+  },
+  {
+    "id": 357,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Aliasing",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In the plot, a 3 kHz sine (grey) is sampled at 4 kS/s (red dots). Why does the red curve, a slower sine, fit the samples just as well?",
+    "image": "plot-aliasing.svg",
+    "choices": [
+      "The ADC has too few bits",
+      "The signal has a DC offset",
+      "The red curve is quantization noise",
+      "The sample rate is below 2 × 3 kHz, so the 3 kHz signal aliases to |4 − 3| = 1 kHz"
+    ],
+    "answerIndex": 3,
+    "explanation": "Below Nyquist, different frequencies produce identical samples. Without an anti-alias filter before the ADC, the system can't tell 3 kHz from 1 kHz.",
+    "source": "original",
+    "sourceId": "meas-037"
+  },
+  {
+    "id": 389,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Calibration",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A channel is calibrated with two points: it reads 0.020 V when the true input is 0 V and 2.480 V when it is 2.500 V. After gain and offset correction, what true voltage does a raw reading of 1.000 V represent?",
+    "answer": 0.995935,
+    "tolerance": 0.002,
+    "units": "V",
+    "explanation": "Offset = 0.020 V, gain = (2.480 − 0.020)/2.5 = 0.984. True = (raw − offset)/gain = 0.980/0.984 ≈ 0.996 V. Factory calibration flows usually measure such per-unit gain/offset terms and store them in non-volatile memory.",
+    "source": "original",
+    "sourceId": "meas-038"
+  }
+]

@@ -1,0 +1,189 @@
+[
+  {
+    "id": 263,
+    "topic": "batteries-and-bms",
+    "subtopic": "Li-ion basics",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What are the typical voltage limits of a standard Li-ion (NMC/LCO) cell?",
+    "choices": [
+      "About 3.0 V empty to 4.2 V full (3.6–3.7 V nominal)",
+      "1.2 V to 1.5 V",
+      "0 V to 5 V",
+      "10 V to 12 V"
+    ],
+    "answerIndex": 0,
+    "explanation": "Overcharging above ~4.2 V risks lithium plating and thermal runaway; over-discharging below ~2.5–3.0 V causes copper dissolution. LFP is ~2.5–3.65 V (3.2 V nominal).",
+    "source": "web",
+    "sourceId": "batt-001"
+  },
+  {
+    "id": 264,
+    "topic": "batteries-and-bms",
+    "subtopic": "Charging",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Describe the standard Li-ion charging profile.",
+    "choices": [
+      "Constant voltage at 5 V",
+      "Constant current (CC) until 4.2 V, then constant voltage (CV) until current tapers to ~C/10–C/20, then stop",
+      "Pulse charging only",
+      "Constant current until the cell is hot"
+    ],
+    "answerIndex": 1,
+    "explanation": "Also: precharge at low current if deeply discharged, and a temperature window (no charging below ~0 °C) monitored via NTC.",
+    "source": "web",
+    "sourceId": "batt-002"
+  },
+  {
+    "id": 265,
+    "topic": "batteries-and-bms",
+    "subtopic": "C-rate",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A 3,000 mAh cell is discharged at 1.5 A. What C-rate is that?",
+    "answer": 0.5,
+    "tolerance": 0.03,
+    "units": "C",
+    "explanation": "C-rate = I/capacity = 1.5 A/3 Ah = 0.5C, ideally about 2 hours of runtime.",
+    "source": "original",
+    "sourceId": "batt-003"
+  },
+  {
+    "id": 266,
+    "topic": "batteries-and-bms",
+    "subtopic": "Energy",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A battery pack is 96 cells in series × 3.6 V nominal, 50 Ah. What is its energy, in kWh?",
+    "answer": 17.28,
+    "tolerance": 0.03,
+    "units": "kWh",
+    "explanation": "V = 345.6 V; E = 345.6 V × 50 Ah ≈ 17.3 kWh.",
+    "source": "original",
+    "sourceId": "batt-004"
+  },
+  {
+    "id": 267,
+    "topic": "batteries-and-bms",
+    "subtopic": "BMS",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which is NOT a core function of a battery management system?",
+    "choices": [
+      "Increasing the cell's chemical capacity",
+      "Cell voltage, current and temperature monitoring",
+      "Cell balancing and state-of-charge estimation",
+      "Protection (OV/UV/OC/OT disconnect)"
+    ],
+    "answerIndex": 0,
+    "explanation": "BMS: measure, protect, balance, estimate (SOC/SOH), communicate (CAN), and control contactors/FETs.",
+    "source": "web",
+    "sourceId": "batt-005"
+  },
+  {
+    "id": 268,
+    "topic": "batteries-and-bms",
+    "subtopic": "Balancing",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why do series-connected cells need balancing, and what's passive balancing?",
+    "choices": [
+      "To heat the cells in winter",
+      "To increase pack voltage",
+      "To reduce internal resistance",
+      "Cells drift in capacity/self-discharge, so the weakest limits the pack; passive balancing bleeds the higher cells through resistors"
+    ],
+    "answerIndex": 3,
+    "explanation": "Active balancing shuttles charge between cells (more efficient, more complex). Without balancing, the pack's usable capacity shrinks and cells can be overcharged.",
+    "source": "web",
+    "sourceId": "batt-006"
+  },
+  {
+    "id": 269,
+    "topic": "batteries-and-bms",
+    "subtopic": "SOC",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why is coulomb counting alone insufficient for long-term state-of-charge estimation?",
+    "choices": [
+      "It requires temperature data only",
+      "It only works on lead-acid",
+      "Current-measurement offset errors integrate over time and drift; it must be corrected with OCV-based or model-based (e.g. Kalman) estimates",
+      "It can't measure discharge"
+    ],
+    "answerIndex": 2,
+    "explanation": "A 1 mA offset is 24 mAh per day. Fuel gauges combine coulomb counting, OCV lookup at rest, and impedance tracking.",
+    "source": "web",
+    "sourceId": "batt-007"
+  },
+  {
+    "id": 270,
+    "topic": "batteries-and-bms",
+    "subtopic": "Internal resistance",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A cell reads 3.90 V open-circuit and 3.75 V while supplying 3 A. What is its internal resistance, in mΩ?",
+    "answer": 50,
+    "tolerance": 0.03,
+    "units": "mΩ",
+    "explanation": "R = ΔV/I = 0.15/3 = 50 mΩ. It grows with age and at cold temperatures, which is why phones shut down early in the cold (voltage sag hits UVLO).",
+    "source": "original",
+    "sourceId": "batt-008"
+  },
+  {
+    "id": 271,
+    "topic": "batteries-and-bms",
+    "subtopic": "Safety",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is thermal runaway in a Li-ion cell?",
+    "choices": [
+      "Loss of capacity at low temperature",
+      "A self-heating chain reaction where temperature rise triggers exothermic reactions that release more heat, possibly propagating to neighbors",
+      "Normal heating during fast charge",
+      "The cell cooling too quickly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Triggers: overcharge, internal short, crush, overheating. Mitigations: BMS protection, fuses, venting, thermal barriers, cell spacing, cooling.",
+    "source": "web",
+    "sourceId": "batt-009"
+  },
+  {
+    "id": 272,
+    "topic": "batteries-and-bms",
+    "subtopic": "Pack test",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What's a typical HV battery or BMS validation test on a Tesla-style test bench?",
+    "choices": [
+      "Running firmware unit tests only",
+      "Shorting the pack with a wrench",
+      "Measuring only the pack color",
+      "Using a cell simulator or programmable source to inject OV/UV and temperature faults and verify the BMS detects and opens contactors within spec"
+    ],
+    "answerIndex": 3,
+    "explanation": "HIL (hardware-in-the-loop) benches emulate cells and sensors so fault cases can be tested safely and repeatably. This matches the 'HV component validation' teams in the Tesla posting.",
+    "source": "web",
+    "sourceId": "batt-010"
+  },
+  {
+    "id": 361,
+    "topic": "batteries-and-bms",
+    "subtopic": "Charging",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In the Li-ion charge plot, what happens at the moment the charge current starts to taper?",
+    "image": "plot-cccv.svg",
+    "choices": [
+      "The cell is full and charging stops",
+      "The charger switched to trickle precharge",
+      "The cell overheated",
+      "The cell has reached 4.2 V and the charger switches from constant-current to constant-voltage"
+    ],
+    "answerIndex": 3,
+    "explanation": "In the CC phase the current is fixed and the voltage rises. At the voltage limit, the CV phase holds 4.2 V while current decays. Termination happens when the current falls to about C/10–C/20.",
+    "source": "original",
+    "sourceId": "batt-011"
+  }
+]

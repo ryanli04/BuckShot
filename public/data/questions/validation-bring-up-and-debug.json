@@ -1,0 +1,524 @@
+[
+  {
+    "id": 91,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Test-system thinking",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "You're handed an unfamiliar hardware test problem: 'Measure X on this DUT.' Walk through how you'd approach designing the measurement.",
+    "answer": "1) What am I measuring (voltage, current, resistance, temperature, frequency)? 2) What's the expected range: min, nominal, max, and transients? 3) What instruments do I have (DAQ, DMM, scope, PSU, sensors) and what are their limits? 4) Can the instrument measure it safely and directly? Check voltage/current ratings and input impedance. 5) Does the signal need conditioning: divider, amplifier, buffer, filter, isolation, protection? 6) How do I connect to the DUT: fixture, harness, connectors, grounding, test points? 7) What can go wrong: overvoltage, overcurrent, noise, loading, thermal drift, poor contacts? 8) How do I verify it: reference measurement, calibration, repeatability, gauge R&R, controlled tests?",
+    "keyPoints": [
+      "Quantity and expected range incl. transients",
+      "Instrument limits and input impedance",
+      "Conditioning: divide/amplify/buffer/filter/isolate/protect",
+      "Fixturing and grounding",
+      "Failure modes of the measurement itself",
+      "Verification/calibration/repeatability"
+    ],
+    "explanation": "This framework is the 'Practical Test-System Thinking' section of the user's cheat sheet. It's a great default structure for any open-ended validation question.",
+    "source": "user-pdf",
+    "sourceId": "val-001"
+  },
+  {
+    "id": 176,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Buck debug",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "A buck converter on a new board isn't regulating (output is low or zero). How do you debug it?",
+    "image": "sync-buck.svg",
+    "answer": "Check the obvious first: input voltage present at the IC pin, enable/UVLO pin state, power-good, soft-start cap, and whether the bench supply is current-limiting. Measure resistance to ground on the output for shorts. Scope the switch node: is it switching at all? Is the duty cycle right? Is it hiccuping (OCP)? Check the feedback divider values and solder (a missing bottom resistor drives the output high; a missing top resistor drives it to 0), the bootstrap cap (high-side drive), inductor value/saturation, output cap polarity/value, and whether the load exceeds the current limit. Compare against a known-good board, and check the layout against the reference design. Scope with a short ground spring.",
+    "keyPoints": [
+      "Vin, EN, UVLO, PG, soft-start",
+      "Check for output short / current limit",
+      "Scope switch node: switching? duty? hiccup?",
+      "Feedback divider and bootstrap cap",
+      "Inductor saturation, caps",
+      "Compare to golden board/reference layout"
+    ],
+    "explanation": "Monty Choy's intern list includes 'debug a buck that isn't regulating'.",
+    "source": "web",
+    "sourceId": "val-002"
+  },
+  {
+    "id": 177,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Converter validation",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "How do you validate/characterize a DC-DC converter? List the tests.",
+    "answer": "Efficiency vs load at min/nom/max Vin; line and load regulation; output ripple and noise (20 MHz BW limit, tip-and-barrel probing); load-transient response (step load with an e-load or a FET step circuit, measure over/undershoot and settling); startup/shutdown (soft-start, monotonic rise, overshoot, sequencing with other rails, startup into pre-bias); loop stability (Bode plot with an injection transformer, phase margin > 45°); protection (OCP, short-circuit, OVP, OTP, UVLO thresholds); thermal (IR camera or thermocouples at full load and maximum ambient); switching waveforms (switch-node ringing, Vds stress vs ratings); EMI pre-scan; repeat across temperature and units.",
+    "keyPoints": [
+      "Efficiency & regulation",
+      "Ripple/noise measured properly",
+      "Load transient",
+      "Startup/sequencing",
+      "Bode/phase margin",
+      "Protection features",
+      "Thermal & stress margins",
+      "Corners: temperature, Vin, units"
+    ],
+    "explanation": "Matches 'electrical characterization' in the Apple Hardware System Validation posting.",
+    "source": "web",
+    "sourceId": "val-003"
+  },
+  {
+    "id": 246,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Bring-up",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "You receive the first prototype boards. Describe your bring-up procedure.",
+    "answer": "Visual/microscope inspection (orientation, bridges, missing parts); compare to the BOM and DNP list. Unpowered: measure the resistance of each rail to ground and look for shorts. Power from a current-limited bench supply, ideally rail by rail (pull enables or use jumpers), ramping slowly while watching current. Verify each rail's voltage, ripple, sequencing and power-good with a scope. Check clocks (crystal running, frequency), resets, and boot straps. Then connect debug (JTAG/SWD/UART console), load basic firmware, and test interfaces one by one (I2C scan, SPI read of ID registers, etc.). Log everything in a bring-up tracker and file issues with evidence. Thermal check with an IR camera.",
+    "keyPoints": [
+      "Visual inspection",
+      "Rail-to-ground resistance before power",
+      "Current-limited, staged power-up",
+      "Verify rails, sequencing, clocks, reset",
+      "Debug console & interface checks",
+      "Document issues"
+    ],
+    "explanation": "Both Apple postings list 'prototype bring-up' as a core duty.",
+    "source": "web",
+    "sourceId": "val-004"
+  },
+  {
+    "id": 247,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Intermittent reset",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "A prototype resets intermittently under peak load, but the failure disappears on the bench. How do you debug it?",
+    "answer": "Reproduce the real conditions first: actual battery or source impedance and cable, peak workload, temperature, enclosure. Hypothesis: a rail droops below the PMIC/SoC brown-out or reset threshold during load transients. Trigger a scope on the reset line and capture the core/IO rails, input voltage and current at the same time. Check whether the input sags (source impedance or connector resistance, current-limited bench supply masking or causing it), whether the converter's transient response is inadequate, or whether there's ground bounce. Read the reset-reason registers. Then change one variable at a time: add capacitance, stiffen the source, or adjust compensation, and confirm the fix eliminates the failure over many cycles.",
+    "keyPoints": [
+      "Reproduce real source/cable/load/temperature",
+      "Trigger on reset; capture rails concurrently",
+      "Check input sag vs regulator transient",
+      "Reset-reason registers / logs",
+      "One variable at a time, verify fix statistically"
+    ],
+    "explanation": "From getorava's Apple hardware interview guide.",
+    "source": "web",
+    "sourceId": "val-005"
+  },
+  {
+    "id": 248,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Bit flip",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "Firmware reports that only the highest data bit of an external memory bus occasionally flips. The schematic checks out. What do you suspect and how do you confirm?",
+    "answer": "Suspect a layout or signal-integrity issue specific to that one net: the trace may leave its reference plane (crossing a split or a void), be routed much longer, run alongside an aggressor (crosstalk), or have a bad via or termination. Confirm with layout review of that net versus the others, then probe at the receiver with a high-bandwidth probe looking for ringing, crosstalk bursts or a slow edge, and correlate the failure with aggressor activity. Try slowing the bus, changing drive strength, or adding series termination and see if errors vanish. TDR the trace if needed. The fix: reroute over a solid plane, add stitching or termination.",
+    "keyPoints": [
+      "Single-net failure points to layout/SI, not logic",
+      "Return path over split / crosstalk / length",
+      "Probe at receiver, correlate with aggressors",
+      "Experiment: slow bus, drive strength, termination",
+      "TDR / layout review"
+    ],
+    "explanation": "From an r/ECE hiring manager's favorite PCB interview question.",
+    "source": "web",
+    "sourceId": "val-006"
+  },
+  {
+    "id": 249,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Factory data",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What does the process capability index Cpk tell you about a factory test measurement?",
+    "choices": [
+      "The mean value only",
+      "The number of units tested",
+      "How well the process distribution fits within spec limits accounting for centering: Cpk = min(USL − μ, μ − LSL)/(3σ)",
+      "The tester's calibration date"
+    ],
+    "answerIndex": 2,
+    "explanation": "Cpk ≥ 1.33 is a common target. Low Cpk means the spec will produce yield loss. The Apple validation posting mentions data-mining factory-scale data.",
+    "source": "web",
+    "sourceId": "val-007"
+  },
+  {
+    "id": 250,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Gauge R&R",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Before trusting a new test station's measurements, what study checks its repeatability and reproducibility?",
+    "choices": [
+      "Gauge R&R (measurement system analysis)",
+      "FMEA",
+      "HALT",
+      "Burn-in"
+    ],
+    "answerIndex": 0,
+    "explanation": "Multiple operators and fixtures measure the same parts repeatedly; measurement variation should be a small fraction (<10–30%) of the tolerance.",
+    "source": "original",
+    "sourceId": "val-008"
+  },
+  {
+    "id": 251,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Corners",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What does 'testing at corners' mean in hardware validation?",
+    "choices": [
+      "Only testing nominal conditions",
+      "Testing with the case open",
+      "Testing the board's physical corners",
+      "Testing at combinations of extreme conditions: min/max voltage, temperature, load, and process (slow/fast parts)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Bugs hide at combinations (e.g. low Vin + hot + maximum load). Validation matrices sweep these, often with a thermal chamber and automated scripts.",
+    "source": "original",
+    "sourceId": "val-009"
+  },
+  {
+    "id": 252,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Golden unit",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What is a 'golden unit' in validation or factory test?",
+    "choices": [
+      "A gold-plated prototype",
+      "The first unit produced",
+      "A unit that failed all tests",
+      "A known-good, well-characterized unit used as a reference to check test stations and compare suspect units"
+    ],
+    "answerIndex": 3,
+    "explanation": "Swapping a golden board in quickly tells you whether the problem is the DUT or the fixture/station.",
+    "source": "original",
+    "sourceId": "val-010"
+  },
+  {
+    "id": 253,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Debug method",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A board works at room temperature but fails at −20 °C. A good first move?",
+    "choices": [
+      "Ship it with a disclaimer",
+      "Increase the supply voltage randomly",
+      "Use a freeze spray or a localized thermal stream to cool individual sections and find which component or joint is temperature-sensitive",
+      "Replace every component"
+    ],
+    "answerIndex": 2,
+    "explanation": "Localized heating/cooling isolates the culprit: cracked joints, a marginal crystal oscillator, timing margins, a capacitor losing C when cold.",
+    "source": "original",
+    "sourceId": "val-011"
+  },
+  {
+    "id": 254,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Test fixtures",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Tesla's test-engineering intern posting mentions building custom test PCBAs and harnesses. What's a key design goal of such a fixture?",
+    "choices": [
+      "Using the longest possible wires",
+      "Making it as cheap as possible regardless of reliability",
+      "Repeatable, modular, safe connections with protection and self-test, so measurements reflect the DUT rather than the fixture",
+      "Avoiding any documentation"
+    ],
+    "answerIndex": 2,
+    "explanation": "Good fixtures include keyed connectors, pogo pins with known resistance, Kelvin sense where needed, fusing, ESD control, interlocks, and a loopback/self-test mode.",
+    "source": "web",
+    "sourceId": "val-012"
+  },
+  {
+    "id": 356,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Probe placement",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "On the synchronous buck shown, where would you put scope probes to validate it, and what would you look for at each point?",
+    "image": "sync-buck.svg",
+    "answer": "Switch node (short ground spring at the low-side FET source): duty cycle, frequency, ringing and overshoot vs FET ratings, dead-time notches. High-side and low-side gate signals (a differential probe for the high-side gate): drive levels, dead time, no overlap. Inductor current (current probe through a wire loop): ripple, peak vs Isat, CCM/DCM. Output at the output cap (tip-and-barrel, 20 MHz bandwidth limit): ripple and load-transient response. Input at the input cap: input ripple and spikes. PG/EN and soft-start for startup.",
+    "keyPoints": [
+      "Switch node: duty, ringing, Vds stress",
+      "Gate drives: levels, dead time",
+      "Inductor current: ripple, peak vs Isat",
+      "Output ripple and transients (proper probing)",
+      "Input ripple",
+      "Startup: EN/PG/soft-start"
+    ],
+    "explanation": "",
+    "source": "original",
+    "sourceId": "val-013"
+  },
+  {
+    "id": 377,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "SoC bring-up",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What is a sensible order for first power-on of a new SoC board?",
+    "choices": [
+      "Load the OS first, then check rails if it fails",
+      "Rails in sequence and in spec → clocks running → reset released → boot ROM / UART console → DRAM training → peripherals and high-speed links",
+      "Peripherals → reset → clocks → rails",
+      "High-speed links → DRAM → rails → clocks"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each step depends on the one before it. Check power sequencing and levels with current-limited supplies, then the reference clocks and reset timing, then get a console from the boot ROM or bootloader. DRAM and high-speed interfaces come last because they need everything else working.",
+    "source": "original",
+    "sourceId": "val-014"
+  },
+  {
+    "id": 378,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Embedded debug",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What is the main difference between JTAG and SWD?",
+    "choices": [
+      "SWD can only read memory, never halt the CPU",
+      "JTAG is wireless and SWD is wired",
+      "They are the same protocol with different names",
+      "SWD is a 2-wire (SWDIO, SWCLK) Arm debug port; JTAG uses 4–5 wires (TCK, TMS, TDI, TDO, optional TRST) and also supports boundary scan"
+    ],
+    "answerIndex": 3,
+    "explanation": "Both give halt, step, breakpoint and memory access. SWD saves pins on Arm Cortex parts. JTAG can chain many devices and run boundary scan, which tests board connectivity (opens and shorts on BGA balls) without firmware.",
+    "source": "original",
+    "sourceId": "val-015"
+  },
+  {
+    "id": 379,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Embedded debug",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A new board's SoC never prints anything on its UART console. The rails measure correct. What should you check next?",
+    "choices": [
+      "Increase all rail voltages by 10%",
+      "Rewrite the bootloader",
+      "The reference clock, the reset line and boot-strap pins, then whether the debugger (JTAG/SWD) can connect and halt the core",
+      "Replace the UART cable and stop there"
+    ],
+    "answerIndex": 2,
+    "explanation": "With power good, the usual blockers are a missing or wrong clock, reset held low, or strap pins selecting the wrong boot source. A debugger that can halt the core tells you whether the CPU is running at all and where it is stuck. Check the UART baud rate and TX/RX swap too, but rule out the basics first.",
+    "source": "original",
+    "sourceId": "val-016"
+  },
+  {
+    "id": 380,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Computer architecture",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A cache has a 1 ns hit time, a 5% miss rate and a 100 ns miss penalty. What is the average memory access time?",
+    "answer": 6,
+    "tolerance": 0.03,
+    "units": "ns",
+    "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.05 × 100 = 6 ns. A small change in miss rate dominates, which is why memory and cache stress tests are part of SoC system validation.",
+    "source": "original",
+    "sourceId": "val-017"
+  },
+  {
+    "id": 381,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Computer architecture",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why does a memory hierarchy (registers, L1/L2/L3 caches, DRAM, storage) work?",
+    "choices": [
+      "Every access goes to DRAM, the caches only save power",
+      "Caches store data permanently",
+      "Programs reuse recent data (temporal locality) and nearby data (spatial locality), so small fast memories catch most accesses",
+      "DRAM is faster than SRAM"
+    ],
+    "answerIndex": 2,
+    "explanation": "Locality means most accesses hit the small, fast levels near the core. Each level is larger, slower and cheaper per bit than the one above.",
+    "source": "original",
+    "sourceId": "val-018"
+  },
+  {
+    "id": 382,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Factory statistics",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A rail is specified at 1.80 V ± 0.05 V. Factory data shows a mean of 1.81 V and σ = 10 mV. What is Cpk?",
+    "answer": 1.333333,
+    "tolerance": 0.02,
+    "units": "",
+    "explanation": "Cpk = min((USL − μ)/3σ, (μ − LSL)/3σ) = min(0.04/0.03, 0.06/0.03) = 1.33. Centering the mean at 1.80 V would raise it to 1.67 with the same spread.",
+    "source": "original",
+    "sourceId": "val-019"
+  },
+  {
+    "id": 383,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Factory statistics",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A unit passes through three test stations with first-pass yields of 98%, 95% and 99%. What is the rolled throughput yield?",
+    "answer": 92.169,
+    "tolerance": 0.01,
+    "units": "%",
+    "explanation": "RTY multiplies the stage yields: 0.98 × 0.95 × 0.99 ≈ 0.922, so about 92.2% of units pass every station the first time.",
+    "source": "original",
+    "sourceId": "val-020"
+  },
+  {
+    "id": 384,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Guardbanding",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A 3.3 V rail has an upper spec limit of 3.465 V. The factory measurement has ±15 mV uncertainty. To avoid shipping out-of-spec units, what should the upper test limit be?",
+    "answer": 3.45,
+    "tolerance": "±0.001",
+    "units": "V",
+    "explanation": "Guardband the limit inward by the measurement uncertainty: 3.465 − 0.015 = 3.450 V. The trade-off is that a few good units near the limit now fail, so reducing measurement uncertainty directly improves yield.",
+    "source": "original",
+    "sourceId": "val-021"
+  },
+  {
+    "id": 385,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Anomaly detection",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "Across a build, a unit's standby current has mean 50 mA and σ = 2 mA. One unit reads 57 mA. What is its z-score?",
+    "answer": 3.5,
+    "tolerance": 0.03,
+    "units": "σ",
+    "explanation": "z = (57 − 50)/2 = 3.5. It is inside a ±10 mA spec but an outlier against the population, which is exactly what outlier screening (part average testing) is meant to catch.",
+    "source": "original",
+    "sourceId": "val-022"
+  },
+  {
+    "id": 386,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Anomaly detection",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Every parameter of a unit is inside its individual limits, yet a multivariate model flags it as anomalous. How can that be?",
+    "choices": [
+      "It cannot happen; a unit within all limits is normal",
+      "One of the limits must be wrong",
+      "The combination is unusual: correlated parameters (e.g. current and temperature) normally move together and this unit breaks the pattern",
+      "Multivariate models always flag units at random"
+    ],
+    "answerIndex": 2,
+    "explanation": "Univariate limits draw a box; real data often sits in a narrow correlated band inside it. Mahalanobis distance, PCA or isolation forests measure distance from that joint distribution, so they catch units that are individually in spec but unlike the population, which often points to an early defect.",
+    "source": "original",
+    "sourceId": "val-023"
+  },
+  {
+    "id": 387,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Factory data mining",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A factory parameter's fail rate jumps from 0.2% to 2% starting on one day. What is the best first analysis?",
+    "choices": [
+      "Retest every failing unit until it passes",
+      "Split the data by station, fixture, component lot, firmware/test version and shift to see which factor the jump follows",
+      "Average all data across the build to smooth it out",
+      "Widen the test limit until the fail rate returns to 0.2%"
+    ],
+    "answerIndex": 1,
+    "explanation": "A step change usually has one cause that changed at that time. Grouping by the factors that could have changed (a new lot, a station swap, a test-script update) usually isolates it quickly. Widening limits or retest-until-pass hides real defects.",
+    "source": "original",
+    "sourceId": "val-024"
+  },
+  {
+    "id": 388,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Factory data mining",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Lab and factory measurements of the same units disagree by a consistent 20 mV. What do you do?",
+    "choices": [
+      "Add 20 mV to every factory reading without investigating",
+      "Run a correlation study with golden units on both setups and find the offset source (fixture resistance, calibration, measurement point) before adjusting limits",
+      "Trust the lab and ignore the factory",
+      "Trust the factory, since it has more data"
+    ],
+    "answerIndex": 1,
+    "explanation": "A consistent offset usually comes from IR drop in the fixture, a different measurement point or a calibration difference. Golden-unit correlation (and gauge R&R) finds it; only then do you correct the offset or the fixture.",
+    "source": "original",
+    "sourceId": "val-025"
+  },
+  {
+    "id": 390,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Test optimization",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "You need to cut factory test time. Which approach is most defensible?",
+    "choices": [
+      "Use data: remove or sample-audit tests with very high Cpk that never fail and are covered by another test, while keeping coverage of every known failure mode",
+      "Delete the slowest tests",
+      "Remove any test that has ever caught a failure, since it slows the line",
+      "Halve all settling times"
+    ],
+    "answerIndex": 0,
+    "explanation": "Test-time reduction should be based on coverage and capability data. Tests with high Cpk and redundant coverage can move to sampling; tests that catch real defects stay. Cutting settling time blindly creates false passes and false fails.",
+    "source": "original",
+    "sourceId": "val-026"
+  },
+  {
+    "id": 391,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Root cause",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "In a structured corrective-action process (e.g. 8D), what comes first after a field or factory failure is reported?",
+    "choices": [
+      "The permanent design change",
+      "Updating the datasheet",
+      "Containment: stop affected units from shipping, then find root cause, then the permanent fix and its verification",
+      "Closing the issue once the unit is replaced"
+    ],
+    "answerIndex": 2,
+    "explanation": "Containment limits the damage while you investigate. Then root cause (5 whys, fishbone, failure analysis), permanent corrective action, verification that it works, and prevention of recurrence (process or design change).",
+    "source": "original",
+    "sourceId": "val-027"
+  },
+  {
+    "id": 396,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Validation planning",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "You are handed a new camera module that connects to an SoC over a high-speed serial link and its own power rails. Outline how you would validate it at the system level.",
+    "answer": "Start from the specs: rail voltages and tolerances, link rate and eye/BER requirements, clocking, thermal limits. Power: check sequencing, ripple, load transients during streaming and mode changes, and inrush. Link: measure eye diagrams and jitter at the receiver, run BER tests with stress patterns, sweep equalization, check margin across voltage and temperature, and correlate with channel S-parameters. Function: verify all modes, frame rates, start/stop and error recovery under stress. Corners: temperature, voltage, process (several units and lots), and EMI/coexistence with radios. Then turn the results into factory tests with limits and guardbands, and track the data after launch.",
+    "keyPoints": [
+      "Derive test cases from specs and use cases",
+      "Power integrity: sequencing, ripple, transients",
+      "Signal quality: eye, jitter, BER with stress patterns and margins",
+      "Functional and error-recovery testing",
+      "Corners: voltage, temperature, units/lots",
+      "Hand off to factory tests with limits and data tracking"
+    ],
+    "explanation": "Apple's system validation role tests SoCs with cameras, displays and sensors in a product-like environment, so a good answer connects electrical characterization, functional tests and factory coverage.",
+    "source": "original",
+    "sourceId": "val-028"
+  },
+  {
+    "id": 397,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Root cause",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "A factory station reports a 2% failure rate on a new build for a high-speed link test. Walk through how you would find the root cause and fix it before high-volume production.",
+    "answer": "First contain: decide whether failing units are held and whether the test itself is trusted (check the fixture and golden units). Then mine the data: split failures by station, fixture, lot, board revision, date and test-script version, and look at the parameter distributions rather than pass/fail. Pull failing units to the lab, reproduce the failure, and swap one thing at a time (cable, fixture, SoC, connector) to find where the failure follows. Measure the eye and BER and compare with good units, then do failure analysis (X-ray, cross-section) if a solder or part defect is suspected. Fix the design or process, verify on a new batch that the fail rate drops, and add monitoring so a return of the problem is caught early.",
+    "keyPoints": [
+      "Contain and verify the test itself first",
+      "Segment data by station, lot, revision, time and script",
+      "Reproduce in the lab and swap one variable at a time",
+      "Compare signal measurements with good units; do FA",
+      "Implement the fix and verify statistically",
+      "Add monitoring to prevent recurrence"
+    ],
+    "explanation": "This mirrors the posting's 'debug manufacturing issues, driving root-cause analysis and corrective actions'.",
+    "source": "original",
+    "sourceId": "val-029"
+  }
+]

@@ -1,0 +1,241 @@
+[
+  {
+    "id": 128,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Gate protection",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A MOSFET rated for VGS(max) = ±20 V is driven from 15 V, but layout ringing puts 25 V spikes on its gate. What's the simplest fix?",
+    "image": "nmos-lowside-switch.svg",
+    "choices": [
+      "Clamp gate-to-source with a Zener or TVS right at the FET, use a series gate resistor to damp the ringing, and shrink the gate loop",
+      "Remove the gate resistor so the edges are faster",
+      "Raise the driver voltage so the spikes are relatively smaller",
+      "Add a capacitor from gate to drain"
+    ],
+    "answerIndex": 0,
+    "explanation": "The clamp holds VGS below the oxide rating; the gate resistor and a tight gate/source return loop reduce the ringing that caused it. A Kelvin source connection helps too.",
+    "source": "original",
+    "sourceId": "gate-001"
+  },
+  {
+    "id": 129,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "High-side switching",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "An NMOS is used as a high-side switch: drain at 24 V, load from source to ground, gate driven to 12 V. With Vth = 2.5 V, roughly how high can the source (load) voltage get, in V?",
+    "answer": 9.5,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "It acts as a source follower: the source can only rise to about Vgate − Vth ≈ 9.5 V, and the FET drops the rest of the 24 V while dissipating heavily. A high-side NMOS needs its gate driven above the rail (bootstrap or charge pump), or use a PMOS.",
+    "source": "original",
+    "sourceId": "gate-002"
+  },
+  {
+    "id": 130,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "High-side switching",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "A 1.8 V GPIO must switch a 24 V load through a high-side PMOS rated VGS(max) = ±20 V. Why won't a direct connection work, and what circuit does?",
+    "answer": "The PMOS source is at 24 V. Off requires the gate near 24 V and on requires it well below. A 1.8 V GPIO can do neither: the gate would sit 22–24 V below the source, so the FET is always on, VGS exceeds its 20 V rating, and the GPIO's clamp diodes would be overstressed. Fix: pull the gate up to 24 V with a resistor (default off), and use a small NMOS or NPN driven by the GPIO to pull the gate down through a divider (or with a Zener clamp) so VGS on is about −10 to −12 V, inside the rating.",
+    "keyPoints": [
+      "Gate must reach the source voltage to turn off",
+      "GPIO can't reach 24 V",
+      "VGS would exceed ±20 V",
+      "Gate pull-up for default off",
+      "Small NMOS/NPN pulls the gate down",
+      "Divider or Zener limits VGS"
+    ],
+    "explanation": "Integrated load switches package exactly this arrangement.",
+    "source": "original",
+    "sourceId": "gate-003"
+  },
+  {
+    "id": 193,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Gate driver",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why use a dedicated gate driver rather than driving a power MOSFET directly from an MCU pin?",
+    "image": "relay-flyback.svg",
+    "choices": [
+      "MCU pins output AC only",
+      "Gate drivers raise the RDS(on)",
+      "MOSFETs need DC gate current",
+      "The gate is a large capacitance needing amps of peak current for fast switching; drivers supply that current at the right voltage (and level-shift/isolate for high side)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Time to switch ≈ Qg/Igate. 30 nC at 20 mA (an MCU pin) is 1.5 µs of lossy transition; a 2 A driver takes 15 ns.",
+    "source": "web",
+    "sourceId": "gate-004"
+  },
+  {
+    "id": 194,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Gate charge",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A MOSFET has Qg = 40 nC at 10 V drive and switches at 200 kHz. What is the gate-drive power, in mW?",
+    "image": "nmos-lowside-switch.svg",
+    "answer": 80,
+    "tolerance": 0.03,
+    "units": "mW",
+    "explanation": "P = Qg·Vdrv·fsw = 40 nC × 10 V × 200 kHz = 80 mW (dissipated in the driver and gate resistors, not the FET).",
+    "source": "original",
+    "sourceId": "gate-005"
+  },
+  {
+    "id": 195,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Miller plateau",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "During MOSFET turn-on, VGS flattens for a while (the 'Miller plateau'). Why?",
+    "image": "nmos-lowside-switch.svg",
+    "choices": [
+      "The threshold voltage is changing",
+      "The body diode conducts",
+      "The drain voltage is falling, so gate drive current goes into charging the gate-drain capacitance (Cgd) instead of raising VGS",
+      "The gate driver momentarily turns off"
+    ],
+    "answerIndex": 2,
+    "explanation": "In this interval the FET carries full current while VDS falls, which is where most switching loss happens. A bigger driver current shortens it.",
+    "source": "original",
+    "sourceId": "gate-006"
+  },
+  {
+    "id": 196,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Bootstrap",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "How does a bootstrap circuit power a high-side NMOS gate driver in a half-bridge/sync buck?",
+    "image": "sync-buck.svg",
+    "choices": [
+      "It draws gate current from the load",
+      "It uses a transformer to step up voltage",
+      "It shorts the gate to Vin",
+      "When the low-side FET is on, the switch node is at ground and a diode charges a capacitor from VDD; when the switch node rises, the cap floats up and provides VGS above Vin"
+    ],
+    "answerIndex": 3,
+    "explanation": "Limits: the low-side must turn on periodically to refresh the cap (hence maximum duty limits), and the cap must be sized ≫ Qg. Bootstrap failure often shows up as the high side not switching.",
+    "source": "web",
+    "sourceId": "gate-007"
+  },
+  {
+    "id": 197,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Dead time",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why is dead time inserted between turning off one FET and turning on the other in a half bridge, and what's the cost?",
+    "image": "sync-buck.svg",
+    "choices": [
+      "To raise the output voltage",
+      "To reduce gate charge",
+      "To lower inductor ripple",
+      "To prevent shoot-through; the cost is body-diode conduction (loss and reverse recovery) during the dead time"
+    ],
+    "answerIndex": 3,
+    "explanation": "Too little dead time risks shoot-through; too much wastes energy in the body diode (Vf·I·tdead·2·fsw).",
+    "source": "original",
+    "sourceId": "gate-008"
+  },
+  {
+    "id": 198,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Gate resistor",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What does a series gate resistor (e.g. 2–10 Ω) on a power MOSFET do?",
+    "image": "relay-flyback.svg",
+    "choices": [
+      "Reduces RDS(on)",
+      "Raises the threshold voltage",
+      "Damps ringing between gate-loop inductance and Cgs, and sets switching speed (an EMI vs switching-loss tradeoff)",
+      "Protects against reverse drain voltage"
+    ],
+    "answerIndex": 2,
+    "explanation": "Separate turn-on and turn-off resistors (with a diode) let you switch on slowly for EMI and off quickly. Also add a gate-source pulldown so the gate never floats.",
+    "source": "web",
+    "sourceId": "gate-009"
+  },
+  {
+    "id": 199,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Isolated drivers",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In an EV traction inverter, why are isolated gate drivers used?",
+    "choices": [
+      "To increase switching loss",
+      "High-side switch sources swing hundreds of volts; isolation lets low-voltage control safely drive them with high CMTI",
+      "Because SiC FETs need no isolation",
+      "To reduce cost"
+    ],
+    "answerIndex": 1,
+    "explanation": "Isolated drivers (capacitive/magnetic) need high common-mode transient immunity (CMTI, ~100 V/ns for SiC), plus negative turn-off bias and desaturation protection.",
+    "source": "web",
+    "sourceId": "gate-010"
+  },
+  {
+    "id": 200,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Wide bandgap",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why are SiC and GaN switches attractive for power electronics?",
+    "choices": [
+      "They need no gate drive",
+      "They're cheaper than silicon",
+      "They have higher RDS(on)",
+      "Higher breakdown field and lower switching losses allow higher voltage, frequency and temperature with smaller magnetics"
+    ],
+    "answerIndex": 3,
+    "explanation": "SiC suits 400/800 V EV inverters and chargers; GaN suits compact, high-frequency adapters. Challenges include gate drive sensitivity, dv/dt-driven EMI, and cost.",
+    "source": "web",
+    "sourceId": "gate-011"
+  },
+  {
+    "id": 312,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Miller plateau",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The gate driver shown turns on the low-side MOSFET driving a resistive load. Which pair of plots (v_GS top, v_DS bottom) is realistic?",
+    "image": "nmos-lowside-switch.svg",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "choiceImages": [
+      "wave-vgs-overshoot.svg",
+      "wave-vgs-miller.svg",
+      "wave-step-copy.svg",
+      "wave-vgs-rc.svg"
+    ],
+    "answerIndex": 1,
+    "explanation": "v_GS rises to threshold, then stays flat (the Miller plateau) while the drain falls, because the gate current goes into charging C_gd. After v_DS bottoms out, v_GS continues up to the drive voltage. Most switching loss happens during the plateau.",
+    "source": "original",
+    "sourceId": "gate-012"
+  },
+  {
+    "id": 342,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "MOSFET loss",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The low-side switch shown has RDS(on) = 15 mΩ and carries 8 A at 100% duty. What is the conduction loss, in W?",
+    "image": "nmos-lowside-switch.svg",
+    "answer": 0.96,
+    "tolerance": 0.03,
+    "units": "W",
+    "explanation": "P = I²R = 64 × 0.015 = 0.96 W. At 125 °C, RDS(on) might be about 1.5× higher, giving about 1.4 W. Check θJA and the copper area.",
+    "source": "original",
+    "sourceId": "gate-013"
+  }
+]

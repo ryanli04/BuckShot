@@ -1,0 +1,227 @@
+[
+  {
+    "id": 136,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Microstrip vs stripline",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "On a 6-layer board, a sensitive clock must be shielded from nearby noisy circuitry. Which routing layer and what trade-off?",
+    "image": "microstrip-vs-stripline.svg",
+    "choices": [
+      "The bottom layer with no reference plane",
+      "The top layer, since microstrip is always quieter",
+      "Any layer; shielding depends only on trace width",
+      "An inner stripline layer between two ground planes: better shielding and lower crosstalk, but it can't be probed or reworked and propagates a little slower"
+    ],
+    "answerIndex": 3,
+    "explanation": "Stripline is fully enclosed in dielectric between planes, so fields are contained. Microstrip's fields partly sit in air, so it is faster (lower effective εr) but radiates and couples more.",
+    "source": "original",
+    "sourceId": "pcb-001"
+  },
+  {
+    "id": 141,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Trace parasitics",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A microstrip trace measures 60 Ω but should be 50 Ω, and the stackup can't change. What do you change?",
+    "image": "microstrip-vs-stripline.svg",
+    "choices": [
+      "Add solder mask openings",
+      "Make the trace longer",
+      "Widen the trace: more capacitance to the plane and less inductance lower Z0",
+      "Narrow the trace"
+    ],
+    "answerIndex": 2,
+    "explanation": "Z0 ≈ √(L/C). Width is the main knob once the dielectric height is fixed. A field solver or the fab's impedance calculator gives the exact width.",
+    "source": "original",
+    "sourceId": "pcb-002"
+  },
+  {
+    "id": 215,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Buck layout",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "What are the most important PCB layout rules for a switching buck converter?",
+    "image": "sync-buck.svg",
+    "answer": "Identify the hot loop (input cap, high-side FET, low-side FET/diode, back to the cap). It carries pulsed current with high di/dt, so make it as small as possible with the input ceramic right at the FETs, ideally with the return directly beneath on an adjacent ground plane. Keep the switch node copper only as large as needed (it's a dv/dt antenna). Place the inductor next to the switch node. Route the feedback trace from the output-cap (load) point, away from the switch node and inductor, to the FB pin with the divider near the IC. Use a solid ground plane and connect the IC's analog ground per the datasheet. Use thermal vias under the IC and wide power copper. Keep sensitive signals away or shielded by ground.",
+    "keyPoints": [
+      "Minimize hot loop: Cin tight to FETs",
+      "Small switch-node area",
+      "Feedback from load point, away from SW",
+      "Solid ground return plane",
+      "Thermal vias / wide copper",
+      "Separate noisy and quiet areas"
+    ],
+    "explanation": "ADI AN-136 and the Monty Choy list both focus on hot-loop minimization.",
+    "source": "web",
+    "sourceId": "pcb-003"
+  },
+  {
+    "id": 216,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Stackup",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Propose a 4-layer stackup for a mixed-signal board with a buck converter and a few high-speed signals, and justify it.",
+    "image": "pcb-4layer-stackup.svg",
+    "answer": "Common choice: L1 signal/components, L2 solid GND, L3 power (split pours) / slower signals, L4 signal. Every top-layer signal references a solid ground right beneath it (thin prepreg between L1 and L2 gives tight coupling, controlled impedance and small loops). The power plane on L3 provides low-impedance distribution and some plane capacitance with L2. Route high-speed signals on L1 over L2. Avoid routing signals over power-plane splits on L4 (or make L3 a second GND if signal integrity matters more). Alternative: SIG/GND/GND/SIG with power routed as pours.",
+    "keyPoints": [
+      "Solid GND adjacent to high-speed signal layers",
+      "Thin dielectric between signal and reference",
+      "Power plane or pours with decoupling",
+      "Avoid crossing splits",
+      "Symmetric stackup to prevent warp"
+    ],
+    "explanation": "From Monty Choy's stackup questions; Apple Integration roles require 'PCB/flex layout and construction'.",
+    "source": "web",
+    "sourceId": "pcb-004"
+  },
+  {
+    "id": 217,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Grounding",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Should you split the ground plane into separate analog and digital grounds on a mixed-signal board?",
+    "choices": [
+      "Usually no: use one solid ground and partition component placement so digital return currents don't flow through the analog area",
+      "Only split under the crystal",
+      "Yes, and never connect them",
+      "Always split and connect them at many points"
+    ],
+    "answerIndex": 0,
+    "explanation": "Splits break return paths and create slot antennas. Modern practice is one plane with careful partitioning and placement; the ADC sits at the boundary. Star or single-point grounding still matters for low-frequency, high-current systems.",
+    "source": "web",
+    "sourceId": "pcb-005"
+  },
+  {
+    "id": 218,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Star ground",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "When is star (single-point) grounding useful?",
+    "choices": [
+      "In low-frequency systems with large currents, so high-current returns don't create voltage drops in shared ground paths of sensitive circuits",
+      "In GHz digital designs",
+      "Only for RF antennas",
+      "Never"
+    ],
+    "answerIndex": 0,
+    "explanation": "At high frequency, wire inductance makes star grounds ineffective; planes win. Star grounding is common in audio, power-supply test setups, and chassis grounding.",
+    "source": "web",
+    "sourceId": "pcb-006"
+  },
+  {
+    "id": 219,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Decoupling placement",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What's the most important rule for placing an IC's 100 nF decoupling capacitor?",
+    "choices": [
+      "Place it as close to the power pin as possible with the shortest loop (pin to cap to ground via) back to the IC's ground",
+      "On the opposite side of the board, far away",
+      "Near the board's power connector",
+      "Anywhere on the same net"
+    ],
+    "answerIndex": 0,
+    "explanation": "Loop inductance (traces + vias) limits effectiveness at high frequency; 1 nH is about 6 Ω at 1 GHz. Use short, wide connections and vias right at the pads.",
+    "source": "web",
+    "sourceId": "pcb-007"
+  },
+  {
+    "id": 220,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Vias",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why might a via carrying a 5 A rail be a problem, and what's the fix?",
+    "choices": [
+      "Vias always fail open",
+      "Vias add capacitance only",
+      "Vias can't carry DC",
+      "A single small via has limited current capacity and adds resistance/inductance; use multiple vias in parallel"
+    ],
+    "answerIndex": 3,
+    "explanation": "A typical 0.3 mm via handles roughly 1–2 A. Use arrays of vias for power and thermal paths. For high-speed signals, via stubs also cause resonances (backdrill or use blind vias).",
+    "source": "original",
+    "sourceId": "pcb-008"
+  },
+  {
+    "id": 221,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Test points",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Why add test points and ground probe points during schematic/layout?",
+    "choices": [
+      "To reduce BOM cost",
+      "Bring-up, debug, and factory test (ICT/flying probe) need accessible nodes for every rail and key signal with a nearby ground",
+      "They improve EMI",
+      "Only for cosmetic reasons"
+    ],
+    "answerIndex": 1,
+    "explanation": "A design-for-test habit: every rail, enable, PG, clock and reset reachable, with ground points next to switching nodes so you can use a short scope ground spring.",
+    "source": "original",
+    "sourceId": "pcb-009"
+  },
+  {
+    "id": 222,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Flex PCB",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What's a key layout consideration for flex circuits (common in Apple products)?",
+    "choices": [
+      "Place BGAs in the bend zone",
+      "Use thick copper everywhere",
+      "Keep copper perpendicular to bend lines, avoid vias/components in bend areas, use hatched ground and staggered traces for flexibility",
+      "Route traces parallel to the bend axis only at sharp angles"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dynamic flexes need rolled-annealed copper, generous bend radii (≥10× thickness for dynamic), and stiffeners under components and connectors.",
+    "source": "web",
+    "sourceId": "pcb-010"
+  },
+  {
+    "id": 348,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Stackup",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "In the 4-layer stackup shown, why is L2 a solid ground plane separated from L1 by a thin prepreg?",
+    "image": "pcb-4layer-stackup.svg",
+    "choices": [
+      "To make the board thicker",
+      "Top-layer signals get a tight, continuous return path directly beneath them, giving controlled impedance, small loops, and low crosstalk/EMI",
+      "Ground must always be on L2 by IPC rule",
+      "So that power can be routed on L1"
+    ],
+    "answerIndex": 1,
+    "explanation": "The thinner the dielectric between a trace and its reference, the tighter the field coupling: lower loop inductance, lower crosstalk, less radiation. Power on L3 is decoupled to the L2 ground across the core.",
+    "source": "original",
+    "sourceId": "pcb-011"
+  },
+  {
+    "id": 349,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Stackup",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "In the stackup shown, a fast signal on L4 is routed over a split between two power pours on L3. What's the problem?",
+    "image": "pcb-4layer-stackup.svg",
+    "choices": [
+      "It only affects DC resistance",
+      "The return current on L3 must detour around the split, causing a large loop, impedance discontinuity and EMI; route over solid ground or add stitching caps",
+      "Nothing, power planes don't carry return current",
+      "The signal will be inverted"
+    ],
+    "answerIndex": 1,
+    "explanation": "Any plane adjacent to a signal carries its high-frequency return current, including a power plane. Crossing a split forces a detour. Alternatives: make L3 a ground plane too, or keep fast signals on L1.",
+    "source": "original",
+    "sourceId": "pcb-012"
+  }
+]

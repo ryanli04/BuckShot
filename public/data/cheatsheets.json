@@ -1,0 +1,880 @@
+[
+  {
+    "topic": "circuit-fundamentals",
+    "title": "Circuit Fundamentals",
+    "blurb": "Ohm's law, power, series/parallel, KVL/KCL, dividers. Most circuit questions reduce to these.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Ohm's law",
+            "tex": "V = IR"
+          },
+          {
+            "label": "Power",
+            "tex": "P = VI = I^2R = \\frac{V^2}{R}"
+          },
+          {
+            "label": "Series",
+            "tex": "R_{eq} = R_1 + R_2 + \\dots",
+            "note": "same current"
+          },
+          {
+            "label": "Parallel",
+            "tex": "\\frac{1}{R_{eq}} = \\sum \\frac{1}{R_i},\\quad R_1\\parallel R_2 = \\frac{R_1R_2}{R_1+R_2}",
+            "note": "same voltage"
+          },
+          {
+            "label": "Voltage divider",
+            "tex": "V_o = V_{in}\\frac{R_2}{R_1+R_2}",
+            "note": "only into high-impedance loads"
+          },
+          {
+            "label": "Current divider",
+            "tex": "I_1 = I\\frac{R_2}{R_1+R_2}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "KCL: current in = current out (charge conservation)",
+          "KVL: voltages around a loop sum to zero",
+          "A load in parallel with R2 lowers the divider output",
+          "Open: no current, full voltage across the break. Short: no voltage, large current",
+          "Pull-ups/pull-downs define floating logic inputs",
+          "Thevenin: any linear network = Vth in series with Rth"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "passives-rc-and-rlc",
+    "title": "Passives, RC & RLC",
+    "blurb": "Capacitors resist voltage change, inductors resist current change. First-order τ, reactance, filters, resonance, real-part parasitics.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Capacitor",
+            "tex": "i = C\\frac{dv}{dt}"
+          },
+          {
+            "label": "Inductor",
+            "tex": "v = L\\frac{di}{dt}"
+          },
+          {
+            "label": "Reactance",
+            "tex": "X_C = \\frac{1}{2\\pi f C},\\quad X_L = 2\\pi f L"
+          },
+          {
+            "label": "RC/RL time constant",
+            "tex": "\\tau = RC,\\quad \\tau = L/R",
+            "note": "63% after 1τ, ~99% after 5τ"
+          },
+          {
+            "label": "Step response",
+            "tex": "v(t) = V_f + (V_i - V_f)e^{-t/\\tau}"
+          },
+          {
+            "label": "RC cutoff",
+            "tex": "f_c = \\frac{1}{2\\pi RC}",
+            "note": "−3 dB, −45°, −20 dB/dec"
+          },
+          {
+            "label": "LC resonance",
+            "tex": "f_0 = \\frac{1}{2\\pi\\sqrt{LC}}",
+            "note": "−40 dB/dec above f0"
+          },
+          {
+            "label": "Series RLC Q",
+            "tex": "Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}"
+          },
+          {
+            "label": "Capacitor SRF",
+            "tex": "f_{SRF} = \\frac{1}{2\\pi\\sqrt{ESL\\cdot C}}"
+          },
+          {
+            "label": "Energy",
+            "tex": "E_C = \\tfrac12 CV^2,\\quad E_L = \\tfrac12 LI^2"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Cap: open at DC, short at high f (until ESL dominates). Inductor: the opposite",
+          "Capacitor current leads voltage by 90°; inductor current lags by 90°",
+          "Real cap = C + ESR + ESL: V-shaped |Z| vs frequency",
+          "Ceramic caps lose capacitance with DC bias and temperature (X7R/X5R)",
+          "Bypass (small, close, low ESL) vs bulk (large charge reservoir)"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "op-amps-and-analog",
+    "title": "Op-Amps & Analog",
+    "blurb": "Ideal rules (V+ = V−, no input current) solve most circuits. Then real limits: GBW, slew rate, swing, offset, CMRR.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Non-inverting gain",
+            "tex": "A_v = 1 + \\frac{R_f}{R_g}"
+          },
+          {
+            "label": "Inverting gain",
+            "tex": "A_v = -\\frac{R_f}{R_{in}}"
+          },
+          {
+            "label": "Difference amp",
+            "tex": "V_o = \\frac{R_2}{R_1}(V_2 - V_1)"
+          },
+          {
+            "label": "Integrator",
+            "tex": "V_o = -\\frac{1}{RC}\\int v_{in}\\,dt"
+          },
+          {
+            "label": "Bandwidth",
+            "tex": "f_{-3dB} \\approx \\frac{GBW}{A_{noise}}"
+          },
+          {
+            "label": "Slew-rate limit",
+            "tex": "SR \\ge 2\\pi f V_{pk}"
+          },
+          {
+            "label": "Schmitt hysteresis (non-inv)",
+            "tex": "\\Delta V_{in} = \\Delta V_{out}\\frac{R_1}{R_2}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Negative feedback leads to linear operation; positive feedback leads to hysteresis/latching",
+          "Comparator = open-loop op-amp (or a dedicated comparator IC)",
+          "Follower: unity gain, high Zin, low Zout, so it buffers dividers into ADCs",
+          "Single-supply designs need mid-rail bias and rail-to-rail parts",
+          "Instrumentation amp: high Zin on both inputs, high CMRR, one gain resistor",
+          "Current-sense amps handle common-mode voltages above their supply"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "diodes-bjts-and-mosfets",
+    "title": "Diodes, BJTs & MOSFETs",
+    "blurb": "Diodes (PN, Schottky, Zener, TVS), BJTs (current-controlled), MOSFETs (voltage-controlled, RDS(on), gate charge).",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Diode (Shockley)",
+            "tex": "I = I_S\\left(e^{V/(nV_T)} - 1\\right)",
+            "note": "V_T ≈ 26 mV at 25 °C"
+          },
+          {
+            "label": "BJT",
+            "tex": "I_C = \\beta I_B,\\quad V_{BE}\\approx 0.7\\,V"
+          },
+          {
+            "label": "BJT saturated switch",
+            "tex": "R_B = \\frac{V_{drive} - V_{BE}}{I_C/\\beta_{forced}}",
+            "note": "β_forced ≈ 10–20"
+          },
+          {
+            "label": "MOSFET linear",
+            "tex": "I_D = k\\left[(V_{GS}-V_{th})V_{DS} - \\tfrac{V_{DS}^2}{2}\\right]"
+          },
+          {
+            "label": "MOSFET saturation",
+            "tex": "I_D = \\tfrac{k}{2}(V_{GS}-V_{th})^2"
+          },
+          {
+            "label": "Conduction loss",
+            "tex": "P = I^2 R_{DS(on)}"
+          },
+          {
+            "label": "Rectifier ripple",
+            "tex": "\\Delta V \\approx \\frac{I}{f\\,C}",
+            "note": "f = line freq (half-wave) or 2× (full-wave)"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Schottky: low Vf, fast, higher leakage",
+          "Zener: reverse breakdown clamp/reference",
+          "MOSFET switch lives in the linear (ohmic) region; amplifier in saturation",
+          "Check RDS(on) at your actual VGS; Vth is where it only starts conducting",
+          "Body diode is intrinsic, slow, and enables freewheeling",
+          "High-side NMOS needs gate > Vin (bootstrap/charge pump); PMOS high-side is simpler"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "dc-dc-converters",
+    "title": "DC-DC Converters",
+    "blurb": "Switch + inductor + capacitor. Volt-second and charge balance give all the steady-state relations.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Buck",
+            "tex": "V_o = D\\,V_{in}"
+          },
+          {
+            "label": "Boost",
+            "tex": "V_o = \\frac{V_{in}}{1-D}"
+          },
+          {
+            "label": "Inverting buck-boost",
+            "tex": "V_o = -V_{in}\\frac{D}{1-D}"
+          },
+          {
+            "label": "Flyback",
+            "tex": "V_o = V_{in}\\frac{N_s}{N_p}\\frac{D}{1-D}"
+          },
+          {
+            "label": "Buck ripple current",
+            "tex": "\\Delta I_L = \\frac{(V_{in}-V_o)D}{L f_{sw}}"
+          },
+          {
+            "label": "Buck output ripple (C only)",
+            "tex": "\\Delta V_o = \\frac{\\Delta I_L}{8 C f_{sw}}"
+          },
+          {
+            "label": "ESR ripple",
+            "tex": "\\Delta V = \\Delta I_L \\cdot ESR"
+          },
+          {
+            "label": "Buck input cap RMS",
+            "tex": "I_{Cin,rms} \\approx I_o\\sqrt{D(1-D)}"
+          },
+          {
+            "label": "Efficiency",
+            "tex": "\\eta = \\frac{P_{out}}{P_{in}}"
+          },
+          {
+            "label": "Flyback drain stress",
+            "tex": "V_{DS} = V_{in} + \\frac{N_p}{N_s}V_o + V_{spike}"
+          },
+          {
+            "label": "DCM boundary (buck)",
+            "tex": "I_o < \\tfrac12\\Delta I_L"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Buck switch node: Vin ↔ −Vf (async) or ≈0 (sync)",
+          "Inductor current is a triangle; avg = Iout (buck) or Iin (boost)",
+          "Input current pulsed in a buck; output current pulsed in a boost",
+          "Higher fsw: smaller L/C, more switching loss",
+          "Losses: conduction, switching, gate charge, diode/body diode, DCR, core, ESR",
+          "Hot loop: Cin to FETs. Keep it tiny",
+          "PFM/skip mode improves light-load efficiency"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "ldos-vs-switchers",
+    "title": "LDOs vs Switchers",
+    "blurb": "LDOs: simple, quiet, high PSRR, efficiency ≈ Vout/Vin. Switchers: efficient but noisy. Often buck + LDO.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "LDO dissipation",
+            "tex": "P = (V_{in}-V_{out})I_{out} + V_{in}I_q"
+          },
+          {
+            "label": "LDO efficiency",
+            "tex": "\\eta \\approx \\frac{V_{out}}{V_{in}}"
+          },
+          {
+            "label": "Feedback divider",
+            "tex": "V_{out} = V_{ref}\\left(1 + \\frac{R_1}{R_2}\\right)"
+          },
+          {
+            "label": "PSRR",
+            "tex": "PSRR = 20\\log_{10}\\frac{\\Delta V_{in}}{\\Delta V_{out}}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Dropout: min Vin − Vout to stay in regulation",
+          "Check thermal: TJ = TA + P·θJA",
+          "Output cap type/ESR matters for stability",
+          "PSRR falls at high frequency; check it at fsw of upstream buck",
+          "Never power a load from a resistor divider",
+          "Iq matters for battery standby; sequencing via EN/PG"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "gate-drivers-and-power-switching",
+    "title": "Gate Drivers & Power Switching",
+    "blurb": "Gate = capacitor. Drivers supply peak current, level shift, isolate, and insert dead time.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Gate drive power",
+            "tex": "P_g = Q_g V_{drv} f_{sw}"
+          },
+          {
+            "label": "Switching time",
+            "tex": "t \\approx \\frac{Q_g}{I_g}"
+          },
+          {
+            "label": "Switching loss (approx.)",
+            "tex": "P_{sw} \\approx \\tfrac12 V I (t_r + t_f) f_{sw}"
+          },
+          {
+            "label": "Dead-time loss",
+            "tex": "P \\approx 2 V_f I\\, t_{dead} f_{sw}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Miller plateau: Cgd charging while VDS falls, where most switching loss happens",
+          "Bootstrap supplies high-side gate; needs periodic low-side on-time",
+          "Dead time prevents shoot-through",
+          "Gate resistor: damps ringing, trades EMI vs loss",
+          "Gate pulldown so the FET is off at reset",
+          "Zener clamp to protect VGS(max)",
+          "Isolated drivers & CMTI for HV (EV inverters), SiC/GaN"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "thermal",
+    "title": "Thermal",
+    "blurb": "Heat flow is like current: ΔT = P·θ. Thermal resistances add in series.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Junction temperature",
+            "tex": "T_J = T_A + P\\,\\theta_{JA}"
+          },
+          {
+            "label": "Chain",
+            "tex": "T_J = T_A + P(\\theta_{JC}+\\theta_{CS}+\\theta_{SA})"
+          },
+          {
+            "label": "Max power",
+            "tex": "P_{max} = \\frac{T_{J,max}-T_A}{\\theta_{JA}}"
+          },
+          {
+            "label": "Arrhenius acceleration",
+            "tex": "AF = e^{\\frac{E_a}{k}\\left(\\frac{1}{T_u}-\\frac{1}{T_s}\\right)}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "θJA depends heavily on your PCB copper and vias",
+          "RDS(on) rises with temperature (~1.5× at 125 °C)",
+          "Thermal pad + via array is the main heat path for QFNs",
+          "Validate in a chamber at worst case; IR emissivity correction",
+          "Trace current limited by ΔT (IPC-2152)"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "magnetics-and-transformers",
+    "title": "Magnetics & Transformers",
+    "blurb": "Transformers scale V by turns and I inversely; inductors store energy in the core/gap until saturation.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Turns ratio",
+            "tex": "\\frac{V_1}{V_2} = \\frac{N_1}{N_2} = \\frac{I_2}{I_1}"
+          },
+          {
+            "label": "Reflected impedance",
+            "tex": "Z_{in} = \\left(\\frac{N_1}{N_2}\\right)^2 Z_L"
+          },
+          {
+            "label": "Inductance",
+            "tex": "L = A_L N^2"
+          },
+          {
+            "label": "RMS of a sine",
+            "tex": "V_{rms} = \\frac{V_{pk}}{\\sqrt2}"
+          },
+          {
+            "label": "Faraday",
+            "tex": "v = N\\frac{d\\Phi}{dt}"
+          },
+          {
+            "label": "Skin depth (Cu)",
+            "tex": "\\delta \\approx \\frac{66}{\\sqrt{f}}\\ \\text{mm}"
+          },
+          {
+            "label": "Core loss (Steinmetz)",
+            "tex": "P_v = k f^{\\alpha} B^{\\beta}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Transformers/CTs need changing flux; no DC",
+          "Average of a sine is 0, so use RMS",
+          "Isat (inductance drop) vs Irms (heating)",
+          "Air gap stores energy, raises Isat",
+          "Leakage inductance makes flyback spikes, so you need a clamp",
+          "Hysteresis + eddy losses; ferrite for high f"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "pcb-layout-stackup-and-grounding",
+    "title": "PCB Layout, Stackup & Grounding",
+    "blurb": "Return current follows the path of least impedance (directly under the trace at high f). Design the stackup and placement around that.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Via/trace delay",
+            "tex": "t_{pd} \\approx 6.7\\ \\text{ps/mm (FR-4 stripline)}"
+          },
+          {
+            "label": "Loop inductance effect",
+            "tex": "V = L\\frac{di}{dt}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Solid ground adjacent to signal layers; thin prepreg",
+          "Don't route fast signals over plane splits",
+          "Decoupling cap: shortest loop to pin and ground via",
+          "Minimize the switcher hot loop and switch-node copper",
+          "Feedback from load point, away from SW node",
+          "Usually one ground plane plus placement partitioning; star ground for high-current LF",
+          "Via arrays for current/heat; stitching vias at layer changes",
+          "Test points and ground points for bring-up",
+          "Flex: no vias in bend zones, perpendicular traces"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "signal-and-power-integrity",
+    "title": "Signal & Power Integrity",
+    "blurb": "Edges, not clock frequency, make traces into transmission lines. Control impedance, terminate, keep return paths continuous, and keep PDN impedance below target.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Characteristic impedance",
+            "tex": "Z_0 = \\sqrt{L/C}"
+          },
+          {
+            "label": "Reflection coefficient",
+            "tex": "\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}"
+          },
+          {
+            "label": "Launched wave",
+            "tex": "V_{launch} = V_s\\frac{Z_0}{Z_s + Z_0}"
+          },
+          {
+            "label": "Critical length",
+            "tex": "t_{pd} > t_r/6 \\Rightarrow \\text{transmission line}"
+          },
+          {
+            "label": "Rise time ↔ bandwidth",
+            "tex": "BW \\approx \\frac{0.35}{t_r}"
+          },
+          {
+            "label": "PDN target impedance",
+            "tex": "Z_{target} = \\frac{V_{dd}\\cdot \\%ripple}{\\Delta I}"
+          },
+          {
+            "label": "Total jitter (dual-Dirac)",
+            "tex": "TJ = DJ + 2\\,Q_{BER}\\,RJ_{rms}",
+            "note": "Q ≈ 7.03 at BER 1e-12"
+          },
+          {
+            "label": "BER test length (zero errors, 95%)",
+            "tex": "N_{bits} \\approx \\frac{3}{BER}"
+          },
+          {
+            "label": "Unit interval",
+            "tex": "UI = \\frac{1}{\\text{bit rate}}"
+          },
+          {
+            "label": "Insertion loss",
+            "tex": "|S_{21}| = 10^{dB/20}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Series termination at the driver; parallel at the receiver",
+          "Crosstalk: mutual C (dV/dt) and mutual L (dI/dt); 3W spacing",
+          "Differential pairs: impedance control, intra-pair length match",
+          "Eye diagram, S11/S21, TDR for validation",
+          "Measure ripple with tip-and-barrel / short ground spring",
+          "Ground bounce from shared inductance"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "emi-emc",
+    "title": "EMI/EMC",
+    "blurb": "Emissions come from high di/dt loops (magnetic) and high dv/dt nodes (electric). Cables carrying common-mode current radiate.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Loop radiation",
+            "tex": "E \\propto I \\cdot A \\cdot f^2"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "DM: X caps, series L. CM: CM chokes, Y caps",
+          "LISN for conducted emissions (CISPR 25/32)",
+          "Spread spectrum lowers peaks",
+          "Ferrite beads: check impedance at DC bias; beware resonance",
+          "Small loops, solid planes, slow edges, shielded inductors",
+          "ESD: IEC 61000-4-2 contact ±8 kV / air ±15 kV"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "test-equipment-and-measurement",
+    "title": "Test Equipment & Measurement",
+    "blurb": "Know your instrument's limits, input impedance, bandwidth and grounding. Condition signals before the ADC.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "ADC LSB",
+            "tex": "LSB = \\frac{V_{FS}}{2^N}"
+          },
+          {
+            "label": "Quantization noise",
+            "tex": "\\frac{q}{\\sqrt{12}}"
+          },
+          {
+            "label": "Ideal SNR",
+            "tex": "6.02N + 1.76\\ \\text{dB}"
+          },
+          {
+            "label": "Nyquist",
+            "tex": "f_s > 2 f_{max}"
+          },
+          {
+            "label": "Alias frequency",
+            "tex": "f_a = |f - k f_s|"
+          },
+          {
+            "label": "Shunt current",
+            "tex": "I = \\frac{V_{shunt}}{R_{shunt}}"
+          },
+          {
+            "label": "Divider scaling",
+            "tex": "V_{true} = V_{meas}\\frac{R_1+R_2}{R_2}"
+          },
+          {
+            "label": "Rise-time sum",
+            "tex": "t_{r,meas} = \\sqrt{t_{r,sig}^2 + t_{r,scope}^2 + t_{r,probe}^2}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Shunt (cheap, DC, lossy) vs Hall (isolated, DC, high I) vs CT (AC only)",
+          "Loading: instrument Zin parallels the node",
+          "Kelvin/4-wire for low resistances and shunts",
+          "Bench scope ground = earth; use differential/isolated probes for floating nodes",
+          "Accuracy vs precision; calibration traceability",
+          "E-load modes: CC, CV, CR, CP",
+          "Sample 5–10× the fundamental to see waveform shape",
+          "Probe compensation, bandwidth limit, ground spring"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "validation-bring-up-and-debug",
+    "title": "Validation, Bring-up & Debug",
+    "blurb": "Structured bring-up, reproduce-then-isolate debugging, characterization across corners, and factory statistics.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Process capability",
+            "tex": "C_{pk} = \\min\\left(\\frac{USL-\\mu}{3\\sigma}, \\frac{\\mu-LSL}{3\\sigma}\\right)",
+            "note": "≥ 1.33 typical"
+          },
+          {
+            "label": "Rolled throughput yield",
+            "tex": "RTY = \\prod_i Y_i"
+          },
+          {
+            "label": "Guardbanded test limit",
+            "tex": "TL_{upper} = USL - U_{meas}"
+          },
+          {
+            "label": "z-score",
+            "tex": "z = \\frac{x-\\mu}{\\sigma}",
+            "note": "outlier / part-average screening"
+          },
+          {
+            "label": "Average memory access time",
+            "tex": "AMAT = t_{hit} + m \\cdot t_{miss}"
+          },
+          {
+            "label": "Two-point calibration",
+            "tex": "x_{true} = \\frac{x_{raw} - offset}{gain}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Bring-up: inspect, rail-to-ground resistance, current-limited staged power, rails/clocks/reset, then interfaces",
+          "Debug: reproduce, measure, hypothesize, change one variable, verify fix and its removal",
+          "Converter validation: efficiency, regulation, ripple, transients, startup, Bode, protection, thermal",
+          "Corners: Vin × load × temperature × process",
+          "Golden unit, gauge R&R, fixture self-test",
+          "Single-net failures point to layout/SI",
+          "SoC bring-up: JTAG/SWD to halt the core; check clocks, reset, boot straps, then DRAM training logs",
+          "Factory data: segment fails by station, fixture, lot, revision, date, script version",
+          "Multivariate anomaly detection catches units that are in every limit but unlike the population",
+          "Corrective action (8D): contain, root cause, permanent fix, verify, prevent recurrence"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "digital-interfaces",
+    "title": "Digital Interfaces",
+    "blurb": "I2C (2-wire, open-drain, addressed), SPI (4-wire, push-pull, fast, full duplex), UART (async, point-to-point), CAN (differential, robust).",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "I2C rise time",
+            "tex": "t_r = 0.8473\\,R_p C_b"
+          },
+          {
+            "label": "I2C min pull-up",
+            "tex": "R_{p,min} = \\frac{V_{DD} - V_{OL}}{I_{OL}}"
+          },
+          {
+            "label": "UART bit time",
+            "tex": "t_{bit} = 1/\\text{baud}"
+          },
+          {
+            "label": "SPI pins",
+            "tex": "3 + N_{CS}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "I2C START: SDA falls while SCL high; ACK on 9th clock",
+          "7-bit vs 8-bit address confusion",
+          "Shark-fin edges, so use stronger pull-ups",
+          "Clock stretching",
+          "SPI modes: CPOL idle level, CPHA sampling edge",
+          "UART 8N1, LSB first, start bit resyncs",
+          "CAN: 120 Ω each end (60 Ω measured)",
+          "Logic level compatibility: VOH ≥ VIH, VOL ≤ VIL"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "batteries-and-bms",
+    "title": "Batteries & BMS",
+    "blurb": "Li-ion 3.0–4.2 V, CC/CV charging, BMS protects, balances, estimates SOC/SOH.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "C-rate",
+            "tex": "C = \\frac{I}{Q_{Ah}}"
+          },
+          {
+            "label": "Energy",
+            "tex": "E = V_{nom}\\cdot Q"
+          },
+          {
+            "label": "Internal resistance",
+            "tex": "R_{int} = \\frac{V_{oc} - V_{load}}{I}"
+          },
+          {
+            "label": "Coulomb counting",
+            "tex": "SOC = SOC_0 - \\frac{1}{Q}\\int I\\,dt"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "No charging below ~0 °C; temperature via NTC",
+          "Passive vs active balancing",
+          "Coulomb counting drifts, so correct with OCV/model",
+          "Thermal runaway causes and mitigations",
+          "HIL cell simulators for BMS fault testing",
+          "Cold increases Rint, so voltage sag hits UVLO"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "protection-and-reliability",
+    "title": "Protection & Reliability",
+    "blurb": "Protect against overvoltage, overcurrent, reverse polarity, ESD and inductive kick. Design reliability with derating and test it.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Inductive kick",
+            "tex": "V = L\\frac{di}{dt}"
+          },
+          {
+            "label": "MTBF",
+            "tex": "MTBF = \\frac{\\text{total hours}}{\\text{failures}},\\ \\lambda = 1/MTBF"
+          },
+          {
+            "label": "FMEA risk",
+            "tex": "RPN = S \\times O \\times D"
+          },
+          {
+            "label": "Inrush",
+            "tex": "I = C\\frac{dV}{dt}"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "Fuse: current, voltage, interrupt rating, I²t",
+          "TVS: VRWM, Vclamp at Ipp, capacitance",
+          "Flyback diode on coils; Zener/TVS for faster release",
+          "PMOS ideal-diode reverse polarity",
+          "Creepage (surface) vs clearance (air)",
+          "DC relay ratings ≪ AC ratings",
+          "Bathtub curve; burn-in; thermal cycling fatigue"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "test-automation-and-scripting",
+    "title": "Test Automation & Scripting",
+    "blurb": "Python + SCPI/PyVISA to sweep, log and judge; byte/bit manipulation for device protocols.",
+    "sections": [
+      {
+        "heading": "Key formulas",
+        "items": [
+          {
+            "label": "Big-endian uint16",
+            "tex": "v = (b_{hi} \\ll 8)\\ |\\ b_{lo}"
+          },
+          {
+            "label": "Bit test",
+            "tex": "\\text{flag} = (x \\,\\&\\, (1 \\ll n)) \\ne 0"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "int.from_bytes(b, 'big'), struct.unpack('>H')",
+          "Instance attributes in __init__ with defaults",
+          "Nested sweeps with settling delays; CSV/database logging",
+          "Timeouts, reconnects, metadata for traceability",
+          "pandas for limits, rolling stats, anomaly flags"
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "behavioral-and-design",
+    "title": "Behavioral & Design",
+    "blurb": "Think aloud, structure answers, quantify, and own your part. Clarify requirements before designing.",
+    "sections": [
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "STAR with technical depth and numbers",
+          "Resume deep-dive: problem, block diagram, your role, tradeoff, validation, result",
+          "Design prompts: clarify specs, give options with tradeoffs, pick one, then explain how you'd validate it",
+          "Explain to non-engineers with analogies",
+          "Prioritize by severity × occurrence × blocking impact",
+          "Safety mindset for HV (LOTO, live-dead-live)"
+        ]
+      }
+    ]
+  }
+]
