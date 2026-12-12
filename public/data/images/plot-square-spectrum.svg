@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 256" width="440" height="256" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+  <line x1="64" y1="14" x2="64" y2="94" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,10 60,19 68,19" fill="#444"/>
+  <line x1="64" y1="54.0" x2="356" y2="54.0" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,54.0 352,50.0 352,58.0" fill="#444"/>
+  <text x="350" y="69.0" font-size="12" fill="#444" font-style="italic" text-anchor="start">t</text>
+  <text x="50" y="48.0" font-size="14" text-anchor="end" fill="#111" font-style="italic">v(t)</text>
+  <text x="60" y="58.0" font-size="10" text-anchor="end" fill="#666">0</text>
+  <line x1="64" y1="28.814814814814817" x2="360" y2="28.814814814814817" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="368" y="32.81481481481482" font-size="11" text-anchor="start" fill="#555">+1 V</text>
+  <line x1="64" y1="79.18518518518519" x2="360" y2="79.18518518518519" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="368" y="83.18518518518519" font-size="11" text-anchor="start" fill="#555">−1 V</text>
+  <polyline points="64.0,79.2 64.0,28.8 135.0,28.8 135.0,79.2 206.0,79.2 206.0,79.2 206.0,28.8 277.0,28.8 277.0,79.2 348.0,79.2" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="64" y1="116" x2="64" y2="226" stroke="#444" stroke-width="1.3"/>
+  <polygon points="64,112 60,121 68,121" fill="#444"/>
+  <line x1="64" y1="203.2" x2="356" y2="203.2" stroke="#444" stroke-width="1.3"/>
+  <polygon points="361,203.2 352,199.2 352,207.2" fill="#444"/>
+  <text x="350" y="218.2" font-size="12" fill="#444" font-style="italic" text-anchor="start">f</text>
+  <text x="50" y="165.0" font-size="14" text-anchor="end" fill="#111" font-style="italic">|V|</text>
+  <text x="60" y="207.2" font-size="10" text-anchor="end" fill="#666">0</text>
+  <polyline points="92.4,203.2 92.4,131.9" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+  <polyline points="149.2,203.2 149.2,179.4" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+  <polyline points="206.0,203.2 206.0,188.9" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+  <polyline points="262.8,203.2 262.8,193.0" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+  <polyline points="319.6,203.2 319.6,195.3" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+  <text x="85.3" y="216.6" font-size="11" fill="#333">f₀</text>
+  <text x="142.1" y="216.6" font-size="11" fill="#333">3f₀</text>
+  <text x="198.9" y="216.6" font-size="11" fill="#333">5f₀</text>
+  <text x="255.7" y="216.6" font-size="11" fill="#333">7f₀</text>
+  <text x="312.5" y="216.6" font-size="11" fill="#333">9f₀</text>
+  <text x="100.9" y="133.2" font-size="11" fill="#333">1.27 V</text>
+</svg>

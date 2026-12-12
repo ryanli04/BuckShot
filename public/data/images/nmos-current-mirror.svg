@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 300" width="430" height="300" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="166,40 316,40" fill="none"/>
+  <text x="241" y="30" font-size="15" text-anchor="middle" stroke="none" fill="#111">5 V</text>
+  <polyline points="166,40 166.0,65.0" fill="none"/>
+  <polyline points="166.0,105.0 166,130" fill="none"/>
+  <polyline points="166.0,65.0 159.0,70.7 173.0,76.4 159.0,82.1 173.0,87.9 159.0,93.6 173.0,99.3 166.0,105.0" fill="none"/>
+  <text x="144.0" y="90.0" font-size="15" text-anchor="end" stroke="none" fill="#111">R = 4.3 kΩ</text>
+  <polyline points="166,130 166,170" fill="none"/>
+  <polyline points="150,184 150,216" fill="none"/>
+  <polyline points="144,186 144,214" fill="none"/>
+  <polyline points="120,200 144,200" fill="none"/>
+  <polyline points="150,190 166,190 166,170" fill="none"/>
+  <polyline points="150,210 166,210 166,230" fill="none"/>
+  <polygon points="151,210 158,206 158,214" fill="#111"/>
+  <text x="174" y="205" font-size="15" text-anchor="start" stroke="none" fill="#111">M1</text>
+  <polyline points="166,140 100,140 100,200 120,200" fill="none"/>
+  <polyline points="300,184 300,216" fill="none"/>
+  <polyline points="294,186 294,214" fill="none"/>
+  <polyline points="270,200 294,200" fill="none"/>
+  <polyline points="300,190 316,190 316,170" fill="none"/>
+  <polyline points="300,210 316,210 316,230" fill="none"/>
+  <polygon points="301,210 308,206 308,214" fill="#111"/>
+  <text x="324" y="205" font-size="15" text-anchor="start" stroke="none" fill="#111">M2</text>
+  <polyline points="166,140 250,140 250,200 270,200" fill="none"/>
+  <circle cx="166" cy="140" r="3.2" fill="#111"/>
+  <polyline points="316,40 316.0,85.0" fill="none"/>
+  <polyline points="316.0,125.0 316,170" fill="none"/>
+  <polyline points="316.0,85.0 309.0,90.7 323.0,96.4 309.0,102.1 323.0,107.9 309.0,113.6 323.0,119.3 316.0,125.0" fill="none"/>
+  <text x="338.0" y="110.0" font-size="15" text-anchor="start" stroke="none" fill="#111">load</text>
+  <text x="326" y="160" font-size="13" text-anchor="start" stroke="none" fill="#111">I_out ↓</text>
+  <polyline points="166,230 166,238" fill="none"/>
+  <polyline points="154,238 178,238" fill="none"/>
+  <polyline points="158,242 174,242" fill="none"/>
+  <polyline points="162,246 170,246" fill="none"/>
+  <polyline points="316,230 316,238" fill="none"/>
+  <polyline points="304,238 328,238" fill="none"/>
+  <polyline points="308,242 324,242" fill="none"/>
+  <polyline points="312,246 320,246" fill="none"/>
+</g>
+</svg>

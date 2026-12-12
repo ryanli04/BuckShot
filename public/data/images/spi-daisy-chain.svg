@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 260" width="570" height="260" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="20" y="60" width="90" height="140" rx="4" fill="none"/>
+  <text x="65.0" y="135.0" font-size="14" text-anchor="middle" stroke="none" fill="#111">MCU</text>
+  <rect x="170" y="60" width="100" height="70" rx="4" fill="none"/>
+  <text x="220.0" y="100.0" font-size="14" text-anchor="middle" stroke="none" fill="#111">device 1</text>
+  <text x="176" y="76" font-size="10" text-anchor="start" stroke="none" fill="#111">DIN</text>
+  <text x="264" y="76" font-size="10" text-anchor="end" stroke="none" fill="#111">DOUT</text>
+  <rect x="300" y="60" width="100" height="70" rx="4" fill="none"/>
+  <text x="350.0" y="100.0" font-size="14" text-anchor="middle" stroke="none" fill="#111">device 2</text>
+  <text x="306" y="76" font-size="10" text-anchor="start" stroke="none" fill="#111">DIN</text>
+  <text x="394" y="76" font-size="10" text-anchor="end" stroke="none" fill="#111">DOUT</text>
+  <rect x="430" y="60" width="100" height="70" rx="4" fill="none"/>
+  <text x="480.0" y="100.0" font-size="14" text-anchor="middle" stroke="none" fill="#111">device 3</text>
+  <text x="436" y="76" font-size="10" text-anchor="start" stroke="none" fill="#111">DIN</text>
+  <text x="524" y="76" font-size="10" text-anchor="end" stroke="none" fill="#111">DOUT</text>
+  <polyline points="110,80 170,80" fill="none"/>
+  <text x="140" y="72" font-size="11" text-anchor="middle" stroke="none" fill="#111">MOSI</text>
+  <polyline points="270,80 300,80" fill="none"/>
+  <polyline points="400,80 430,80" fill="none"/>
+  <polyline points="530,80 550,80 550,235 65,235 65,200" fill="none"/>
+  <text x="300" y="228" font-size="11" text-anchor="middle" stroke="none" fill="#111">MISO</text>
+  <polyline points="110,160 480,160" fill="none"/>
+  <text x="140" y="154" font-size="11" text-anchor="middle" stroke="none" fill="#111">SCLK</text>
+  <polyline points="220,160 220,130" fill="none"/>
+  <polyline points="350,160 350,130" fill="none"/>
+  <polyline points="480,160 480,130" fill="none"/>
+  <circle cx="220" cy="160" r="3.2" fill="#111"/>
+  <circle cx="350" cy="160" r="3.2" fill="#111"/>
+  <polyline points="110,185 500,185" fill="none"/>
+  <text x="140" y="180" font-size="11" text-anchor="middle" stroke="none" fill="#111">CS</text>
+  <polyline points="245,185 245,130" fill="none"/>
+  <polyline points="375,185 375,130" fill="none"/>
+  <polyline points="500,185 500,130" fill="none"/>
+  <circle cx="245" cy="185" r="3.2" fill="#111"/>
+  <circle cx="375" cy="185" r="3.2" fill="#111"/>
+</g>
+</svg>

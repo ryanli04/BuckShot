@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 260" width="470" height="260" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="60,70 60.0,117.0" fill="none"/>
+  <polyline points="60.0,153.0 60,200" fill="none"/>
+  <circle cx="60.0" cy="135.0" r="18" fill="none"/>
+  <polyline points="55.0,127.0 65.0,127.0" fill="none"/>
+  <polyline points="60.0,122.0 60.0,132.0" fill="none"/>
+  <polyline points="55.0,143.0 65.0,143.0" fill="none"/>
+  <text x="32.0" y="140.0" font-size="15" text-anchor="end" stroke="none" fill="#111">12 V</text>
+  <polyline points="60,70 100,70" fill="none"/>
+  <polyline points="100,70 117.0,70.0" fill="none"/>
+  <polyline points="153.0,70.0 170,70" fill="none"/>
+  <circle cx="117.0" cy="70.0" r="3" fill="#fff"/>
+  <circle cx="153.0" cy="70.0" r="3" fill="#fff"/>
+  <polyline points="117.0,70.0 153.0,84.0" fill="none"/>
+  <text x="135.0" y="48.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">t = 0</text>
+  <polyline points="170,70 200.0,70.0" fill="none"/>
+  <polyline points="240.0,70.0 270,70" fill="none"/>
+  <polyline points="200.0,70.0 205.7,77.0 211.4,63.0 217.1,77.0 222.9,63.0 228.6,77.0 234.3,63.0 240.0,70.0" fill="none"/>
+  <text x="220.0" y="48.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">R1 = 2 kΩ</text>
+  <polyline points="270,70 360,70" fill="none"/>
+  <polyline points="270,70 270.0,130.0" fill="none"/>
+  <polyline points="270.0,140.0 270,200" fill="none"/>
+  <polyline points="283.0,130.0 257.0,130.0" fill="none"/>
+  <polyline points="283.0,140.0 257.0,140.0" fill="none"/>
+  <text x="248.0" y="140.0" font-size="15" text-anchor="end" stroke="none" fill="#111">C</text>
+  <polyline points="360,70 360.0,115.0" fill="none"/>
+  <polyline points="360.0,155.0 360,200" fill="none"/>
+  <polyline points="360.0,115.0 353.0,120.7 367.0,126.4 353.0,132.1 367.0,137.9 353.0,143.6 367.0,149.3 360.0,155.0" fill="none"/>
+  <text x="382.0" y="140.0" font-size="15" text-anchor="start" stroke="none" fill="#111">R2 = 4 kΩ</text>
+  <polyline points="60,200 360,200" fill="none"/>
+  <circle cx="270" cy="70" r="3.2" fill="#111"/>
+  <circle cx="270" cy="200" r="3.2" fill="#111"/>
+  <text x="270" y="52" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">A</text>
+  <polyline points="200,200 200,208" fill="none"/>
+  <polyline points="188,208 212,208" fill="none"/>
+  <polyline points="192,212 208,212" fill="none"/>
+  <polyline points="196,216 204,216" fill="none"/>
+</g>
+</svg>

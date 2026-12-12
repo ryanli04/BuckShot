@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="50,70 50.0,117.0" fill="none"/>
+  <polyline points="50.0,153.0 50,200" fill="none"/>
+  <circle cx="50.0" cy="135.0" r="18" fill="none"/>
+  <polyline points="45.0,127.0 55.0,127.0" fill="none"/>
+  <polyline points="50.0,122.0 50.0,132.0" fill="none"/>
+  <polyline points="45.0,143.0 55.0,143.0" fill="none"/>
+  <text x="22.0" y="140.0" font-size="15" text-anchor="end" stroke="none" fill="#111">5 V</text>
+  <polyline points="50,200 50,208" fill="none"/>
+  <polyline points="38,208 62,208" fill="none"/>
+  <polyline points="42,212 58,212" fill="none"/>
+  <polyline points="46,216 54,216" fill="none"/>
+  <polyline points="50,70 90,70" fill="none"/>
+  <polyline points="90,70 130.0,70.0" fill="none"/>
+  <polyline points="150.0,70.0 190,70" fill="none"/>
+  <polygon points="130.0,80.0 130.0,60.0 150.0,70.0" fill="none"/>
+  <polyline points="150.0,80.0 150.0,60.0" fill="none"/>
+  <text x="140.0" y="48.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">D1</text>
+  <polyline points="190,70 210,70" fill="none"/>
+  <circle cx="210" cy="70" r="3.2" fill="#111"/>
+  <text x="222" y="60" font-size="15" text-anchor="start" stroke="none" fill="#111" font-style="italic">X</text>
+  <polyline points="210,70 255.0,70.0" fill="none"/>
+  <polyline points="275.0,70.0 320,70" fill="none"/>
+  <polygon points="255.0,80.0 255.0,60.0 275.0,70.0" fill="none"/>
+  <polyline points="275.0,80.0 275.0,60.0" fill="none"/>
+  <text x="265.0" y="48.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">D2</text>
+  <polyline points="320,70 410,70" fill="none"/>
+  <polyline points="360,70 360.0,130.0" fill="none"/>
+  <polyline points="360.0,140.0 360,200" fill="none"/>
+  <polyline points="373.0,130.0 347.0,130.0" fill="none"/>
+  <polyline points="373.0,140.0 347.0,140.0" fill="none"/>
+  <text x="382.0" y="140.0" font-size="15" text-anchor="start" stroke="none" fill="#111">Cout</text>
+  <circle cx="360" cy="70" r="3.2" fill="#111"/>
+  <polyline points="360,200 360,208" fill="none"/>
+  <polyline points="348,208 372,208" fill="none"/>
+  <polyline points="352,212 368,212" fill="none"/>
+  <polyline points="356,216 364,216" fill="none"/>
+  <text x="418" y="75" font-size="15" text-anchor="start" stroke="none" fill="#111" font-style="italic">Vout</text>
+  <polyline points="210,70 210.0,105.0" fill="none"/>
+  <polyline points="210.0,115.0 210,150" fill="none"/>
+  <polyline points="223.0,105.0 197.0,105.0" fill="none"/>
+  <polyline points="223.0,115.0 197.0,115.0" fill="none"/>
+  <text x="188.0" y="115.0" font-size="15" text-anchor="end" stroke="none" fill="#111">C1</text>
+  <polyline points="210,150 210,166" fill="none"/>
+  <circle cx="210" cy="184" r="18" fill="none"/>
+  <polyline points="200,190 200,178 210,178 210,190 220,190 220,178" fill="none"/>
+  <polyline points="210,202 210,220" fill="none"/>
+  <polyline points="210,220 210,228" fill="none"/>
+  <polyline points="198,228 222,228" fill="none"/>
+  <polyline points="202,232 218,232" fill="none"/>
+  <polyline points="206,236 214,236" fill="none"/>
+  <text x="236" y="180" font-size="13" text-anchor="start" stroke="none" fill="#111">clock</text>
+  <text x="236" y="197" font-size="13" text-anchor="start" stroke="none" fill="#111">0 ↔ 5 V</text>
+</g>
+</svg>

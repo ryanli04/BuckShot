@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 290" width="410" height="290" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="170,90.0 170,170.0 250,130" fill="none"/>
+  <text x="181" y="115" font-size="16" text-anchor="middle" stroke="none" fill="#111">−</text>
+  <text x="181" y="156" font-size="16" text-anchor="middle" stroke="none" fill="#111">+</text>
+  <polyline points="170,110 140,110 100,110" fill="none"/>
+  <polyline points="100,230 100.0,180.0" fill="none"/>
+  <polyline points="100.0,160.0 100,110" fill="none"/>
+  <polygon points="110.0,180.0 90.0,180.0 100.0,160.0" fill="none"/>
+  <polyline points="110.0,160.0 90.0,160.0" fill="none"/>
+  <text x="122.0" y="175.0" font-size="15" text-anchor="start" stroke="none" fill="#111">PD</text>
+  <polyline points="100,230 100,238" fill="none"/>
+  <polyline points="88,238 112,238" fill="none"/>
+  <polyline points="92,242 108,242" fill="none"/>
+  <polyline points="96,246 104,246" fill="none"/>
+  <polyline points="30,128 68,150" fill="none"/>
+  <polygon points="68,150 58.0,149.4 62.5,141.6" fill="#111"/>
+  <polyline points="30,152 68,174" fill="none"/>
+  <polygon points="68,174 58.0,173.4 62.5,165.6" fill="#111"/>
+  <polyline points="140,110 140,60" fill="none"/>
+  <polyline points="140,60 185.0,60.0" fill="none"/>
+  <polyline points="225.0,60.0 270,60" fill="none"/>
+  <polyline points="185.0,60.0 190.7,67.0 196.4,53.0 202.1,67.0 207.9,53.0 213.6,67.0 219.3,53.0 225.0,60.0" fill="none"/>
+  <text x="205.0" y="38.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">Rf = 500 kΩ</text>
+  <polyline points="270,60 270,130" fill="none"/>
+  <polyline points="250,130 320,130" fill="none"/>
+  <circle cx="140" cy="110" r="3.2" fill="#111"/>
+  <circle cx="270" cy="130" r="3.2" fill="#111"/>
+  <polyline points="170,150 150,150 150,200" fill="none"/>
+  <polyline points="150,200 150,208" fill="none"/>
+  <polyline points="138,208 162,208" fill="none"/>
+  <polyline points="142,212 158,212" fill="none"/>
+  <polyline points="146,216 154,216" fill="none"/>
+  <text x="325" y="135" font-size="15" text-anchor="start" stroke="none" fill="#111" font-style="italic">Vout</text>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" width="440" height="320" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="100,40 340,40" fill="none"/>
+  <text x="220" y="30" font-size="15" text-anchor="middle" stroke="none" fill="#111">+V</text>
+  <polyline points="100,40 100.0,72.0" fill="none"/>
+  <polyline points="100.0,108.0 100,140" fill="none"/>
+  <circle cx="100.0" cy="72.0" r="3" fill="#fff"/>
+  <circle cx="100.0" cy="108.0" r="3" fill="#fff"/>
+  <polyline points="100.0,72.0 86.0,108.0" fill="none"/>
+  <text x="78.0" y="95.0" font-size="15" text-anchor="end" stroke="none" fill="#111">Q1</text>
+  <polyline points="100,180 100.0,212.0" fill="none"/>
+  <polyline points="100.0,248.0 100,280" fill="none"/>
+  <circle cx="100.0" cy="212.0" r="3" fill="#fff"/>
+  <circle cx="100.0" cy="248.0" r="3" fill="#fff"/>
+  <polyline points="100.0,212.0 86.0,248.0" fill="none"/>
+  <text x="78.0" y="235.0" font-size="15" text-anchor="end" stroke="none" fill="#111">Q2</text>
+  <polyline points="340,40 340.0,72.0" fill="none"/>
+  <polyline points="340.0,108.0 340,140" fill="none"/>
+  <circle cx="340.0" cy="72.0" r="3" fill="#fff"/>
+  <circle cx="340.0" cy="108.0" r="3" fill="#fff"/>
+  <polyline points="340.0,72.0 326.0,108.0" fill="none"/>
+  <text x="362.0" y="95.0" font-size="15" text-anchor="start" stroke="none" fill="#111">Q3</text>
+  <polyline points="340,180 340.0,212.0" fill="none"/>
+  <polyline points="340.0,248.0 340,280" fill="none"/>
+  <circle cx="340.0" cy="212.0" r="3" fill="#fff"/>
+  <circle cx="340.0" cy="248.0" r="3" fill="#fff"/>
+  <polyline points="340.0,212.0 326.0,248.0" fill="none"/>
+  <text x="362.0" y="235.0" font-size="15" text-anchor="start" stroke="none" fill="#111">Q4</text>
+  <polyline points="100,140 100,180" fill="none"/>
+  <polyline points="340,140 340,180" fill="none"/>
+  <circle cx="100" cy="160" r="3.2" fill="#111"/>
+  <circle cx="340" cy="160" r="3.2" fill="#111"/>
+  <polyline points="100,160 192,160" fill="none"/>
+  <polyline points="248,160 340,160" fill="none"/>
+  <circle cx="220" cy="160" r="28" fill="none"/>
+  <text x="220" y="167" font-size="18" text-anchor="middle" stroke="none" fill="#111">M</text>
+  <polyline points="100,280 340,280" fill="none"/>
+  <polyline points="220,280 220,288" fill="none"/>
+  <polyline points="208,288 232,288" fill="none"/>
+  <polyline points="212,292 228,292" fill="none"/>
+  <polyline points="216,296 224,296" fill="none"/>
+</g>
+</svg>

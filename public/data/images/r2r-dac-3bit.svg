@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="140,80 80,80" fill="none"/>
+  <polyline points="80,80 80.0,120.0" fill="none"/>
+  <polyline points="80.0,160.0 80,200" fill="none"/>
+  <polyline points="80.0,120.0 73.0,125.7 87.0,131.4 73.0,137.1 87.0,142.9 73.0,148.6 87.0,154.3 80.0,160.0" fill="none"/>
+  <text x="58.0" y="145.0" font-size="15" text-anchor="end" stroke="none" fill="#111">2R</text>
+  <polyline points="80,200 80,208" fill="none"/>
+  <polyline points="68,208 92,208" fill="none"/>
+  <polyline points="72,212 88,212" fill="none"/>
+  <polyline points="76,216 84,216" fill="none"/>
+  <polyline points="140,80 140.0,115.0" fill="none"/>
+  <polyline points="140.0,155.0 140,190" fill="none"/>
+  <polyline points="140.0,115.0 133.0,120.7 147.0,126.4 133.0,132.1 147.0,137.9 133.0,143.6 147.0,149.3 140.0,155.0" fill="none"/>
+  <text x="162.0" y="140.0" font-size="15" text-anchor="start" stroke="none" fill="#111">2R</text>
+  <circle cx="140" cy="194" r="4" fill="#fff"/>
+  <text x="140" y="222" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">b0</text>
+  <circle cx="140" cy="80" r="3.2" fill="#111"/>
+  <polyline points="260,80 260.0,115.0" fill="none"/>
+  <polyline points="260.0,155.0 260,190" fill="none"/>
+  <polyline points="260.0,115.0 253.0,120.7 267.0,126.4 253.0,132.1 267.0,137.9 253.0,143.6 267.0,149.3 260.0,155.0" fill="none"/>
+  <text x="282.0" y="140.0" font-size="15" text-anchor="start" stroke="none" fill="#111">2R</text>
+  <circle cx="260" cy="194" r="4" fill="#fff"/>
+  <text x="260" y="222" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">b1</text>
+  <circle cx="260" cy="80" r="3.2" fill="#111"/>
+  <polyline points="380,80 380.0,115.0" fill="none"/>
+  <polyline points="380.0,155.0 380,190" fill="none"/>
+  <polyline points="380.0,115.0 373.0,120.7 387.0,126.4 373.0,132.1 387.0,137.9 373.0,143.6 387.0,149.3 380.0,155.0" fill="none"/>
+  <text x="402.0" y="140.0" font-size="15" text-anchor="start" stroke="none" fill="#111">2R</text>
+  <circle cx="380" cy="194" r="4" fill="#fff"/>
+  <text x="380" y="222" font-size="15" text-anchor="middle" stroke="none" fill="#111" font-style="italic">b2</text>
+  <circle cx="380" cy="80" r="3.2" fill="#111"/>
+  <polyline points="140,80 180.0,80.0" fill="none"/>
+  <polyline points="220.0,80.0 260,80" fill="none"/>
+  <polyline points="180.0,80.0 185.7,87.0 191.4,73.0 197.1,87.0 202.9,73.0 208.6,87.0 214.3,73.0 220.0,80.0" fill="none"/>
+  <text x="200.0" y="58.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">R</text>
+  <polyline points="260,80 300.0,80.0" fill="none"/>
+  <polyline points="340.0,80.0 380,80" fill="none"/>
+  <polyline points="300.0,80.0 305.7,87.0 311.4,73.0 317.1,87.0 322.9,73.0 328.6,87.0 334.3,73.0 340.0,80.0" fill="none"/>
+  <text x="320.0" y="58.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">R</text>
+  <polyline points="380,80 450,80" fill="none"/>
+  <text x="458" y="85" font-size="15" text-anchor="start" stroke="none" fill="#111" font-style="italic">Vout</text>
+  <text x="140" y="240" font-size="12" text-anchor="middle" stroke="none" fill="#111">(LSB)</text>
+  <text x="380" y="240" font-size="12" text-anchor="middle" stroke="none" fill="#111">(MSB)</text>
+  <text x="250" y="272" font-size="12" text-anchor="middle" stroke="none" fill="#111">Each bit leg goes to Vref when the bit is 1, to 0 V when it is 0</text>
+</g>
+</svg>
