@@ -449,5 +449,52 @@
     "explanation": "Reverse saturation (leakage) current is nA–µA for silicon PN diodes and higher for Schottkys, roughly doubling every ~10 °C. The steep drop further left is reverse breakdown.",
     "source": "original",
     "sourceId": "semi-024"
+  },
+  {
+    "id": 406,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "NMOS vs PMOS",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "For the same die area and voltage rating, why does an N-channel MOSFET have lower RDS(on) than a P-channel one?",
+    "choices": [
+      "Electrons, the carriers in an N-channel device, are about 2–3× more mobile than holes",
+      "PMOS devices are built with a thicker gate oxide by convention",
+      "P-type silicon can't be doped heavily enough to conduct well",
+      "NMOS devices have no body diode, so there is less resistance in the path"
+    ],
+    "answerIndex": 0,
+    "explanation": "Channel resistance is inversely proportional to carrier mobility, and holes move roughly 2–3× slower than electrons. A PMOS needs 2–3× the area (and cost and gate charge) for the same RDS(on). That's why PMOS high-side switches are used at low current for their simple gate drive, while high-current high-side switches use an NMOS with a bootstrap or charge-pump driver.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "semi-025"
+  },
+  {
+    "id": 407,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Current mirror",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows two matched NMOS transistors with their gates tied together. M1's gate is also tied to its own drain, which is fed from 5 V through R = 4.3 kΩ; M2's drain connects through a load to 5 V. M1 settles at VGS = 0.7 V. Ignoring channel-length modulation, what current does M2 pull through the load, in mA?",
+    "image": "nmos-current-mirror.svg",
+    "answer": 1,
+    "tolerance": 0.03,
+    "units": "mA",
+    "explanation": "This is a current mirror. M1 is diode-connected: its reference current is (5 − 0.7)/4.3 kΩ = 1 mA, which sets VGS. M2 has the same VGS and the same geometry, so it carries the same 1 mA, as long as it stays saturated (VDS > VGS − Vth). Scaling M2's W/L scales the output current. Mirrors bias amplifiers and make current sources and LED drivers.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "semi-026"
+  },
+  {
+    "id": 408,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Ideal diode",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "Two 12 V supplies are diode-ORed to share a 10 A load. Replacing the 0.5 V Schottky in the active path with an ideal-diode controller driving a 4 mΩ MOSFET saves how much power, in W?",
+    "answer": 4.6,
+    "tolerance": 0.03,
+    "units": "W",
+    "explanation": "Schottky: 0.5 V × 10 A = 5 W. MOSFET: I²R = 100 × 0.004 = 0.4 W, so you save 4.6 W, and the output loses only 40 mV instead of 0.5 V. An ideal-diode controller senses the FET's voltage, holds it on while current flows forward and turns it off fast if current tries to reverse, which is exactly a diode's job with almost no drop. The same idea is used for reverse-polarity protection and battery/USB power-path switching.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "semi-027"
   }
 ]

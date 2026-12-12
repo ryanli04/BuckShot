@@ -1134,5 +1134,127 @@
     "explanation": "The opposite polarity is what makes it a flyback (store then release). Same-polarity dots with a diode conducting during on-time make a forward converter, which needs a separate output inductor.",
     "source": "original",
     "sourceId": "dcdc-057"
+  },
+  {
+    "id": 409,
+    "topic": "dc-dc-converters",
+    "subtopic": "Current sensing",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "The figure shows inductor DCR current sensing on a buck. The inductor is modelled as L = 1 µH in series with its winding resistance DCR = 2 mΩ, and an RC network (Rs from the switch-node end of the inductor to node S, then Cs = 100 nF from node S to the output end) sits across it. What Rs makes the voltage across Cs track the inductor current exactly, in kΩ?",
+    "image": "dcr-current-sense.svg",
+    "answer": 5,
+    "tolerance": 0.03,
+    "units": "kΩ",
+    "explanation": "Match the time constants: Rs·Cs = L/DCR = 1 µH / 2 mΩ = 500 µs, so Rs = 500 µs / 100 nF = 5 kΩ. Then v_Cs = I_L·DCR, with ripple included. It's lossless (no extra shunt), but copper DCR rises about 0.39%/°C, so controllers add an NTC for temperature compensation. Sensing at the inductor sees the full ripple current, which current-mode control and cycle-by-cycle current limiting need; a shunt after the output capacitor only sees the DC load current.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "dcdc-058"
+  },
+  {
+    "id": 410,
+    "topic": "dc-dc-converters",
+    "subtopic": "Current-mode control",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "The plot shows the gate drive and inductor current of a peak-current-mode buck running above 50% duty. Instead of repeating every cycle, the on-time and the inductor-current valleys alternate between a long and a short cycle. What is happening, and what fixes it?",
+    "image": "plot-subharmonic.svg",
+    "choices": [
+      "The inductor is saturating; use a larger core",
+      "Subharmonic oscillation, which peak current mode is prone to above 50% duty; add slope compensation (a ramp added to the sensed current)",
+      "Normal ripple from the output capacitor's ESR; nothing needs fixing",
+      "The converter has entered DCM; increase the load"
+    ],
+    "answerIndex": 1,
+    "explanation": "In peak current mode, a small error in the starting current is multiplied by −m2/m1 each cycle (m1 and m2 are the inductor's up and down slopes). Above 50% duty m2 > m1, so errors grow and alternate, which shows up as period-doubling. Adding an external ramp with at least half the down-slope makes them decay. Many ICs build it in, which is one reason datasheets restrict the inductor value. Voltage-mode control doesn't have this problem, but it needs Type III compensation for the LC filter's double pole.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "dcdc-059"
+  },
+  {
+    "id": 411,
+    "topic": "dc-dc-converters",
+    "subtopic": "Feedforward capacitor",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "A designer adds a small capacitor (tens of pF) in parallel with the top resistor of a buck's feedback divider. What does it do?",
+    "choices": [
+      "It raises the output voltage at high frequency to make up for cable drop",
+      "It filters switching ripple so the output ripple drops by the divider ratio",
+      "It sets the soft-start time",
+      "It adds a zero (and a pole) to the loop, boosting phase near crossover for more phase margin and a faster load-transient response"
+    ],
+    "answerIndex": 3,
+    "explanation": "With R_top, C_ff makes a zero at 1/(2π·R_top·C_ff) and a pole at 1/(2π·(R_top ∥ R_bot)·C_ff). Placing the zero below the crossover frequency adds phase lead there. It helps most with internally compensated converters and large divider ratios. Too large a value passes output noise straight into the feedback pin and can reduce gain margin, so use the datasheet's formula and confirm with a load-step or Bode measurement.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "dcdc-060"
+  },
+  {
+    "id": 412,
+    "topic": "dc-dc-converters",
+    "subtopic": "Load line",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "The plot shows a CPU core regulator's output voltage versus load current. Instead of holding a flat setpoint, it is programmed to droop along a sloped load line between the upper and lower limits. Why design it this way?",
+    "image": "plot-load-line.svg",
+    "choices": [
+      "Sitting high at light load and low at heavy load lets a load step use the whole tolerance window, so fewer output capacitors are needed and power drops at high current",
+      "It's a protection mode that warns of overcurrent",
+      "It compensates for a feedback divider that drifts with temperature",
+      "Current-mode control can't regulate to a flat setpoint"
+    ],
+    "answerIndex": 0,
+    "explanation": "This is adaptive voltage positioning (AVP). With a flat setpoint, a light-to-heavy step undershoots below nominal and the release overshoots above it, so each excursion only gets half the window. With a load line, the step drops toward where the voltage should settle anyway, and the release rises toward the light-load point, so the full window is usable. That cuts output capacitance, and V·I is lower at high load. Validation checks the static load line (in mΩ) and the transient against it.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "dcdc-061"
+  },
+  {
+    "id": 413,
+    "topic": "dc-dc-converters",
+    "subtopic": "Aging",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A five-year-old board's buck converter now shows several times the output ripple it had when new, and it runs hotter. Its output capacitors are aluminum electrolytics sitting next to the inductor. Most likely cause?",
+    "choices": [
+      "The inductor's inductance increased with age",
+      "The controller's switching frequency drifted down by a factor of four",
+      "The PCB copper oxidised and added resistance at the switch node",
+      "The electrolytics dried out with heat: their ESR rose and their capacitance fell"
+    ],
+    "answerIndex": 3,
+    "explanation": "Wet electrolytics slowly lose electrolyte through the seal. Life roughly halves for every 10 °C rise (Arrhenius), and ripple current heats them further. Higher ESR means more ripple (ΔV ≈ ΔI·ESR) and can shift the loop's ESR zero. Check the rated life at temperature (e.g. 2,000 h at 105 °C), keep the caps away from hot parts, or use polymer or ceramic caps.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "dcdc-062"
+  },
+  {
+    "id": 414,
+    "topic": "dc-dc-converters",
+    "subtopic": "Power architecture",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A board takes 48 V in and needs 0.8 V at 100 A for a processor. Why do many designs use a 48 V → 12 V intermediate bus converter followed by 12 V → 0.8 V point-of-load bucks, instead of one 48 V → 0.8 V buck?",
+    "choices": [
+      "A 0.8 V buck can't be fed from more than 5 V by definition",
+      "A single 48 V → 0.8 V buck needs about 1.7% duty, hitting minimum on-time limits and forcing 48 V-rated FETs with high switching loss; two stages each run efficiently",
+      "The intermediate converter is required to isolate the processor for safety",
+      "Two stages always use fewer components than one"
+    ],
+    "answerIndex": 1,
+    "explanation": "D = 0.8/48 ≈ 1.7%, only 33 ns of on-time at 500 kHz, and the high-voltage FETs would switch huge currents with big losses. Bus converters are often unregulated fixed-ratio stages (e.g. 4:1) that run above 97% efficiency, and distributing at a higher voltage cuts I²R loss in the planes. Vehicles follow the same idea: the HV pack feeds a 12 V or 48 V low-voltage bus, which feeds local rails.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "dcdc-063"
+  },
+  {
+    "id": 415,
+    "topic": "dc-dc-converters",
+    "subtopic": "Charge pump",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows a diode charge pump. D1 runs from the 5 V input to node X; the flying capacitor C1 connects node X to a square-wave clock that swings 0 to 5 V; D2 runs from node X to the output; and Cout goes from the output to ground. With 0.4 V Schottky drops and no load, what is Vout, in V?",
+    "image": "diode-charge-pump.svg",
+    "answer": 9.2,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "While the clock is low, C1 charges through D1 to 5 − 0.4 = 4.6 V. When the clock goes high, its bottom plate rises by 5 V, so node X reaches 9.6 V and D2 passes that to Cout: 9.6 − 0.4 = 9.2 V. Under load the output droops by roughly I/(f·C1). Charge pumps need no inductor, so they're used for small currents: gate drive above the rail, negative bias rails and LCD supplies.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "dcdc-064"
   }
 ]

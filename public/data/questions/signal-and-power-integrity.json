@@ -451,5 +451,57 @@
     "explanation": "Low impedance (a dip) means excess capacitance; a bump up means excess inductance. Large pads, antipads that are too small and via stubs are common causes. An open would jump the trace to a very high impedance.",
     "source": "original",
     "sourceId": "sipi-027"
+  },
+  {
+    "id": 425,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Square-wave spectrum",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The plot shows a ±1 V, 50%-duty square wave (top) and its spectrum (bottom). An ideal square wave contains only odd harmonics. What is the amplitude of the 3rd harmonic, in V?",
+    "image": "plot-square-spectrum.svg",
+    "answer": 0.424413,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "The Fourier series of a ±A square wave is (4A/π)·Σ sin(nωt)/n over odd n. The fundamental is 4/π ≈ 1.27 V, the 3rd is 1.27/3 ≈ 0.42 V and the 5th 0.25 V, falling at −20 dB/decade. Real edges add a second corner near f ≈ 0.35/t_r, beyond which the spectrum falls at −40 dB/decade. So edge speed, not clock frequency, sets how high the energy reaches, which matters for both EMI and signal integrity.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "sipi-028"
+  },
+  {
+    "id": 426,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Monotonicity",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The plot shows a clock's rising edge captured at a receiver; dashed lines mark the input's V_IL and V_IH thresholds. The edge stalls on a shelf and briefly dips between the thresholds. What is the risk, and a likely cause?",
+    "image": "plot-nonmonotonic.svg",
+    "choices": [
+      "The driver is too weak; layout has nothing to do with it",
+      "It shows the scope's bandwidth is too high",
+      "No risk, since the edge ends above V_IH",
+      "The receiver may see two edges (double clocking); a likely cause is a reflection from an unterminated stub or multi-drop branch arriving mid-edge"
+    ],
+    "answerIndex": 3,
+    "explanation": "A non-monotonic edge in the threshold region can cross the switching point more than once, which double-clocks edge-triggered logic. Probe at the receiver pins: mid-line probing shows shelves the receiver never sees, and vice versa. Fixes include source series termination, shorter stubs, fly-by topology, and Schmitt-trigger inputs for slow signals.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "sipi-029"
+  },
+  {
+    "id": 427,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Equalization",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "A 10 Gb/s transmitter is configured to use pre-emphasis (or de-emphasis). What does that do, and why?",
+    "choices": [
+      "It boosts transition bits relative to repeated bits, pre-compensating the channel's high-frequency loss so the eye opens at the receiver",
+      "It raises the overall swing to beat crosstalk",
+      "It slows the edges to reduce EMI",
+      "It sends a training pattern before the data"
+    ],
+    "answerIndex": 0,
+    "explanation": "The channel is a low-pass filter, so isolated transitions arrive smaller than long runs, causing inter-symbol interference. A transmit FIR (FFE) emphasizes the first bit after a transition, or de-emphasizes repeated bits to keep peak swing the same. Receivers add CTLE and DFE. Too much emphasis boosts crosstalk and overshoot. Validation sweeps TX presets (as in PCIe) and checks the eye and BER.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "sipi-030"
   }
 ]

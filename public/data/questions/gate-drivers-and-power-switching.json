@@ -237,5 +237,23 @@
     "explanation": "P = I²R = 64 × 0.015 = 0.96 W. At 125 °C, RDS(on) might be about 1.5× higher, giving about 1.4 W. Check θJA and the copper area.",
     "source": "original",
     "sourceId": "gate-013"
+  },
+  {
+    "id": 418,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Gate pull-down",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A microcontroller GPIO drives a low-side power MOSFET's gate through a 100 Ω resistor. Why also put a 10–100 kΩ resistor from gate to source?",
+    "choices": [
+      "During reset, boot or programming the GPIO is high-impedance; without the pull-down the gate floats, picks up charge and can leave the FET half-on and overheating",
+      "It converts the 3.3 V GPIO level to 10 V",
+      "It sets the switching speed",
+      "It forms the gate's Miller capacitance"
+    ],
+    "answerIndex": 0,
+    "explanation": "The series resistor limits peak GPIO current and damps ringing in the gate loop (parasitic oscillation from trace inductance and FET capacitance). The pull-down defines the default state and bleeds off charge from leakage or dv/dt coupled through Cgd. Put it close to the FET. 100 Ω into 10 kΩ still delivers 99% of the GPIO voltage to the gate.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "gate-014"
   }
 ]

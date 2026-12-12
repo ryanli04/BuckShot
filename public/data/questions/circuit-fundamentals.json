@@ -250,5 +250,49 @@
     "explanation": "Rtotal ≥ 24 V/100 µA = 240 kΩ. R2 = 240k × 3/24 = 30 kΩ, R1 = 210 kΩ. The output impedance (R1 ∥ R2 ≈ 26 kΩ) is high, so add a buffer or a cap at the ADC pin for SAR inputs.",
     "source": "original",
     "sourceId": "fund-016"
+  },
+  {
+    "id": 399,
+    "topic": "circuit-fundamentals",
+    "subtopic": "Power loss",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A 10 kW load is fed through a cable harness with 20 mΩ of total round-trip resistance. How many times lower is the harness's I²R loss if the load runs from a 400 V bus instead of a 48 V bus?",
+    "answer": 69.444444,
+    "tolerance": 0.03,
+    "units": "×",
+    "explanation": "Same power, higher voltage, less current: I = P/V is 208 A at 48 V but only 25 A at 400 V. Loss is I²R, so it scales with (400/48)² ≈ 69: about 868 W versus 12.5 W. That is why power losses are usually blamed on current, and why EVs use 400–800 V traction packs and data centres moved from 12 V to 48 V distribution.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "fund-017"
+  },
+  {
+    "id": 400,
+    "topic": "circuit-fundamentals",
+    "subtopic": "Initial and final conditions",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows a 12 V source and a switch feeding R1 = 2 kΩ in series to node A; a capacitor C and R2 = 4 kΩ both connect from node A to ground. C starts fully discharged. Right after the switch closes (t = 0⁺), what current flows out of the source, in mA?",
+    "image": "rc-switch-initial-final.svg",
+    "answer": 6,
+    "tolerance": 0.03,
+    "units": "mA",
+    "explanation": "A capacitor's voltage can't change instantly, so at t = 0⁺ it is still 0 V and acts like a short across R2. All the current goes through R1 into C: I = 12 V / 2 kΩ = 6 mA, and R2 carries nothing yet. (An inductor is the dual: it acts like an open circuit at t = 0⁺ and a short at DC.)",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "fund-018"
+  },
+  {
+    "id": 401,
+    "topic": "circuit-fundamentals",
+    "subtopic": "Initial and final conditions",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "Same circuit (12 V, switch, R1 = 2 kΩ to node A, then C and R2 = 4 kΩ from A to ground). Long after the switch closes, what is the voltage across C, in V?",
+    "image": "rc-switch-initial-final.svg",
+    "answer": 8,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "At DC steady state the capacitor is fully charged and carries no current, so it looks open. R1 and R2 form a divider: V_C = 12 × 4/(2 + 4) = 8 V, with 2 mA flowing. The transition between the two states has τ = (R1 ∥ R2)·C, the Thevenin resistance the capacitor sees.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "fund-019"
   }
 ]

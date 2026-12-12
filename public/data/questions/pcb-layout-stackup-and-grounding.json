@@ -223,5 +223,114 @@
     "explanation": "Any plane adjacent to a signal carries its high-frequency return current, including a power plane. Crossing a split forces a detour. Alternatives: make L3 a ground plane too, or keep fast signals on L1.",
     "source": "original",
     "sourceId": "pcb-012"
+  },
+  {
+    "id": 419,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Thermal relief",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A ground pad on a through-hole connector joins the ground plane through four thin spokes (a thermal relief) instead of solid copper. What is the trade-off?",
+    "choices": [
+      "The spokes are needed for impedance control of the pad",
+      "The spokes stop the plane from sinking soldering heat, so the joint solders and reworks properly; the cost is higher electrical and thermal resistance, so high-current pads get wider spokes or a solid connection",
+      "The spokes reduce EMI from the pad, at the cost of board space",
+      "The spokes let the plane carry more current"
+    ],
+    "answerIndex": 1,
+    "explanation": "A large plane is a heatsink. A solid connection can give cold joints and makes rework with an iron nearly impossible. Pads that must carry current or heat (power-FET tabs, high-current connectors) get solid or heavier-spoke connections plus preheat during assembly. Choose per pad.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "pcb-013"
+  },
+  {
+    "id": 420,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Fabrication error",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A 2-layer board was designed for 50 Ω microstrip, but the fab built it with a dielectric twice as thick as specified. What happens to the trace impedance, and what do you change on the next spin?",
+    "choices": [
+      "Nothing changes, because impedance depends only on trace width",
+      "The impedance rises substantially (to roughly 75 Ω here) because the trace is farther from its reference plane; widen the traces or fix the stackup",
+      "The impedance halves; narrow the traces",
+      "The impedance doubles exactly; add series resistors"
+    ],
+    "answerIndex": 1,
+    "explanation": "Microstrip impedance depends on the height-to-width ratio and εr; Z0 ≈ 87/√(εr + 1.41)·ln(5.98h/(0.8w + t)). Doubling h adds about 87/√5.7 × ln 2 ≈ 25 Ω. More height also means looser coupling to the plane, so more crosstalk and emissions. Specify a controlled-impedance stackup with the fab and check it with test coupons and TDR.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "pcb-014"
+  },
+  {
+    "id": 421,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Via types",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The cross-section shows a 6-layer board with three vias: A spans L1 to L6, B spans only L1 to L2, and C spans only L3 to L4. Which statement is correct?",
+    "image": "via-types.svg",
+    "choices": [
+      "A is a buried via, B is a through-hole via and C is a blind via",
+      "A is a through-hole via, B is a blind via and C is a buried via",
+      "All three are through-hole vias drilled to different depths after lamination",
+      "A is a blind via, B is a buried via and C is a through-hole via"
+    ],
+    "answerIndex": 1,
+    "explanation": "Through vias are cheapest but take space on every layer and leave stubs on high-speed nets (often back-drilled). Blind vias reach the surface on one side only; buried vias connect inner layers only. Both need sequential lamination or controlled-depth drilling, so they cost more. Laser-drilled microvias spanning a single layer pair are the HDI way to break out fine-pitch BGAs in phones and watches.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "pcb-015"
+  },
+  {
+    "id": 422,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Via-in-pad",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "To break out a fine-pitch BGA you place vias directly in its solder pads. What must the fab do with them?",
+    "choices": [
+      "Fill and plate over them (via-in-pad plated over, VIPPO) so solder can't wick down the hole",
+      "Drill them larger than the pad",
+      "Nothing: open vias in pads help the solder flow",
+      "Cover them with soldermask on the pad side"
+    ],
+    "answerIndex": 0,
+    "explanation": "An open via in a pad wicks solder away during reflow, leaving voids, starved joints or opens. The via is filled (epoxy or conductive fill), planarized and plated over so the pad is flat. It costs more, so coarser-pitch parts use dog-bone fanout (a short trace from the pad to a via beside it).",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "pcb-016"
+  },
+  {
+    "id": 423,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Plane perforation",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A dense row of through-hole vias with large antipads runs across a ground plane, 'Swiss-cheesing' it. What problem does this cause?",
+    "choices": [
+      "The plane's DC voltage reverses polarity",
+      "The antipads merge into a slot, so return currents for signals crossing it detour around it, adding loop inductance, crosstalk and emissions, and the plane's current capacity drops",
+      "None: the vias add copper, so the plane gets stronger",
+      "It only matters for power planes, never for ground"
+    ],
+    "answerIndex": 1,
+    "explanation": "A high-frequency return current flows directly under its trace. A slot forces it around, making a larger loop that behaves like a slot antenna. Keep copper webbing between antipads, keep antipads as small as the fab allows, stagger via rows, and don't route fast signals across perforated areas.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "pcb-017"
+  },
+  {
+    "id": 424,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Test points",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "You want a test point on a 5 Gb/s differential pair for debug. What's the concern, and the usual approach?",
+    "choices": [
+      "The test point must be a large through-hole pad so probes make good contact",
+      "A pad on a branch adds a stub and capacitance that cause reflections; leave it off, or use small in-line pads right on the trace (no stub), or probe at existing vias or AC-coupling caps",
+      "Put the test point at the end of a 10 mm branch to keep it away from the signal",
+      "There's no concern; test points never affect signals"
+    ],
+    "answerIndex": 1,
+    "explanation": "A stub resonates where its length is a quarter wavelength and its capacitance makes an impedance dip. On dense boards, test points go first to rails, resets, clocks, straps and low-speed buses; high-speed links are validated with interposers, built-in eye or BER measurements, or probe points designed in from the start.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "pcb-018"
   }
 ]

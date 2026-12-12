@@ -520,5 +520,78 @@
     "explanation": "This mirrors the posting's 'debug manufacturing issues, driving root-cause analysis and corrective actions'.",
     "source": "original",
     "sourceId": "val-029"
+  },
+  {
+    "id": 436,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Loop stability",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "The figure shows a loop-gain measurement on a regulator. A small R_inj = 10 Ω sits between the output and the top of the feedback divider, an isolation transformer injects a small sine across it, and the analyzer measures point A (divider side) and point B (output side). What does the analyzer compute, and what indicates a healthy loop?",
+    "image": "loop-gain-injection.svg",
+    "choices": [
+      "The efficiency versus frequency, which should be flat",
+      "The output impedance, which should be zero at every frequency",
+      "The PSRR, which should be above 0 dB at crossover",
+      "The loop gain T = V_B/V_A versus frequency; look for a phase margin of about 45° or more at the crossover frequency and some gain margin"
+    ],
+    "answerIndex": 3,
+    "explanation": "The injected signal goes around the loop: whatever enters the divider at A comes back amplified at B, so T = V_B/V_A. The crossover is where |T| = 1 (0 dB), and phase margin is how far the phase is from −180° there. Low margin shows up as ringing after load steps. Measure across input voltage, load, temperature and component tolerance, including capacitor DC bias and aging. Without an analyzer, ringing after a load step is a rough stand-in.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "val-030"
+  },
+  {
+    "id": 437,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Factory test coverage",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A batch of boards ships with a 10 kΩ resistor fitted where a 1 kΩ belongs (same package, markings unreadable). Which factory test is most likely to catch it directly?",
+    "choices": [
+      "X-ray inspection of the BGA joints",
+      "Automated optical inspection (AOI), which compares solder joints with a golden image",
+      "Burn-in at elevated temperature",
+      "In-circuit test (ICT): bed-of-nails probes measure individual component values"
+    ],
+    "answerIndex": 3,
+    "explanation": "AOI finds missing, shifted, tombstoned or reversed parts and solder bridges, but can't measure an unmarked resistor. X-ray finds hidden joint defects such as BGA voids. ICT (or a flying-probe tester for low volume, with no fixture) measures shorts, opens and component values. Functional test powers the board up and catches the error only if it affects a tested function. Coverage comes from combining them, and ICT needs test points designed in.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "val-031"
+  },
+  {
+    "id": 438,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Short hunting",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A new board's 1.0 V rail measures 0.1 Ω to ground, and nothing is visibly wrong. What's an effective way to find the short?",
+    "choices": [
+      "Push a limited current (e.g. 1–2 A at under 1 V) into the rail from a bench supply and find the hot spot with a thermal camera, or map voltage drops across the plane with a microvolt-resolution meter",
+      "Replace parts one at a time, starting from the connector",
+      "Raise the supply to 12 V so the short burns open",
+      "Measure the resistance again on a higher DMM range"
+    ],
+    "answerIndex": 0,
+    "explanation": "Keep the voltage below what the parts on the rail tolerate. The defect dissipates I²R and lights up on an IR camera (or under isopropyl or freeze spray). Voltage-drop mapping walks toward the lowest-potential point. Common culprits are a cracked or reversed MLCC, a solder bridge under a BGA (check with X-ray) and inner-layer fab defects. Removing caps on a suspect branch splits the search in half.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "val-032"
+  },
+  {
+    "id": 439,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Long-duration tests",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A four-week reliability soak must run unattended 24/7. Which setup gives the best chance of a usable result?",
+    "choices": [
+      "No logging until a failure occurs, to save space",
+      "A UPS on the station, a script that resumes from saved state after a restart, incremental timestamped logging, a watchdog/heartbeat that raises alerts, and periodic instrument self-checks",
+      "Manual checks on the station every Friday",
+      "One large CSV written at the end of the test, to avoid disk wear"
+    ],
+    "answerIndex": 1,
+    "explanation": "Plan for power outages, OS updates and reboots (disable auto-updates), full disks (rotate logs), instrument drift (measure a reference periodically) and clock sync. Run control units so station faults can be told apart from DUT faults, and decide in advance what happens on a failure: capture state and keep testing the other units.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "val-033"
   }
 ]

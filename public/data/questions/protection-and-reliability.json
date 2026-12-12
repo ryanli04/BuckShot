@@ -413,5 +413,53 @@
     "explanation": "Normally the drain is low and the diode is reverse-biased. At turn-off the coil drives the drain above 12 V, forward-biasing the diode to freewheel the current. Installed backwards, it shorts the supply whenever the FET turns on.",
     "source": "original",
     "sourceId": "prot-022"
+  },
+  {
+    "id": 446,
+    "topic": "protection-and-reliability",
+    "subtopic": "Motors",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A 12 V brushed DC motor has 1 Ω of winding resistance and draws 2 A while running at speed. What back-EMF is it generating, in V?",
+    "answer": 10,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "V = I·R + E, so E = 12 − 2 × 1 = 10 V. At start-up or stall E = 0 and the current is 12 V / 1 Ω = 12 A; the winding inductance only slows that rise for a few L/R time constants. Size the driver, fuse and supply for that, and use the fact that back-EMF is proportional to speed for sensorless speed estimation.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "prot-023"
+  },
+  {
+    "id": 447,
+    "topic": "protection-and-reliability",
+    "subtopic": "H-bridge",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The figure shows an H-bridge driving a DC motor M: Q1 top-left, Q2 bottom-left, Q3 top-right and Q4 bottom-right. The motor is spinning. Which switch state brakes it fastest (dynamic braking) without damaging the bridge?",
+    "image": "h-bridge-switches.svg",
+    "choices": [
+      "Q1 and Q4 on",
+      "Q2 and Q4 on (both low sides), shorting the motor terminals so its back-EMF drives a braking current",
+      "Q1 and Q2 on",
+      "All four off, letting it coast"
+    ],
+    "answerIndex": 1,
+    "explanation": "Q1 + Q2 (or Q3 + Q4) short the supply: shoot-through destroys the FETs. Q1 + Q4 drives the motor rather than braking it. All switches off lets it coast, with current briefly freewheeling through the body diodes back into the supply. That can pump up the rail. Shorting the terminals dumps the kinetic energy into the winding resistance. Reversing the drive (plugging) brakes harder but needs current limiting.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "prot-024"
+  },
+  {
+    "id": 448,
+    "topic": "protection-and-reliability",
+    "subtopic": "Isolation",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows an optocoupler. An MCU pin drives the LED through R_LED so the LED carries 5 mA. On the isolated side, the phototransistor's collector is pulled up to 3.3 V through Rc and its emitter goes to the isolated ground. The minimum current-transfer ratio (CTR) is 50%. What is the smallest Rc that still lets the output pull down to 0.4 V, in kΩ?",
+    "image": "optocoupler.svg",
+    "answer": 1.16,
+    "tolerance": 0.03,
+    "units": "kΩ",
+    "explanation": "CTR = I_C/I_F, so the transistor can sink at least 0.5 × 5 mA = 2.5 mA. To reach 0.4 V the pull-up current must stay below that: Rc ≥ (3.3 − 0.4)/2.5 mA ≈ 1.16 kΩ. Use the minimum CTR over temperature and life, since the LED dims with age. A larger Rc slows the rising edge; optocouplers are microseconds-slow, and capacitive or magnetic digital isolators are much faster. Galvanic isolation breaks ground loops and keeps HV domains, like a traction pack, away from low-voltage logic.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "prot-025"
   }
 ]

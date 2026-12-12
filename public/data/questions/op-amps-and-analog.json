@@ -559,5 +559,49 @@
     "explanation": "The output is high whenever vin > 1 V. On a symmetric 0–3 V triangle, vin spends (3 − 1)/3 = 2/3 of the time above 1 V. This is exactly how a PWM generator works: comparator plus ramp.",
     "source": "original",
     "sourceId": "opamp-029"
+  },
+  {
+    "id": 403,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Inverting amplifier",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows a signal source with Rs = 1 kΩ of internal resistance driving an inverting amplifier with Rin = 10 kΩ and Rf = 100 kΩ. What is the actual voltage gain from the source's open-circuit voltage vs to Vout, in V/V?",
+    "image": "inverting-amp-source-r.svg",
+    "answer": -9.090909,
+    "tolerance": 0.03,
+    "units": "V/V",
+    "explanation": "The inverting input is a virtual ground, so the amplifier's input impedance is just Rin, and the source resistance adds in series with it: G = −Rf/(Rs + Rin) = −100k/11k ≈ −9.09 instead of −10. A non-inverting stage (or a buffer in front) has very high input impedance, which is one reason it's preferred for high-impedance sources.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "opamp-030"
+  },
+  {
+    "id": 404,
+    "topic": "op-amps-and-analog",
+    "subtopic": "CMRR",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "A difference amplifier with a gain of 20 measures a 10 mΩ high-side shunt that sits at 48 V common mode. Its CMRR is 80 dB. How much load-current error does the finite CMRR alone cause, in A?",
+    "answer": 0.48,
+    "tolerance": 0.03,
+    "units": "A",
+    "explanation": "80 dB is a ratio of 10,000, so the common-mode gain is 20/10,000 = 0.002. 48 V × 0.002 = 96 mV at the output, or 4.8 mV referred to the input. Across 10 mΩ that looks like 0.48 A. A discrete four-resistor difference amp with 1% resistors only manages about 55 dB, so high-side sensing uses dedicated current-sense amplifiers (100–120+ dB CMRR) or a larger shunt.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "opamp-031"
+  },
+  {
+    "id": 405,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Transimpedance amplifier",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows a photodiode connected from the op-amp's inverting input to ground, with Rf = 500 kΩ from the output back to the inverting input and the non-inverting input grounded. The photodiode delivers 2 µA of photocurrent. What is the magnitude of Vout, in V?",
+    "image": "tia-photodiode.svg",
+    "answer": 1,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "This is a transimpedance amplifier. The inverting input is a virtual ground, so all the photocurrent flows through Rf: |Vout| = I·Rf = 2 µA × 500 kΩ = 1 V (the sign depends on the diode's orientation). Holding the diode at 0 V keeps the response linear and fast, because its junction capacitance never has to charge. In practice a small capacitor across Rf keeps the stage stable.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "opamp-032"
   }
 ]

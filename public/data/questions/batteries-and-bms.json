@@ -185,5 +185,55 @@
     "explanation": "In the CC phase the current is fixed and the voltage rises. At the voltage limit, the CV phase holds 4.2 V while current decays. Termination happens when the current falls to about C/10–C/20.",
     "source": "original",
     "sourceId": "batt-011"
+  },
+  {
+    "id": 443,
+    "topic": "batteries-and-bms",
+    "subtopic": "Chemistry",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Compared with NMC Li-ion, why is LFP (LiFePO₄) popular for some EV and stationary packs, and what makes its BMS harder?",
+    "choices": [
+      "Its higher cell voltage (4.2 V) lets packs use fewer cells",
+      "Higher energy density, but it can't be fast-charged",
+      "It needs no BMS because its cells can't be overcharged",
+      "Longer cycle life, better thermal stability and cheaper materials at lower energy density; its very flat voltage curve makes voltage-based state-of-charge estimation hard"
+    ],
+    "answerIndex": 3,
+    "explanation": "LFP is about 3.2 V nominal versus 3.6–3.7 V for NMC, so a pack needs more cells and has less energy per kg. Its open-circuit voltage stays near 3.3 V from about 20% to 80% charge, so the BMS leans on coulomb counting and recalibrates whenever the pack reaches the steep ends of the curve. That's also where it balances cells.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "batt-012"
+  },
+  {
+    "id": 444,
+    "topic": "batteries-and-bms",
+    "subtopic": "Short circuit",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A charged Li-ion cell at 4.0 V has 15 mΩ of internal resistance and is shorted through 5 mΩ of wiring. Roughly what current flows, in A?",
+    "answer": 200,
+    "tolerance": 0.03,
+    "units": "A",
+    "explanation": "I = 4.0 V / (15 + 5) mΩ = 200 A, about 800 W, most of it heating the cell and the wire. That can melt conductors and drive the cell into venting or thermal runaway. Protection layers: fuses, PTCs and current-interrupt devices in the cell, BMS overcurrent FETs that trip in microseconds, and handling rules like insulated tools and taped terminals. A puncture causes the same kind of short inside the cell, where nothing can interrupt it.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "batt-013"
+  },
+  {
+    "id": 445,
+    "topic": "batteries-and-bms",
+    "subtopic": "Temperature",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A phone at 30% charge shuts down abruptly outdoors at −10 °C when the camera flash fires. Why?",
+    "choices": [
+      "The fuel gauge counts charge twice as fast in the cold",
+      "Lithium freezes at −10 °C",
+      "The cold drains the stored charge to zero",
+      "Cold raises the cell's internal resistance, so the current pulse sags the terminal voltage below the system's brown-out threshold even though charge remains"
+    ],
+    "answerIndex": 3,
+    "explanation": "Internal resistance can rise several times below 0 °C, and V = OCV − I·R, so a peak load sags much further. Fuel gauges with impedance tracking predict this, and the system limits peak loads when the battery is cold. Charging in the cold is worse: lithium plating risks permanent damage, so chargers cut current below about 10 °C and stop below 0 °C.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "batt-014"
   }
 ]

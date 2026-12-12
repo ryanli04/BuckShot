@@ -261,5 +261,41 @@
     "explanation": "Worst case high: R1 at +1% and R2 at −1%: 0.8 × (1 + 31.916/9.9) ≈ 3.379 V (nominal 3.328 V). Add the reference tolerance (often ±1–2%) for the full error budget.",
     "source": "original",
     "sourceId": "ldo-015"
+  },
+  {
+    "id": 416,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Feedback divider",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A regulator's feedback-divider ratio is fixed by Vout/Vref. What goes wrong if the resistor values are too large (several MΩ) versus too small (tens of Ω)?",
+    "choices": [
+      "Too large: the FB pin's bias current causes an output error and the high-impedance node picks up noise. Too small: the divider wastes current and hurts light-load efficiency",
+      "Too large: the output overshoots at startup. Too small: the regulator can't start",
+      "Only the ratio matters; the absolute values have no effect",
+      "Too large: the converter turns into a current source. Too small: Vout rises"
+    ],
+    "answerIndex": 0,
+    "explanation": "For example, 50 nA of FB bias current through 1 MΩ is a 50 mV error on a 0.6 V reference, about 8%, and a high-impedance node near the switch node couples noise. 10–100 kΩ total is typical. Battery products push higher to save microamps, often with a feedforward cap. Keep the FB trace short, away from the switch node, and take the sense from the regulation point.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "ldo-016"
+  },
+  {
+    "id": 417,
+    "topic": "ldos-vs-switchers",
+    "subtopic": "Power sequencing",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A 1.8 V rail must come up only after the 3.3 V rail is in regulation. What is the simplest robust way to do that?",
+    "choices": [
+      "Put a diode from the 1.8 V output to the 3.3 V output",
+      "Connect the 3.3 V regulator's power-good (PG) output, with a pull-up, to the 1.8 V regulator's enable (EN) pin",
+      "Use a larger output capacitor on the 1.8 V rail so it rises more slowly",
+      "Power both regulators from the same input and rely on the 1.8 V part being slower"
+    ],
+    "answerIndex": 1,
+    "explanation": "PG goes high only once the output is inside its regulation window, so chaining PG to EN is a real check, not just a delay. An RC on EN is cheaper but depends on the input ramp. Complex boards use a sequencer or PMIC with programmable delays and a defined power-down order. Validate by capturing all rails on a scope across temperature and fast/slow input ramps.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "ldo-017"
   }
 ]

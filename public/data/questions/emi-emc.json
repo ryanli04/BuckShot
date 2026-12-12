@@ -143,5 +143,23 @@
     "explanation": "Pass criteria range from 'no effect' to 'self-recovers' to 'operator reset'. Consumer products typically target ±8 kV contact / ±15 kV air.",
     "source": "original",
     "sourceId": "emi-008"
+  },
+  {
+    "id": 428,
+    "topic": "emi-emc",
+    "subtopic": "Desense",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "A phone's GPS receiver loses sensitivity whenever a nearby 2 MHz buck converter is active, even though the buck meets its own ripple spec. What's going on?",
+    "choices": [
+      "Drawing current moves the satellites out of range",
+      "Desense: high-order harmonics of the buck's fast switching edges (hundreds of harmonics up, near 1.575 GHz) couple into the antenna or RF front end and raise the receiver's noise floor",
+      "Ripple on the battery lowers the antenna's gain",
+      "The buck's output voltage is too low for the GPS chip"
+    ],
+    "answerIndex": 1,
+    "explanation": "Fast edges put energy far beyond the switching frequency, and a receiver that detects signals below −130 dBm is hurt by tiny amounts of it. Fixes: slow the edges (gate or boot resistor), shrink the hot loop, add grounded shield cans stitched with many vias, filter rails feeding RF parts, keep power stages away from antennas, and pick a switching frequency whose harmonics avoid the bands. Debug with near-field probes and a spectrum analyzer, and confirm with over-the-air sensitivity tests.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "emi-009"
   }
 ]

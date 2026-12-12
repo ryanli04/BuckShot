@@ -565,5 +565,23 @@
     "explanation": "Below the SRF it acts capacitive (falling), above it inductive (rising). At the SRF the reactances cancel, leaving only ESR. Smaller packages have lower ESL and a higher SRF.",
     "source": "original",
     "sourceId": "pass-030"
+  },
+  {
+    "id": 402,
+    "topic": "passives-rc-and-rlc",
+    "subtopic": "MLCC DC bias",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A 10 µF, 6.3 V, X5R ceramic capacitor in an 0603 package is placed on a 5 V rail. Roughly how much capacitance does it actually provide?",
+    "choices": [
+      "10 µF ±10%, the tolerance printed on the reel",
+      "0 µF: running a ceramic at 80% of its rating makes it short",
+      "Roughly 2–4 µF: Class II ceramics lose much of their capacitance under DC bias",
+      "More than 10 µF, because capacitance rises with applied voltage"
+    ],
+    "answerIndex": 2,
+    "explanation": "X5R/X7R dielectrics (barium titanate) lose permittivity as the electric field rises, and small packages with thin layers see the highest field. Near rated voltage a 0603 can keep only 20–40% of its nominal value. Read the manufacturer's DC-bias curve, and use a bigger package or a higher voltage rating when capacitance matters, as it does for buck output ripple, loop stability and LDO stability. C0G/NP0 parts don't have this effect but only come in small values.",
+    "source": "Inspired by montychoy.com hardware internship list",
+    "sourceId": "pass-031"
   }
 ]
