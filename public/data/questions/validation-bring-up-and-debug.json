@@ -347,6 +347,7 @@
     "units": "",
     "explanation": "Cpk = min((USL − μ)/3σ, (μ − LSL)/3σ) = min(0.04/0.03, 0.06/0.03) = 1.33. Centering the mean at 1.80 V would raise it to 1.67 with the same spread.",
     "source": "original",
+    "commonMistake": "Computing Cp, (USL − LSL)/6σ ≈ 1.67. Cpk uses the distance from the mean to the nearer limit, so an off-centre mean lowers it.",
     "sourceId": "val-019"
   },
   {
@@ -593,5 +594,44 @@
     "explanation": "Plan for power outages, OS updates and reboots (disable auto-updates), full disks (rotate logs), instrument drift (measure a reference periodically) and clock sync. Run control units so station faults can be told apart from DUT faults, and decide in advance what happens on a failure: capture state and keep testing the other units.",
     "source": "Inspired by montychoy.com hardware internship list",
     "sourceId": "val-033"
+  },
+  {
+    "id": 470,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Failure-analysis toolchain",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A field return has an intermittent open on one BGA ball's net. The unit is valuable and you want to keep the evidence. Which order of analysis is best?",
+    "choices": [
+      "Decap the BGA package first to look at the die",
+      "Cross-section the suspected ball immediately, since it's the definitive test",
+      "Reflow the BGA first to see if the fault goes away, then X-ray it",
+      "Non-destructive first: visual and electrical checks (curve tracer or TDR to localize), X-ray or CT of the BGA, thermal imaging if powered; then destructive steps such as dye-and-pry or cross-section last"
+    ],
+    "answerIndex": 3,
+    "explanation": "Each destructive step removes options, so the order matters. A curve tracer compares a pin's I-V signature with a good unit; TDR places an open along a net; X-ray finds voids, bridges and head-in-pillow; a thermal camera finds hot spots on powered boards. Cross-section and dye-and-pry show cracks and intermetallics at the joint itself, and decap exposes the die for package-level faults. Record each step with photos.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Reflowing or reworking the part first. Heat can 'fix' a cracked joint and destroys the evidence, so do every non-destructive step before anything irreversible.",
+    "sourceId": "val-034"
+  },
+  {
+    "id": 471,
+    "topic": "validation-bring-up-and-debug",
+    "subtopic": "Sensor array debug",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "A validation fixture reads eight thermistors through an analog multiplexer into one ADC. The readings change depending on the order the channels are scanned, and two channels read 1–2 °C high whenever a nearby heater is on. How would you debug it?",
+    "answer": "Treat it as two symptoms. Scan-order dependence points to settling: the ADC's sampling capacitor and the mux carry charge from the previous channel, and a high-impedance thermistor divider can't recharge it in the acquisition time. Test by repeating the same channel, adding a delay or a dummy conversion after each switch, and reversing the scan order. Fix with a longer acquisition time, a buffer after the mux, or a capacitor on each input. Heater-correlated offsets point to a shared ground return or a shared reference: heater current through a common ground trace lifts those thermistors' ground, or loads the excitation rail. Measure the ground offset with the heater on, run the heater from a separate return, use Kelvin or star grounding, and make the measurement ratiometric by exciting the dividers from the ADC reference. Also rule out real heating by moving or swapping the sensors.",
+    "keyPoints": [
+      "Separate the two symptoms",
+      "Order dependence → mux/ADC settling (sampling cap, source impedance)",
+      "Test: repeat channel, add delay or dummy conversion, reverse scan order",
+      "Heater-correlated → shared ground return or reference/excitation loading",
+      "Fix: separate returns, Kelvin/star ground, ratiometric excitation",
+      "Rule out real thermal coupling"
+    ],
+    "explanation": "This is a structured-debug question: interviewers want hypotheses that each explain a symptom, and a quick test that confirms or rules out each one before changing hardware.",
+    "source": "Inspired by hwinterview.com",
+    "sourceId": "val-035"
   }
 ]

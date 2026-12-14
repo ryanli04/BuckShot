@@ -147,6 +147,7 @@
     "units": "°C",
     "explanation": "TC = TA + P(θCS + θSA) = 45 + 8 × 5.5 = 89 °C, and TJ = TC + 8 × 2 = 105 °C. Measuring TC with a thermocouple and adding P·θJC is how you estimate TJ in the lab.",
     "source": "original",
+    "commonMistake": "Adding θJC as well, which gives the junction temperature (105 °C). The case sits above ambient only by P·(θCS + θSA).",
     "sourceId": "therm-009"
   },
   {

@@ -6,14 +6,15 @@
 // Merge mode matches incoming questions to existing ones by their original id (`sourceId`): matches
 // are updated in place and keep their number, new ones get the next free number, and questions
 // that only exist in public/data are left alone. Images are copied (same name overwrites), and
-// images no question references afterwards are deleted.
+// images no question references afterwards are deleted. An incoming `commonMistake` (or
+// `common_mistake`) replaces the existing note; entries without one keep the existing note.
 //
 // Accepted input shapes:
 //   questions.json  [{ id, topic, ... }]   topic may be a display name ("DC-DC Converters") or an id
 //   topics.json     [{ id, name }] or [{ topic, summary, formulas: [{ name, latex, notes }], concepts: [] }]
 import fs from 'node:fs';
 import path from 'node:path';
-import { DATA, IMG, QDIR, loadQuestionFiles, loadTopics, readJson, writeJson } from './bank-lib.mjs';
+import { DATA, IMG, QDIR, loadQuestionFiles, loadTopics, mergeQuestion, readJson, writeJson } from './bank-lib.mjs';
 
 const args = process.argv.slice(2);
 const fresh = args.includes('--fresh');
@@ -87,8 +88,7 @@ for (const raw of incomingRaw) {
   const topic = ensureTopic(raw.topic);
   const prev = bySource.get(sourceId);
   const id = prev ? prev.id : next++;
-  const { id: _drop, ...rest } = raw;
-  merged.set(id, { id, ...rest, topic, sourceId });
+  merged.set(id, mergeQuestion(prev, raw, { id, topic, sourceId }));
   if (prev) updated++; else added++;
 }
 

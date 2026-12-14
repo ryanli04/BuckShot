@@ -40,6 +40,7 @@ public/data/
 | `units` | no | Shown next to the input, e.g. `"V"`, `"mA"`, `"kΩ"`, `"°C"`. `answer` is in these units; with `"kΩ"` the player can type `4.7`, `4.7k` or `4700 Ω` |
 | `explanation` | yes | Worked solution, or the model answer for open questions |
 | `keyPoints` | open | Checklist used to self-grade open questions |
+| `commonMistake` | no | One or two sentences on the usual trap, shown after answering in a "Common mistake" box under the explanation. Supports the same math and formatting. Name the specific wrong answer and why it's wrong, and leave the field out when there's no real trap (an empty string fails validation; over 400 characters warns) |
 | `image` | no | Figure shown under the prompt (click to zoom) |
 | `source` | no | Where the question came from. `user-pdf` shows as "Asked in a real interview", `web` as "Common interview topic", `original` is hidden, anything else is shown as written. `ohmwork` fails validation (its content isn't licensed for reuse) |
 | `sourceId` | no | Original id from an imported bank; set by `import-bank`, don't edit |
@@ -71,6 +72,7 @@ Numeric with a circuit image:
   "answer": 0.275,
   "tolerance": 0.02,
   "explanation": "$D = V_{out}/V_{in} = 3.3/12 = 0.275$.",
+  "commonMistake": "Inverting the ratio: $V_{in}/V_{out}$ is the boost relation, and $D$ can never exceed 1.",
   "source": "Buck converter basics"
 }
 ```
@@ -119,7 +121,7 @@ npm run validate
 
 This reads `<dir>/questions.json`, `<dir>/topics.json` and `<dir>/images/`.
 
-- **Merge (default).** Each incoming question's original id (for example `"sipi-020"`) is stored as `sourceId`. If a question with that `sourceId` already exists, it is updated in place and keeps its number. New questions get the next free number. Questions that only exist in `public/data/` are never touched. Matched records are replaced whole, so a question that changes type (e.g. MCQ to numeric) keeps no stale `choices`. Images no question references any more are deleted. Re-importing the same folder twice changes nothing, so it is safe for addenda.
+- **Merge (default).** Each incoming question's original id (for example `"sipi-020"`) is stored as `sourceId`. If a question with that `sourceId` already exists, it is updated in place and keeps its number. New questions get the next free number. Questions that only exist in `public/data/` are never touched. Matched records are replaced whole, so a question that changes type (e.g. MCQ to numeric) keeps no stale `choices`. Images no question references any more are deleted. Re-importing the same folder twice changes nothing, so it is safe for addenda. The one exception to whole-record replacement is `commonMistake` (also accepted as `common_mistake`): an incoming note replaces the existing one, but an incoming entry without a note keeps the existing note.
 - **`--fresh`.** Wipes `questions/`, `images/`, `topics.json` and `cheatsheets.json`, then numbers from 1. Only use this to start over; it renumbers everything and breaks saved progress.
 
 `topics.json` may list `{ id, name }` entries, or cheat-sheet entries `{ topic, summary, formulas: [{ name, latex, notes }], concepts: [...] }`. The latter also regenerate that topic's sheet in `cheatsheets.json`. A topic given by display name (e.g. `"DC-DC Converters"`) gets a slug id (`dc-dc-converters`).

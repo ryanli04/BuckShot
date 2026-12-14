@@ -17,6 +17,8 @@ export interface Question {
   units?: string;
   explanation: string;
   keyPoints?: string[];
+  /** Short trap-to-avoid note shown after answering, under the explanation. */
+  commonMistake?: string;
   image?: string;
   source?: string;
   /** Original id from an imported bank; lets re-imports keep this question's number. */

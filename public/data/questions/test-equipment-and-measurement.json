@@ -95,6 +95,7 @@
     "units": "V",
     "explanation": "The 10 kΩ input parallels R2: 10k ∥ 10k = 5 kΩ. Vout = 50 × 5/(40 + 5) ≈ 5.56 V instead of 10 V, a huge error. Real DAQ inputs are often ≥1 MΩ, but this shows why you buffer with a voltage follower or choose R2 much smaller than Rin.",
     "source": "user-pdf",
+    "commonMistake": "Answering 10 V, the unloaded divider output. The DAQ's 10 kΩ sits in parallel with R2, so the bottom leg is only 5 kΩ.",
     "sourceId": "meas-006"
   },
   {
@@ -165,6 +166,7 @@
     "units": "V",
     "explanation": "The divider ratio is 10/50 = 1/5. Multiply by the inverse: 7.3 × 5 = 36.5 V.",
     "source": "user-pdf",
+    "commonMistake": "Multiplying by R1/R2 = 4 (29.2 V). The divider ratio is (R1 + R2)/R2 = 5.",
     "sourceId": "meas-010"
   },
   {
@@ -290,6 +292,7 @@
     "answerIndex": 1,
     "explanation": "CC mode regulates current regardless of voltage. CR mode would draw less as V drops, and CP mode would draw more (3.33 A). Choose the mode that mimics the real load; DC-DC converters downstream behave like constant power.",
     "source": "user-pdf",
+    "commonMistake": "Treating the load as a resistor and scaling the current down to 2.7 A. In CC mode the load adjusts itself to hold 3 A whatever the voltage.",
     "sourceId": "meas-017"
   },
   {
@@ -341,6 +344,7 @@
     "answerIndex": 2,
     "explanation": "fs/2 = 2 kHz < 3 kHz, so it aliases to |fs − f| = 1 kHz. Prevent this with an anti-alias low-pass filter before the ADC and fs > 2f.",
     "source": "user-pdf",
+    "commonMistake": "Expecting to see 3 kHz because it's below the 4 kS/s sample rate. The limit is half the sample rate (2 kHz), so 3 kHz folds down to 1 kHz.",
     "sourceId": "meas-020"
   },
   {
@@ -413,6 +417,7 @@
     "answerIndex": 1,
     "explanation": "Bench scope grounds are tied to protective earth. Use a high-voltage differential probe, an isolated scope or channel, or an isolation transformer on the DUT, never on the scope.",
     "source": "user-pdf",
+    "commonMistake": "Assuming the probe's ground clip floats like a DMM lead. On a mains-powered scope it's tied to protective earth, so clipping it to a live node creates a short.",
     "sourceId": "meas-024"
   },
   {
@@ -502,6 +507,7 @@
     "answerIndex": 1,
     "explanation": "Measured tr ≈ √(tr_signal² + tr_scope² + tr_probe²). A system rise time 3–5× faster than the signal keeps the error small.",
     "source": "web",
+    "commonMistake": "Stopping at 0.35/tr = 350 MHz. A system with that bandwidth has its own 1 ns rise time, which adds in root-sum-square and inflates the reading by about 40%.",
     "sourceId": "meas-029"
   },
   {
@@ -622,6 +628,7 @@
     "units": "mA",
     "explanation": "Ierr = Vos/Rshunt = 100 µV/10 mΩ = 10 mA, which is 0.5% of 2 A but 10% at 100 mA. This is the core shunt tradeoff: a larger R improves accuracy at low current but costs I²R loss at high current.",
     "source": "original",
+    "commonMistake": "Multiplying the offset by the gain of 50 (0.5 A). Input offset is already referred to the shunt, so the error is 100 µV / 10 mΩ.",
     "sourceId": "meas-036"
   },
   {
@@ -670,6 +677,7 @@
     "units": "V",
     "explanation": "The DMM's DC mode filters the input and reports the average: D·V_pk = 0.25 × 12 = 3 V. A true-RMS AC+DC reading would be 12·√0.25 = 6 V. A DMM takes only a few readings per second and can't show peaks, edges or ringing, so use a scope for those and the DMM for accurate DC values.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Answering the RMS value (6 V) or the 12 V peak. A DMM's DC range reports the average, D × V_peak.",
     "sourceId": "meas-039"
   },
   {
@@ -730,6 +738,7 @@
     "units": "comparators",
     "explanation": "A flash ADC compares the input against every threshold at once: 2^N − 1 = 255 comparators fed from a resistor ladder. It's the fastest architecture (GS/s), but size and power double with each added bit. A SAR ADC uses one comparator and a DAC to binary-search the input over N clock cycles, which is why it dominates in microcontrollers. Delta-sigma ADCs oversample to get high resolution at low bandwidth.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Answering 2⁸ = 256. N bits need 2^N − 1 thresholds between the 2^N codes.",
     "sourceId": "meas-043"
   },
   {
@@ -759,6 +768,56 @@
     "units": "m",
     "explanation": "A constant acceleration error integrates to x = ½·a·t² = 0.5 × 0.01 × 60² = 18 m, and it keeps growing with t². A gyroscope's bias is integrated once, so its angle error grows linearly. That's why IMUs fuse accelerometer and gyroscope data (plus magnetometer, GPS or wheel speed) with a complementary or Kalman filter: the accelerometer provides the long-term gravity reference and the gyro tracks short-term rotation. Bias is also calibrated over temperature.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Forgetting the ½ and answering a·t² = 36 m. Integrating a constant acceleration twice gives ½·a·t².",
     "sourceId": "meas-045"
+  },
+  {
+    "id": 467,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "Divider into an ADC",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "To save battery current, a 12 V sense divider uses R1 = 1 MΩ (top) and R2 = 330 kΩ (bottom) into an MCU's ADC pin. The pin can leak up to 1 µA. How large can the resulting error at the pin be, in mV?",
+    "answer": 248.120301,
+    "tolerance": 0.03,
+    "units": "mV",
+    "explanation": "The leakage flows through the divider's Thevenin resistance, R1 ∥ R2 ≈ 248 kΩ, so the error is up to 1 µA × 248 kΩ ≈ 248 mV on an ideal 2.98 V reading, about 8%. A capacitor at the pin (e.g. 100 nF) supplies the sampling capacitor's charge kick so readings aren't low and noisy at high sample rates, but it can't fix DC leakage. Use lower resistor values, a buffer, or a load switch that connects the divider only while measuring.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Multiplying the leakage by R2 alone (330 mV). The leakage sees the divider's Thevenin resistance, R1 ∥ R2 ≈ 248 kΩ.",
+    "sourceId": "meas-046"
+  },
+  {
+    "id": 468,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "SAR vs sigma-delta",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Channel A reads a load cell 10 times per second and needs about 20 bits of noise-free resolution. Channel B scans 8 multiplexed rails, each at 100 kS/s. Which ADC architectures fit?",
+    "choices": [
+      "Both: sigma-delta, since it's always more accurate",
+      "A: sigma-delta (oversampling and a digital filter give high resolution at low rates); B: SAR (one-shot conversion with no pipeline latency, so it can hop between mux channels)",
+      "A: SAR; B: sigma-delta",
+      "Both: flash ADCs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sigma-delta converters trade speed for resolution and have a digital filter that takes several output periods to settle after a step or a channel change. SARs convert each sample independently, which suits multiplexing and fast control loops, with 12–18 bits typical. On a datasheet compare ENOB or noise-free bits at your data rate, INL (linearity), DNL (no missing codes) and the input's drive requirements.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Putting a sigma-delta behind a fast multiplexer. Its digital filter needs several conversion periods to settle after each channel switch, so the per-channel rate collapses.",
+    "sourceId": "meas-047"
+  },
+  {
+    "id": 469,
+    "topic": "test-equipment-and-measurement",
+    "subtopic": "ENOB",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A 12-bit ADC's datasheet lists SINAD = 62 dB at your input frequency. What is its effective number of bits (ENOB)?",
+    "answer": 10.006645,
+    "tolerance": 0.01,
+    "units": "bits",
+    "explanation": "An ideal N-bit converter has SNR = 6.02·N + 1.76 dB (full-scale sine against quantization noise alone), so ENOB = (SINAD − 1.76)/6.02 = (62 − 1.76)/6.02 ≈ 10.0 bits. The two missing bits are noise and distortion from the converter, its reference and the board. ENOB falls at higher input frequencies and with signals below full scale, so read the curve at your operating point.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Dividing SINAD by 6.02 without subtracting 1.76 dB (≈10.3 bits), or assuming the 12-bit label is the ENOB.",
+    "sourceId": "meas-048"
   }
 ]

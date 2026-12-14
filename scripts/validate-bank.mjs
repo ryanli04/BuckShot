@@ -2,7 +2,7 @@
 // Usage: npm run validate
 import fs from 'node:fs';
 import path from 'node:path';
-import { DATA, IMG, ROOT, loadQuestionFiles, loadTopics, nextId, readJson } from './bank-lib.mjs';
+import { COMMON_MISTAKE_MAX, DATA, IMG, ROOT, loadQuestionFiles, loadTopics, nextId, readJson } from './bank-lib.mjs';
 
 const errors = [];
 const warnings = [];
@@ -62,6 +62,12 @@ for (const { file, questions } of loadQuestionFiles()) {
     if (q.source !== undefined && typeof q.source !== 'string') err(where, 'source must be a string');
     else if (BLOCKED_SOURCES.some((b) => q.source?.toLowerCase().includes(b))) err(where, `source "${q.source}" is not licensed for reuse; rewrite the question as an original`);
     if (q.keyPoints !== undefined && (!Array.isArray(q.keyPoints) || q.keyPoints.some((k) => typeof k !== 'string'))) err(where, 'keyPoints must be an array of strings');
+    if (q.commonMistake !== undefined) {
+      if (typeof q.commonMistake !== 'string') err(where, 'commonMistake must be a string');
+      else if (!q.commonMistake.trim()) err(where, 'commonMistake is empty; omit the field instead');
+      else if (q.commonMistake.length > COMMON_MISTAKE_MAX) warn(where, `commonMistake is ${q.commonMistake.length} chars; keep it under ${COMMON_MISTAKE_MAX}`);
+    }
+    if (q.common_mistake !== undefined) err(where, 'use camelCase `commonMistake`, not `common_mistake`');
     if (q.image !== undefined) checkImage(where, q.image);
 
     if (q.type === 'mcq') {

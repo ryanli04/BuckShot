@@ -208,5 +208,67 @@
     "explanation": "HV DC above ~60 V is hazardous. Interviewers for Tesla HV validation teams value a safety mindset (Voltage Learning guide).",
     "source": "web",
     "sourceId": "beh-011"
+  },
+  {
+    "id": 478,
+    "topic": "behavioral-and-design",
+    "subtopic": "Schematic review",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "The figure is a small schematic exactly as it was submitted for review, before any fixes: a connector J1 brings in +12 V, an external signal EXT_IN and ground; the +12 V pin is wired through diode D1 to a 3.3 V LDO (U1) that powers an MCU (U2) and an I2C sensor (U3). Find the problems and say how you'd fix each.",
+    "image": "schematic-review-flawed.svg",
+    "answer": "D1 is reversed: its cathode faces the connector, so it blocks normal current and the board never powers up. Flip it, or use a P-FET for less drop. U1 has no input or output capacitors, which most LDOs need for stability, and neither U2 nor U3 has decoupling capacitors at its VDD pins; add the datasheet values close to each pin. The I2C SDA and SCL lines have no pull-up resistors, so open-drain outputs can never drive them high; add one pull-up per line to 3.3 V, sized for bus capacitance and speed. EXT_IN goes straight from the connector to an MCU GPIO with no series resistor, clamp or ESD protection, so ESD or an external 12 V fault would destroy the pin; add a series resistor, a TVS or clamp, and a divider if the signal can exceed 3.3 V. Also check U1's dissipation: dropping 12 V to 3.3 V linearly costs 8.7 V × the load current.",
+    "keyPoints": [
+      "D1 reversed: board won't power",
+      "No input/output caps on the LDO",
+      "No decoupling at U2 and U3",
+      "No I2C pull-ups",
+      "EXT_IN unprotected (series R, TVS/clamp, level)",
+      "Check LDO dissipation from 12 V"
+    ],
+    "explanation": "Schematic reviews reward a systematic sweep: power entry and protection, regulators and their required parts, decoupling per IC, bus requirements (pull-ups, terminations), and every pin that leaves the board.",
+    "source": "Inspired by hwinterview.com",
+    "sourceId": "beh-012"
+  },
+  {
+    "id": 479,
+    "topic": "behavioral-and-design",
+    "subtopic": "Design prompt",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Design a board for a validation lab that monitors voltage and current on eight rails of a DUT (0.8 V to 12 V, up to 5 A each) and logs them to a PC. Walk through your architecture.",
+    "answer": "Clarify accuracy, sample rate, isolation needs and whether transients matter. Per rail: a Kelvin-connected shunt (sized so 5 A gives tens of mV and modest dissipation) with a current-sense amplifier or a digital power monitor that measures bus voltage and shunt current; high-side sensing keeps the DUT's ground intact. Digitize with the monitors' own ADCs over I2C, or with a multi-channel SAR ADC if you need fast simultaneous captures. Isolate the PC side with a digital isolator and an isolated DC-DC so lab ground loops don't corrupt the DUT. An MCU timestamps samples and streams over USB; a Python script logs to CSV and plots. Add input protection, fusing, a calibration step against a reference meter, test points and self-test.",
+    "keyPoints": [
+      "Clarify specs: accuracy, rate, isolation, transients",
+      "Shunt + CSA or digital power monitor per rail",
+      "Kelvin sensing, shunt sizing and dissipation",
+      "ADC choice: monitor ADCs vs simultaneous SAR",
+      "Isolation from the PC",
+      "MCU + USB streaming, PC logging",
+      "Protection, calibration, self-test"
+    ],
+    "explanation": "Open design prompts are graded on asking for requirements first, then a clear block diagram with reasons for each choice and how you'd verify it.",
+    "source": "Inspired by hwinterview.com",
+    "sourceId": "beh-013"
+  },
+  {
+    "id": 480,
+    "topic": "behavioral-and-design",
+    "subtopic": "Teamwork",
+    "difficulty": 1,
+    "type": "open",
+    "prompt": "Tell me about a time you disagreed with a teammate on a technical decision. How did you work it out, and how do you work with people outside your discipline, such as mechanical, firmware or factory engineers?",
+    "answer": "Use STAR. Situation: the decision and why it mattered (schedule, cost, risk). Your view and theirs, stated fairly. Action: how you got data, such as a quick measurement, a calculation or a prototype, and how you listened to their constraints. Result: the decision, with numbers if possible, and what you'd do differently. For cross-functional work, show you learn the other team's constraints (enclosure space and thermal paths, firmware timing, factory test time), communicate early, and write down agreements.",
+    "keyPoints": [
+      "STAR structure with a real technical decision",
+      "Describe the other view fairly",
+      "Resolved with data, not authority",
+      "Outcome with numbers and a lesson",
+      "Cross-functional: learn their constraints, communicate early"
+    ],
+    "explanation": "Behavioral questions for integration roles test whether you can work through disagreement and across teams.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Telling a story where you were simply right and the teammate was wrong. Interviewers listen for how you used data, understood the other side's constraints and kept the working relationship intact.",
+    "sourceId": "beh-014"
   }
 ]

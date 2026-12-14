@@ -184,6 +184,32 @@ await step(`numeric wrong answer shows units (#${mvQ.id})`, async () => {
   expect((await page.locator('.verdict .answer').innerText()).includes('mV'), 'answer missing units');
 });
 
+const mistakeQ = bank.find((q) => q.commonMistake && q.type === 'numeric');
+const noMistakeQ = bank.find((q) => !q.commonMistake && q.type === 'numeric' && q.id !== mistakeQ?.id);
+await step(`common mistake callout under the explanation (#${mistakeQ?.id}), both themes, absent when unset`, async () => {
+  expect(mistakeQ && noMistakeQ, 'bank has no numeric question with (and without) commonMistake');
+  await go(`/bank/${mistakeQ.id}`);
+  expect(await page.locator('.mistake').count() === 0, 'callout visible before answering');
+  await answerNumeric(mistakeQ.answer);
+  await page.waitForSelector('.verdict.right');
+  const box = page.locator('.feedback .explain + .mistake, .feedback .keypoints + .mistake');
+  expect(await box.count() === 1, 'callout not directly under the explanation');
+  expect(/common mistake/i.test(await box.locator('h5').innerText()), 'callout heading missing');
+  expect(!(await fontOf('.mistake .rich, .mistake > span')).includes('Press Start 2P'), 'callout body uses the pixel font');
+  if (/\$/.test(mistakeQ.commonMistake)) expect(await box.locator('.katex').count() > 0, 'callout math not rendered');
+  await shot('common-mistake', { fullPage: true });
+  await page.locator('button[aria-label="Toggle theme"]').click();
+  expect(await page.evaluate(() => document.documentElement.dataset.theme) === 'light', 'theme not light');
+  const light = await box.evaluate((el) => ({ bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el).color }));
+  expect(light.bg !== light.fg, `light callout unreadable ${JSON.stringify(light)}`);
+  await shot('common-mistake-light', { fullPage: true });
+  await page.locator('button[aria-label="Toggle theme"]').click();
+  await go(`/bank/${noMistakeQ.id}`);
+  await answerNumeric(noMistakeQ.answer);
+  await page.waitForSelector('.feedback');
+  expect(await page.locator('.mistake').count() === 0, `#${noMistakeQ.id} shows a callout without commonMistake`);
+});
+
 await step(`open question in bank (#${openQ.id}): model answer + keyPoints`, async () => {
   await go(`/bank/${openQ.id}`);
   await page.locator('button', { hasText: 'Reveal model answer' }).click();

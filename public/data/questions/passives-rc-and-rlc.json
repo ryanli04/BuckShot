@@ -12,6 +12,7 @@
     "units": "Hz",
     "explanation": "fc = 1/(2πRC) = 1/(2π × 1.6k × 100n) ≈ 995 Hz, about 1 kHz.",
     "source": "user-pdf",
+    "commonMistake": "Leaving out the 2π: 1/(RC) = 6,250 is the corner in rad/s, not Hz.",
     "sourceId": "pass-001"
   },
   {
@@ -252,6 +253,7 @@
     "units": "V",
     "explanation": "τ = RC = 10 ms. v(τ) = 5(1 − e⁻¹) ≈ 3.16 V.",
     "source": "original",
+    "commonMistake": "Answering 5 V, the final value. At t = τ the capacitor has reached only 63% of the step: 5(1 − e⁻¹) ≈ 3.16 V.",
     "sourceId": "pass-016"
   },
   {
@@ -582,6 +584,60 @@
     "answerIndex": 2,
     "explanation": "X5R/X7R dielectrics (barium titanate) lose permittivity as the electric field rises, and small packages with thin layers see the highest field. Near rated voltage a 0603 can keep only 20–40% of its nominal value. Read the manufacturer's DC-bias curve, and use a bigger package or a higher voltage rating when capacitance matters, as it does for buck output ripple, loop stability and LDO stability. C0G/NP0 parts don't have this effect but only come in small values.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Taking the 10 µF marking at face value. Class II ceramics lose most of their capacitance near rated voltage, especially in small packages.",
     "sourceId": "pass-031"
+  },
+  {
+    "id": 450,
+    "topic": "passives-rc-and-rlc",
+    "subtopic": "Capacitance derating",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A buck's output filter is L = 2.2 µH with four 22 µF, 10 V, X5R 0805 MLCCs on a 5 V rail. At 5 V DC bias each capacitor keeps 45% of its nominal value, and at 85 °C X5R loses a further 15% of what remains. What is the LC corner frequency at 85 °C, in kHz?",
+    "answer": 18.494889,
+    "tolerance": 0.03,
+    "units": "kHz",
+    "explanation": "The derating factors multiply: C_eff = 88 µF × 0.45 × 0.85 ≈ 33.7 µF. f = 1/(2π√(LC)) = 1/(2π√(2.2 µH × 33.7 µF)) ≈ 18.5 kHz, versus 11.4 kHz on paper. The corner moves up by √(88/33.7) ≈ 1.6×, which shifts the loop's double pole, cuts phase margin and raises ripple and transient dips. Read the manufacturer's DC-bias curve for the exact part, and add tolerance (often ±10–20%) and aging for a worst case.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Applying only the DC-bias loss (≈17 kHz) or using the 88 µF printed value (11.4 kHz). Bias, temperature and tolerance stack, so multiply all of them.",
+    "sourceId": "pass-032"
+  },
+  {
+    "id": 451,
+    "topic": "passives-rc-and-rlc",
+    "subtopic": "MLCC audible noise",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A laptop board whines audibly, but only when the system is idle and its buck converter drops into burst (PFM) mode. The sound comes from the area around the output capacitors. What is the most likely mechanism?",
+    "choices": [
+      "The inductor saturates at light load and its current spikes",
+      "The output capacitors are failing and arcing internally",
+      "The switching frequency itself has dropped below 20 kHz in normal PWM operation",
+      "Burst packets repeat at an audio-band rate, and the Class II ceramic capacitors (piezoelectric dielectric) flex the PCB with that voltage ripple, turning the board into a speaker"
+    ],
+    "answerIndex": 3,
+    "explanation": "Barium-titanate dielectrics change dimension with voltage. Each burst puts a ripple on the rail at the burst repetition rate, often 1–10 kHz, so the capacitors (and sometimes the inductor) vibrate the board. Fixes: force PWM or use a regulator whose burst rate stays above 20 kHz, use smaller cases or soft-termination/low-acoustic MLCC series, place capacitors symmetrically on both sides of the board so the forces cancel, or use C0G or polymer parts where values allow.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Ruling out audible noise because the regulator switches at hundreds of kHz. In burst mode it's the packet repetition rate, not the switching frequency, that lands in the audio band.",
+    "sourceId": "pass-033"
+  },
+  {
+    "id": 452,
+    "topic": "passives-rc-and-rlc",
+    "subtopic": "Resistor technologies",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "You need a 5 mΩ current-sense resistor in a 20 A motor-drive path that also sees 100 A pulses during stall. Which resistor type fits best?",
+    "choices": [
+      "A metal-strip (metal-element) shunt: very low TCR alloy, high pulse rating and low inductance",
+      "A standard thick-film chip resistor, since it's the cheapest part available in milliohm values",
+      "A wirewound resistor, for its high power rating",
+      "A thin-film precision resistor, for its tight tolerance"
+    ],
+    "answerIndex": 0,
+    "explanation": "Metal-strip shunts are a solid alloy element (manganin-type, around 50 ppm/°C or better) with a large thermal mass, so they ride through pulses and stay accurate as they heat. Thick film at milliohm values has high TCR (hundreds of ppm/°C) and weak pulse handling. Thin film is precise but small and low-power, and isn't made at 5 mΩ. Wirewound parts are inductive, which corrupts fast current waveforms. Use four-terminal (Kelvin) pads either way.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Picking a thick-film chip because it's offered in milliohm values. Its TCR at low resistance is hundreds of ppm/°C and its pulse rating is poor, so the reading drifts as the part heats.",
+    "sourceId": "pass-034"
   }
 ]

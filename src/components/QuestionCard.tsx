@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { imageUrl, useBank } from '../lib/bank';
 import { checkNumeric, expectedNumeric, toleranceLabel } from '../lib/grading';
 import type { Question } from '../lib/types';
+import { CommonMistake } from './CommonMistake';
 import { Rich } from './Rich';
 import { Lightbox, Zoomable } from './Zoomable';
 
@@ -244,6 +245,7 @@ export function QuestionCard({ q, onAnswered, onNext, nextLabel = 'Next', showMe
           {q.type !== 'open' && keyPoints.length > 0 && (
             <ul className="keypoints">{keyPoints.map((k, i) => <li key={i}><Rich text={k} /></li>)}</ul>
           )}
+          <CommonMistake text={q.commonMistake} />
           <SourceNote source={q.source} />
           <button ref={nextRef} className="btn btn-primary btn-next" onClick={onNext}>{nextLabel} →</button>
         </section>

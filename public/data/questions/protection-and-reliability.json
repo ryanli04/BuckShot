@@ -162,6 +162,7 @@
     "answerIndex": 0,
     "explanation": "AC crosses zero every half-cycle, which quenches the arc; DC doesn't, so DC voltage ratings are much lower. Check the DC rating, inductive load derating, and electrical life.",
     "source": "user-pdf",
+    "commonMistake": "Assuming the 250 VAC rating covers 48 VDC because 48 is smaller. DC ratings are much lower because a DC arc has no zero crossing to put it out.",
     "sourceId": "prot-009"
   },
   {
@@ -282,6 +283,7 @@
     "units": "h",
     "explanation": "MTBF = total operating hours / failures = 1,000,000/4 = 250,000 h. MTBF doesn't mean a single unit lasts that long; it's a population failure rate (λ = 4 × 10⁻⁶/h).",
     "source": "user-pdf",
+    "commonMistake": "Dividing one unit's hours by the failures (2,000 / 4 = 500 h). MTBF uses total fleet hours: 500 × 2,000 / 4.",
     "sourceId": "prot-016"
   },
   {
@@ -461,5 +463,59 @@
     "explanation": "CTR = I_C/I_F, so the transistor can sink at least 0.5 × 5 mA = 2.5 mA. To reach 0.4 V the pull-up current must stay below that: Rc ≥ (3.3 − 0.4)/2.5 mA ≈ 1.16 kΩ. Use the minimum CTR over temperature and life, since the LED dims with age. A larger Rc slows the rising edge; optocouplers are microseconds-slow, and capacitive or magnetic digital isolators are much faster. Galvanic isolation breaks ground loops and keeps HV domains, like a traction pack, away from low-voltage logic.",
     "source": "Inspired by montychoy.com hardware internship list",
     "sourceId": "prot-025"
+  },
+  {
+    "id": 475,
+    "topic": "protection-and-reliability",
+    "subtopic": "eFuse vs PTC vs fuse",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A hot-pluggable accessory port supplies 5 V at up to 1.5 A. It must survive repeated shorts, limit inrush when a device with 100 µF of input capacitance is plugged in, and recover automatically. Which device fits best?",
+    "choices": [
+      "A one-time fast-blow fuse sized at 2 A",
+      "A resettable PTC, because it resets after a fault",
+      "A series Schottky diode",
+      "An eFuse: an integrated FET with an accurate current limit, adjustable soft-start (dV/dt) and fast trip, with auto-retry or latch-off"
+    ],
+    "answerIndex": 3,
+    "explanation": "A fuse is cheap and simple but one-time. A PTC heats into a high-resistance state in milliseconds to seconds depending on the overload, doesn't control inrush, and its resistance stays higher after each trip. An eFuse limits current within microseconds, ramps the output to control inrush, and often adds overvoltage, reverse current and thermal protection with a fault flag. Many designs still keep a fuse upstream as a last resort against a failed short.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Choosing a PTC because it 'resets'. It's slow to trip, doesn't limit inrush, and its resistance stays higher after each trip.",
+    "sourceId": "prot-026"
+  },
+  {
+    "id": 476,
+    "topic": "protection-and-reliability",
+    "subtopic": "Hot-plug overshoot",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows a 12 V bench supply being plugged into a board through a cable with about 1 µH of loop inductance. The board's input has only 10 µF of ceramic capacitance (almost no ESR). Treating it as an undamped LC charged from a 12 V step, what peak voltage can the input reach, in V?",
+    "image": "hotplug-cable-lc.svg",
+    "answer": 24,
+    "tolerance": 0.03,
+    "units": "V",
+    "explanation": "A step into an undamped series LC overshoots to twice the step: the inductor's current keeps flowing after the capacitor reaches 12 V. The ring frequency is 1/(2π√(LC)) ≈ 50 kHz, and peak current is 12/√(L/C) ≈ 38 A. A 16 V-rated part on a '12 V' input can fail at plug-in. Fixes: an electrolytic or polymer bulk capacitor whose ESR damps the tank, a TVS, or an eFuse or hot-swap controller that ramps the input slowly. Measure it with a scope triggered on the plug-in edge.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Expecting the input to stop at 12 V. With almost no damping, the cable inductance carries the voltage close to twice the step.",
+    "sourceId": "prot-027"
+  },
+  {
+    "id": 477,
+    "topic": "protection-and-reliability",
+    "subtopic": "Vehicle input protection",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A 12 V automotive module's input must survive reverse battery, load dump, cold crank and jump start. Which input design is standard?",
+    "choices": [
+      "An optocoupler in series with the supply",
+      "A fuse alone, because the battery voltage is always near 12 V",
+      "A 16 V-rated LDO with a 15 V Zener across its input",
+      "Reverse-polarity protection (a diode or an ideal-diode FET controller), a TVS sized for the vehicle's load-dump pulse, an input filter, and a wide-input regulator rated well above 40 V that keeps working down to the cold-crank minimum"
+    ],
+    "answerIndex": 3,
+    "explanation": "Reverse battery applies −12 V or more; jump starts apply 24 V for minutes; load dump (the alternator losing its load) can reach tens of volts for hundreds of ms, roughly 35–40 V where the alternator clamps it centrally, much more if not; cold crank sags the rail to 3–6 V. Standards such as ISO 7637-2, ISO 16750-2 and OEM specs define the pulses. Surge stoppers or a pre-boost cover the extremes when the downstream rails can't ride through.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Rating the input for about 14 V because the battery is 12 V. Jump start (24 V), load dump and cold crank (3–6 V) all reach far outside that.",
+    "sourceId": "prot-028"
   }
 ]

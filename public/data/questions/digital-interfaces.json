@@ -115,6 +115,7 @@
     "units": "bytes/s",
     "explanation": "Each byte costs 10 bit times (1 start, 8 data, 1 stop), so 115200 / 10 = 11520 bytes/s. The start bit's falling edge is what lets the receiver resynchronize each byte without a clock line.",
     "source": "original",
+    "commonMistake": "Dividing by 8 bits per byte (14,400 bytes/s). Each 8N1 frame also has a start and a stop bit, so it's 10 bits per byte.",
     "sourceId": "dig-007"
   },
   {
@@ -239,6 +240,7 @@
     "answerIndex": 1,
     "explanation": "Check VOH(min) against VIH(min) and VOL(max) against VIL(max) for noise margins. The reverse direction (5 V into 3.3 V) risks overstressing the input unless it's 5 V-tolerant.",
     "source": "original",
+    "commonMistake": "Assuming 3.3 V counts as high because it's well over half of 5 V. A CMOS input needs 0.7 × 5 = 3.5 V, so 3.3 V sits in the undefined band.",
     "sourceId": "dig-014"
   },
   {
@@ -297,6 +299,7 @@
     "units": "",
     "explanation": "After the low start bit, the data bits in time order are 1,0,1,1,0,0,1,0. LSB first, that's b0 = 1, b2 = 1, b3 = 1, b6 = 1, so 1 + 4 + 8 + 64 = 77 = 0x4D (ASCII 'M').",
     "source": "original",
+    "commonMistake": "Reading the bits MSB first, which gives 178. UART sends the least-significant bit first.",
     "sourceId": "dig-017"
   },
   {
@@ -349,6 +352,7 @@
     "units": "GB/s",
     "explanation": "DDR4-3200 transfers 3200 MT/s. A 64-bit bus moves 8 bytes per transfer, so peak = 3200e6 × 8 = 25.6 GB/s. The 3200 is transfers per second; the clock is 1600 MHz because data moves on both edges.",
     "source": "original",
+    "commonMistake": "Doubling again for 'double data rate' (51.2 GB/s). DDR4-3200 already means 3,200 MT/s, with both clock edges counted.",
     "sourceId": "dig-020"
   },
   {
@@ -447,5 +451,59 @@
     "explanation": "Timing error accumulates across the frame. The last sample (the stop bit, about 9.5 bit-times after the start edge) still has to land inside its bit, which limits the total mismatch between the two ends to roughly ±4–5%, about ±2% each. Internal RC oscillators at ±1–3% are risky; crystals or calibrated oscillators are safe.",
     "source": "Inspired by montychoy.com hardware internship list",
     "sourceId": "dig-026"
+  },
+  {
+    "id": 472,
+    "topic": "digital-interfaces",
+    "subtopic": "Reset supervisor",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "An MCU's reset pin uses only an RC (10 kΩ to VDD, 1 µF to ground). Some boards lock up after a brief brownout or when the supply ramps slowly. What does a voltage supervisor IC add?",
+    "choices": [
+      "It holds reset asserted until VDD is above a precise threshold for a fixed delay, and asserts it whenever VDD dips below that threshold, regardless of ramp rate",
+      "It speeds up the supply's ramp rate",
+      "It filters noise off the supply rail",
+      "Nothing; an RC reset is equivalent to a supervisor"
+    ],
+    "answerIndex": 0,
+    "explanation": "The RC only delays reset relative to the ramp: with a slow ramp the delay expires while VDD is still too low, and on a short dip the capacitor stays charged, so reset never asserts while the MCU runs below its minimum voltage and corrupts its state. A supervisor has a comparator with a reference and hysteresis, plus a fixed timeout. Power-good outputs from regulators serve the same purpose, and many MCUs include brownout detection that must be enabled and set to the right level.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Assuming the RC re-asserts reset on any supply dip. On a brief dip the capacitor stays charged, so reset never goes low while VDD is below the MCU's minimum.",
+    "sourceId": "dig-027"
+  },
+  {
+    "id": 473,
+    "topic": "digital-interfaces",
+    "subtopic": "Debouncing",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows a push-button input in its released state: R1 = 10 kΩ pulls node A up to 3.3 V, the button shorts A to ground when pressed, and R2 = 100 kΩ runs from A to the capacitor C = 100 nF, which feeds a Schmitt-trigger inverter with an upper threshold V_T+ = 2.0 V. After a long press, the button is released with C at 0 V. How long until the Schmitt input crosses V_T+, in ms?",
+    "image": "debounce-rc-schmitt.svg",
+    "answer": 10.24714,
+    "tolerance": 0.03,
+    "units": "ms",
+    "explanation": "On release C charges through R1 and R2 in series: τ = 110 kΩ × 100 nF = 11 ms. t = −τ·ln(1 − 2.0/3.3) ≈ 11 ms × 0.93 ≈ 10.2 ms, longer than typical contact bounce (1–5 ms). On press, C discharges through R2 alone, since the button shorts A. The Schmitt trigger's hysteresis stops a slow edge from making multiple transitions. At a connector, add ESD protection and a series resistor; firmware debouncing works too, but needs a clean input that doesn't float.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Using R2 alone for the release time constant (≈9.3 ms). On release C charges through R1 and R2 in series; R2 alone applies only when the button is pressed.",
+    "sourceId": "dig-028"
+  },
+  {
+    "id": 474,
+    "topic": "digital-interfaces",
+    "subtopic": "Line coding",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "Why do serial links such as PCIe Gen 1–2 and USB 3.0 encode each 8-bit byte as a 10-bit symbol (8b/10b)?",
+    "choices": [
+      "To raise the data rate by 25%",
+      "To guarantee frequent transitions for the receiver's clock recovery and keep the line DC-balanced so it can be AC-coupled, at a 20% overhead",
+      "To add forward error correction that fixes any single-bit error",
+      "To encrypt the data on the link"
+    ],
+    "answerIndex": 1,
+    "explanation": "There's no separate clock, so the receiver's CDR locks to data edges; 8b/10b limits runs to 5 identical bits. Each symbol has a running disparity of ones minus zeros held near zero, so there's no DC content to droop across the AC-coupling capacitors (baseline wander). Spare codes provide control characters for alignment. The 20% overhead is why PCIe Gen 3 moved to 128b/130b with scrambling.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Thinking the extra bits are error correction. 8b/10b detects some invalid symbols, but its job is transition density and DC balance.",
+    "sourceId": "dig-029"
   }
 ]

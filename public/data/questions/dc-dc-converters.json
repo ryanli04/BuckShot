@@ -182,6 +182,7 @@
     "units": "W",
     "explanation": "Diode: Vf·I·(1 − D) = 0.45 × 6 × 0.8 = 2.16 W. FET: I²·R·(1 − D) = 36 × 0.008 × 0.8 ≈ 0.23 W. Saving ≈ 1.93 W, which is about a third of the 6 W output, and why low-voltage bucks are almost always synchronous.",
     "source": "original",
+    "commonMistake": "Multiplying by D = 0.2 instead of 1 − D = 0.8. The diode or low-side FET conducts during the off-time.",
     "sourceId": "dcdc-011"
   },
   {
@@ -197,6 +198,7 @@
     "units": "A",
     "explanation": "The inductor current's valley is I_load − ΔI/2. It reaches zero when I_load = ΔI/2 = 0.4 A, and the diode then blocks any reverse current, so the current sits at zero for part of each cycle.",
     "source": "original",
+    "commonMistake": "Answering 0.8 A, the full ripple. DCM starts when the valley touches zero, which is when the load equals half the peak-to-peak ripple.",
     "sourceId": "dcdc-012"
   },
   {
@@ -340,6 +342,7 @@
     "units": "%",
     "explanation": "Vout = Vin/(1 − D), so D = 1 − Vin/Vout = 1 − 5/12 ≈ 58.3%.",
     "source": "original",
+    "commonMistake": "Using the buck relation and answering Vin/Vout ≈ 42%. For a boost Vout/Vin = 1/(1 − D), so D = 1 − 5/12 ≈ 58%.",
     "sourceId": "dcdc-020"
   },
   {
@@ -355,6 +358,7 @@
     "units": "A",
     "explanation": "Pin = 12 W/0.9 = 13.33 W, so Iin = 13.33/5 = 2.67 A. Boost input current is larger than output current, so size the inductor and switch for it.",
     "source": "original",
+    "commonMistake": "Multiplying by the efficiency (2.16 A) instead of dividing. Input power must exceed output power: Pin = 12 W / 0.9.",
     "sourceId": "dcdc-021"
   },
   {
@@ -389,6 +393,7 @@
     "units": "V",
     "explanation": "Vout = −Vin·D/(1 − D) = −12 × 0.4/0.6 = −8 V. The output is inverted with respect to ground.",
     "source": "original",
+    "commonMistake": "Dropping the minus sign, or using the buck relation D·Vin = 4.8 V. An inverting buck-boost gives Vout = −Vin·D/(1 − D).",
     "sourceId": "dcdc-023"
   },
   {
@@ -404,6 +409,7 @@
     "units": "V",
     "explanation": "Vout = Vin·(Ns/Np)·D/(1 − D) = 48 × 0.25 × 0.667 = 8 V (ignoring diode drop).",
     "source": "original",
+    "commonMistake": "Using only the turns ratio (48/4 = 12 V). A flyback also has the buck-boost factor D/(1 − D), here 0.667.",
     "sourceId": "dcdc-024"
   },
   {
@@ -419,6 +425,7 @@
     "units": "V",
     "explanation": "The secondary voltage reflects to the primary: V_reflected = (Np/Ns)·Vout = 32 V. Vds = Vin + Vreflected = 80 V, plus a leakage-inductance spike on top, which is why flybacks need a snubber/clamp.",
     "source": "original",
+    "commonMistake": "Answering 48 V. While the switch is off, the output is reflected to the primary by the turns ratio, so the drain sees Vin + 4 × 8 V.",
     "sourceId": "dcdc-025"
   },
   {
@@ -468,6 +475,7 @@
     "units": "mV",
     "explanation": "ΔV = ΔI/(8·C·fsw) = 1/(8 × 22 µF × 500 kHz) ≈ 11.4 mV. Remember ceramic DC-bias derating can halve the effective C.",
     "source": "original",
+    "commonMistake": "Leaving out the factor of 8 (ΔI/(f·C) ≈ 91 mV). Only the triangle's charge above its average, ΔI·T/8, moves the capacitor voltage.",
     "sourceId": "dcdc-028"
   },
   {
@@ -483,6 +491,7 @@
     "units": "mW",
     "explanation": "P ≈ I²·R·D = 25 × 0.02 × 0.3 = 150 mW (ignoring ripple, which adds ΔI²/12). The low-side FET conducts for 1 − D, giving 350 mW if it's identical.",
     "source": "web",
+    "commonMistake": "Forgetting the duty cycle (500 mW). The high-side FET conducts only during the on-time, 30% of each period.",
     "sourceId": "dcdc-029"
   },
   {
@@ -1114,6 +1123,7 @@
     "answerIndex": 3,
     "explanation": "When the switch is off, the diode connects the inductor's top node to −|Vout| while the switch's other terminal is at Vin, so the switch blocks Vin + |Vout|. The diode sees the same stress when the switch is on.",
     "source": "original",
+    "commonMistake": "Answering Vin alone. While the switch is off, the diode ties the inductor to the negative output, so the switch sees Vin + |Vout|.",
     "sourceId": "dcdc-056"
   },
   {
@@ -1255,6 +1265,60 @@
     "units": "V",
     "explanation": "While the clock is low, C1 charges through D1 to 5 − 0.4 = 4.6 V. When the clock goes high, its bottom plate rises by 5 V, so node X reaches 9.6 V and D2 passes that to Cout: 9.6 − 0.4 = 9.2 V. Under load the output droops by roughly I/(f·C1). Charge pumps need no inductor, so they're used for small currents: gate drive above the rail, negative bias rails and LCD supplies.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Ignoring the diode drops (10 V) or counting only one (9.6 V). D1 and D2 each cost 0.4 V.",
     "sourceId": "dcdc-064"
+  },
+  {
+    "id": 458,
+    "topic": "dc-dc-converters",
+    "subtopic": "LED driving",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Why are power LEDs driven with a regulated current rather than a fixed voltage, and how does PWM dimming differ from analog dimming?",
+    "choices": [
+      "LEDs need current drive only when wired in parallel; analog dimming flickers more than PWM",
+      "LEDs are current-driven because they have no forward voltage; PWM and analog dimming are equivalent",
+      "The LED's I-V curve is steep and its forward voltage falls as it heats, so a fixed voltage lets current run away; PWM switches full current on and off (constant colour, but flicker and EMI to manage), while analog dimming lowers the current (no flicker, but colour shifts and poor accuracy at low levels)",
+      "A fixed voltage would work, but current drivers are cheaper; PWM dimming changes the LED's colour"
+    ],
+    "answerIndex": 2,
+    "explanation": "Forward voltage varies between parts and drops about 2 mV/°C, and a small change in voltage is a large change in current, which heats the LED further. A constant-current buck (or boost for long strings) senses current with a small shunt in series with the LED. Run PWM dimming fast enough to avoid visible flicker and camera banding (hundreds of Hz to kHz or more). Parallel strings need their own current regulation, or one string hogs the current.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Setting LED current from the datasheet's typical Vf with a fixed voltage. Vf varies part to part and falls as the LED warms, so the current isn't controlled.",
+    "sourceId": "dcdc-065"
+  },
+  {
+    "id": 459,
+    "topic": "dc-dc-converters",
+    "subtopic": "Boost RHP zero",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "A boost converter steps 5 V up to 12 V at 1 A (a 12 Ω load) in CCM with L = 4.7 µH. Its control-to-output response has a right-half-plane zero at f = (1 − D)²·R/(2π·L). Where is that zero, in kHz?",
+    "answer": 70.547404,
+    "tolerance": 0.03,
+    "units": "kHz",
+    "explanation": "D = 1 − 5/12 ≈ 0.583, so (1 − D)² ≈ 0.174 and f = 0.174 × 12/(2π × 4.7 µH) ≈ 70.5 kHz. Turning the switch on to deliver more energy first cuts off the diode current, so the output dips before it rises. That's an RHP zero: rising gain like a zero but phase lag like a pole. Compensation can't cancel it, so crossover is kept at about 1/5 to 1/10 of the worst-case value, which is at maximum load and minimum Vin. Type II compensation is usual for current-mode boosts; voltage-mode needs Type III for the LC double pole.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Treating it like an ordinary zero that adds phase lead and can be used or cancelled. It adds phase lag, so the only fix is keeping crossover well below it.",
+    "sourceId": "dcdc-066"
+  },
+  {
+    "id": 460,
+    "topic": "dc-dc-converters",
+    "subtopic": "Negative rail",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "A sensor board has only a 5 V input and needs a −5 V rail at 10 mA for an op-amp's negative supply. What is usually the simplest good option?",
+    "choices": [
+      "A buck converter with its catch diode reversed",
+      "A standard positive LDO with its input and output pins swapped",
+      "An inverting charge-pump IC (a few capacitors, no inductor), optionally followed by a small negative LDO for low noise",
+      "A resistor divider from 5 V to ground with a Zener at the midpoint"
+    ],
+    "answerIndex": 2,
+    "explanation": "A charge pump flips a capacitor's charge to make about −Vin, and is ideal at tens of mA. For higher currents use an inverting buck-boost (Vout = −Vin·D/(1 − D)) or a Ćuk, SEPIC-derived or flyback design. A 'virtual ground' splitter (an op-amp or rail-splitter IC holding 2.5 V) gives ±2.5 V around a new reference, and a programmable offset stage can shift a signal instead of needing a negative rail. Sequencing and startup matter: some op-amps and ADCs dislike one rail arriving long before the other.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Making ±2.5 V around a 2.5 V virtual ground and calling it a negative rail. That only works if every circuit on the board, including the ADC and MCU, uses mid-rail as its reference.",
+    "sourceId": "dcdc-067"
   }
 ]

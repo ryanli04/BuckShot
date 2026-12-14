@@ -84,6 +84,7 @@
     "units": "V",
     "explanation": "Av = −Rf/Rin = −10, so Vout = −3 V. The inverting node is a virtual ground, so input current = 0.3/2k = 150 µA, all through Rf.",
     "source": "user-pdf",
+    "commonMistake": "Dropping the sign and answering +3 V. The inverting amplifier's gain is −Rf/Rin.",
     "sourceId": "opamp-005"
   },
   {
@@ -99,6 +100,7 @@
     "units": "V/V",
     "explanation": "Av = 1 + Rf/Rin = 1 + 10 = 11.",
     "source": "user-pdf",
+    "commonMistake": "Using Rf/Rin = 10, the inverting-gain magnitude. A non-inverting stage's gain is 1 + Rf/Rin = 11.",
     "sourceId": "opamp-006"
   },
   {
@@ -137,6 +139,7 @@
     "answerIndex": 2,
     "explanation": "The ideal output would be 20 V, but the output can't exceed the rails, and most op-amps stop 0.1–1.5 V short unless rail-to-rail. The output clips at its maximum swing.",
     "source": "user-pdf",
+    "commonMistake": "Answering 20 V. The output can't go past its supply rails, so it saturates just below +12 V.",
     "sourceId": "opamp-008"
   },
   {
@@ -204,6 +207,7 @@
     "units": "V/µs",
     "explanation": "The steepest slope of V·sin(ωt) is ωV = 2π × 250 kHz × 5 V ≈ 7.85 V/µs. A slower part turns the sine into a triangle.",
     "source": "original",
+    "commonMistake": "Using the peak-to-peak swing (10 V) or dropping the 2π. A sine's maximum slope is 2π·f·V_peak.",
     "sourceId": "opamp-012"
   },
   {
@@ -539,6 +543,7 @@
     "units": "V/ms",
     "explanation": "dvout/dt = −vin/(RC) = −1/(100 µs) = −10 V/ms. The output ramps down until it saturates. Real integrators add a large resistor across C to limit DC gain and drift.",
     "source": "original",
+    "commonMistake": "Dropping the sign. A positive input drives an inverting integrator's output down at −Vin/(RC).",
     "sourceId": "opamp-028"
   },
   {
@@ -573,6 +578,7 @@
     "units": "V/V",
     "explanation": "The inverting input is a virtual ground, so the amplifier's input impedance is just Rin, and the source resistance adds in series with it: G = −Rf/(Rs + Rin) = −100k/11k ≈ −9.09 instead of −10. A non-inverting stage (or a buffer in front) has very high input impedance, which is one reason it's preferred for high-impedance sources.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Answering −10 from Rf/Rin alone. The inverting stage's input impedance is only Rin, so the source's 1 kΩ adds to it.",
     "sourceId": "opamp-030"
   },
   {
@@ -603,5 +609,71 @@
     "explanation": "This is a transimpedance amplifier. The inverting input is a virtual ground, so all the photocurrent flows through Rf: |Vout| = I·Rf = 2 µA × 500 kΩ = 1 V (the sign depends on the diode's orientation). Holding the diode at 0 V keeps the response linear and fast, because its junction capacitance never has to charge. In practice a small capacitor across Rf keeps the stage stable.",
     "source": "Inspired by montychoy.com hardware internship list",
     "sourceId": "opamp-032"
+  },
+  {
+    "id": 453,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Johnson noise",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "What is the RMS thermal (Johnson) noise voltage of a 100 kΩ resistor at 300 K over a 10 kHz bandwidth, in µV?",
+    "answer": 4.070355,
+    "tolerance": 0.03,
+    "units": "µV",
+    "explanation": "v_n = √(4kTRB) = √(4 × 1.38×10⁻²³ × 300 × 10⁵ × 10⁴) ≈ 4.07 µV. The density is √(4kTR) ≈ 40.7 nV/√Hz (a handy anchor: 1 kΩ ≈ 4 nV/√Hz, scaling with √R). The same physics sets kT/C noise on a sampling capacitor, √(kT/C), about 64 µV RMS for 1 pF, independent of the switch resistance. Lower R, lower bandwidth or a bigger sampling capacitor reduce it.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Multiplying the 40.7 nV/√Hz density by the 10 kHz bandwidth instead of its square root, which gives 0.41 mV. Noise voltage grows with √bandwidth.",
+    "sourceId": "opamp-033"
+  },
+  {
+    "id": 454,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Noise budget",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A sensor with 10 kΩ source resistance drives an op-amp's non-inverting input. The op-amp has 10 nV/√Hz voltage noise and 1 pA/√Hz current noise; the source resistor's thermal noise is 12.9 nV/√Hz at room temperature. Ignoring the gain-setting resistors, what is the total input-referred noise density, in nV/√Hz?",
+    "answer": 19.121634,
+    "tolerance": 0.03,
+    "units": "nV/√Hz",
+    "explanation": "Convert every source to a voltage at the input: e_n = 10 nV/√Hz, i_n·R_s = 1 pA × 10 kΩ = 10 nV/√Hz, and the resistor's 12.9 nV/√Hz. Uncorrelated sources add in root-sum-square: √(10² + 10² + 12.9²) ≈ 19.1 nV/√Hz. Here the source resistor dominates, so a quieter op-amp barely helps. With a 1 MΩ source the current noise term (1 µV/√Hz) would swamp everything, which is why high-impedance sensors use FET-input op-amps.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Adding the three densities directly (≈32.9 nV/√Hz). Uncorrelated noise adds as root-sum-square, so the largest term dominates.",
+    "sourceId": "opamp-034"
+  },
+  {
+    "id": 455,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Op-amp current sink",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows an electronic-load current sink: the op-amp's + input is held at V_set = 0.50 V, its output drives MOSFET Q1's gate through R_G = 100 Ω, Q1's source goes to ground through R_S = 0.25 Ω, and the − input senses the top of R_S. The load connects from 12 V to Q1's drain. What current flows through the load, in A?",
+    "image": "opamp-current-sink.svg",
+    "answer": 2,
+    "tolerance": 0.03,
+    "units": "A",
+    "explanation": "Negative feedback drives the gate until the − input equals the + input, so 0.50 V sits across R_S: I = 0.50 / 0.25 = 2 A, whatever the load or the FET's threshold, as long as the op-amp has enough output swing and the FET stays out of its linear region. The FET dissipates (V_drain − 0.5 V) × 2 A, so size it for linear operation (check the SOA curve, not just RDS(on)). R_G and often a small capacitor from output to − input keep the loop stable against the gate capacitance.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Working the MOSFET's VGS or threshold into the answer. The loop forces V_set across R_S, so the gate voltage adjusts itself and doesn't appear in the current.",
+    "sourceId": "opamp-035"
+  },
+  {
+    "id": 456,
+    "topic": "op-amps-and-analog",
+    "subtopic": "Capacitive load",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The figure shows the original circuit, before any fix: a unity-gain op-amp buffer drives 2 m of coax into an ADC input, about 200 pF in total, straight from its output. The output rings on every step and sometimes oscillates. What's the cause and the usual fix?",
+    "image": "opamp-buffer-cap-load.svg",
+    "choices": [
+      "Supply ripple is coupling in; add bulk capacitance at the op-amp's supply pin",
+      "The load capacitance and the op-amp's output resistance add a pole inside the feedback loop and erode phase margin; add a small isolation resistor (tens of Ω) between the output and the cable",
+      "The op-amp's slew rate is too low; use a faster op-amp",
+      "The gain is too low; raise the buffer's gain to 10"
+    ],
+    "answerIndex": 1,
+    "explanation": "The op-amp's open-loop output resistance (tens of Ω) and 200 pF form a pole, adding phase lag near the crossover frequency. A unity-gain buffer has the highest crossover, so it suffers most. A series R_iso of 20–100 Ω outside the loop isolates the capacitance; for DC accuracy, take feedback from the load side of R_iso with a small capacitor from the output to the − input. Some op-amps are specified as unity-gain stable with large capacitive loads, so check the datasheet's C_load plot.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Swapping in a faster op-amp. More bandwidth moves crossover closer to the pole the capacitance adds, so the ringing usually gets worse.",
+    "sourceId": "opamp-036"
   }
 ]

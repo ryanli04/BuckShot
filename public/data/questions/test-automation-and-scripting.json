@@ -140,6 +140,7 @@
     "answerIndex": 2,
     "explanation": "Lua tables used as arrays start at index 1, so t[1] is 10 and t[0] is nil. This is a common source of off-by-one bugs when porting test scripts from Python.",
     "source": "original",
+    "commonMistake": "Answering 20 out of Python habit. Lua tables are 1-indexed, so t[1] is the first element.",
     "sourceId": "auto-008"
   },
   {

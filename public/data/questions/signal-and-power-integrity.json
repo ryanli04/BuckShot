@@ -43,6 +43,7 @@
     "units": "V",
     "explanation": "At an open, Γ = +1, so the incident 2.64 V doubles to 5.28 V, a 60% overshoot on a 3.3 V signal that then rings down. A 45 Ω series resistor at the driver would launch 1.65 V and give exactly 3.3 V at the receiver.",
     "source": "original",
+    "commonMistake": "Answering 2.64 V, the launched wave. An open end reflects with Γ = +1, so the receiver sees incident plus reflected: 5.28 V.",
     "sourceId": "sipi-003"
   },
   {
@@ -85,6 +86,7 @@
     "units": "Ω",
     "explanation": "Series termination makes Rdriver + Rs = Z0, so Rs = 38 Ω (use 39 Ω). The wave launches at half amplitude, doubles at the open receiver, and the reflection is absorbed back at the matched source.",
     "source": "original",
+    "commonMistake": "Picking 50 Ω. The driver's own 12 Ω is already in series, so you only add the difference.",
     "sourceId": "sipi-006"
   },
   {
@@ -331,6 +333,7 @@
     "units": "s",
     "explanation": "With zero errors, the bits needed for 95% confidence are about −ln(0.05)/BER ≈ 3/BER = 3e12 bits. At 10 Gb/s that takes 3e12 / 1e10 = 300 s. This is why BER targets are often checked by extrapolating a bathtub curve instead of running for hours.",
     "source": "original",
+    "commonMistake": "Running only 1/(BER × bit rate) = 100 s. With zero errors, 95% confidence needs about 3/BER bits (ln 20 ≈ 3).",
     "sourceId": "sipi-020"
   },
   {
@@ -346,6 +349,7 @@
     "units": "ps",
     "explanation": "TJ(BER) = DJ + 2·Q(BER)·RJ = 10 + 2 × 7.03 × 1 ≈ 24.1 ps. RJ is Gaussian and unbounded, so its contribution grows with how low a BER you specify. DJ is bounded and adds directly.",
     "source": "original",
+    "commonMistake": "Using Q·RJ instead of 2Q·RJ (≈17 ps), or adding DJ and RJ in root-sum-square. Dual-Dirac adds DJ to 2Q × RJ because random jitter widens both edges.",
     "sourceId": "sipi-021"
   },
   {
@@ -432,6 +436,7 @@
     "units": "× (ratio)",
     "explanation": "|S21| = 10^(−6/20) ≈ 0.50, so about half the voltage amplitude (a quarter of the power) arrives. This is insertion loss, and receiver equalization has to make up for it.",
     "source": "original",
+    "commonMistake": "Treating −6 dB as a power ratio (0.25). For voltage it's 10^(−6/20) ≈ 0.5.",
     "sourceId": "sipi-026"
   },
   {
@@ -465,6 +470,7 @@
     "units": "V",
     "explanation": "The Fourier series of a ±A square wave is (4A/π)·Σ sin(nωt)/n over odd n. The fundamental is 4/π ≈ 1.27 V, the 3rd is 1.27/3 ≈ 0.42 V and the 5th 0.25 V, falling at −20 dB/decade. Real edges add a second corner near f ≈ 0.35/t_r, beyond which the spectrum falls at −40 dB/decade. So edge speed, not clock frequency, sets how high the energy reaches, which matters for both EMI and signal integrity.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Answering 1/3 V by dividing the 1 V amplitude by 3. The fundamental of a ±1 V square wave is 4/π ≈ 1.27 V, so the 3rd harmonic is 4/(3π) V.",
     "sourceId": "sipi-028"
   },
   {
@@ -503,5 +509,24 @@
     "explanation": "The channel is a low-pass filter, so isolated transitions arrive smaller than long runs, causing inter-symbol interference. A transmit FIR (FFE) emphasizes the first bit after a transition, or de-emphasizes repeated bits to keep peak swing the same. Receivers add CTLE and DFE. Too much emphasis boosts crosstalk and overshoot. Validation sweeps TX presets (as in PCIe) and checks the eye and BER.",
     "source": "Inspired by montychoy.com hardware internship list",
     "sourceId": "sipi-030"
+  },
+  {
+    "id": 464,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "Odd and even mode",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "Two 50 Ω single-ended microstrip traces are routed as a differential pair. As you move them closer together without changing their width, what happens to the differential impedance?",
+    "choices": [
+      "It rises above 100 Ω because the traces shield each other",
+      "It drops below 100 Ω: coupling lowers the odd-mode impedance below 50 Ω, and Z_diff = 2·Z_odd, while the even-mode impedance rises",
+      "It stays at exactly 100 Ω, twice the single-ended impedance",
+      "It depends only on the trace length"
+    ],
+    "answerIndex": 1,
+    "explanation": "In odd mode (a differential signal) the traces carry opposite currents: mutual capacitance adds to each trace's capacitance and mutual inductance subtracts from its inductance, so Z_odd = √((L − L_m)/(C + C_m)) falls. In even mode (common mode) the reverse happens. To hit 100 Ω differential with tight coupling, the traces are narrowed. Field solvers or the fab's stackup tool give the numbers; keep spacing consistent along the route, since changes in coupling are impedance discontinuities.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Assuming Z_diff is always twice the single-ended impedance. That only holds for uncoupled traces, so tightly coupled 50 Ω traces end up well under 100 Ω.",
+    "sourceId": "sipi-031"
   }
 ]

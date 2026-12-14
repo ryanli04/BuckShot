@@ -161,5 +161,44 @@
     "explanation": "Fast edges put energy far beyond the switching frequency, and a receiver that detects signals below −130 dBm is hurt by tiny amounts of it. Fixes: slow the edges (gate or boot resistor), shrink the hot loop, add grounded shield cans stitched with many vias, filter rails feeding RF parts, keep power stages away from antennas, and pick a switching frequency whose harmonics avoid the bands. Debug with near-field probes and a spectrum analyzer, and confirm with over-the-air sensitivity tests.",
     "source": "Inspired by montychoy.com hardware internship list",
     "sourceId": "emi-009"
+  },
+  {
+    "id": 465,
+    "topic": "emi-emc",
+    "subtopic": "Common-mode choke vs ferrite bead",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The figure shows two parts on a board. X has two windings on one core, in series with both lines of a USB pair on their way to the PHY. Y is a ferrite bead in series with the 3.3 V digital rail feeding an ADC's AVDD pin, with a capacitor to ground after it. Which statement is correct?",
+    "image": "cm-choke-vs-bead.svg",
+    "choices": [
+      "X blocks the differential USB signal and passes only common-mode current; Y is a DC blocking element",
+      "X and Y do the same job, so they're interchangeable",
+      "X is a common-mode choke: it blocks noise flowing the same way on both lines, while the differential signal's fields cancel in the core; Y is a lossy ferrite that forms a low-pass with the capacitor to keep digital noise off AVDD",
+      "Y is a common-mode choke and X is a ferrite bead"
+    ],
+    "answerIndex": 2,
+    "explanation": "The choke's windings are phased so differential currents cancel their flux (low impedance to the wanted signal), while common-mode currents add (high impedance). That stops a cable from being driven as an antenna. A bead is a single conductor through ferrite whose impedance turns resistive at high frequency for any current through it. Check its impedance at your DC current (it drops with bias) and watch for LC resonance with the downstream capacitor, which can amplify noise near the resonance.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Putting a ferrite bead on each line of a high-speed pair instead of a common-mode choke. Beads attenuate the wanted differential signal too; a choke passes it and blocks only the common-mode part.",
+    "sourceId": "emi-010"
+  },
+  {
+    "id": 466,
+    "topic": "emi-emc",
+    "subtopic": "Twisted pairs and shields",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A sensor cable in a vehicle runs beside a motor's power harness and picks up noise. Which statement about twisting and shielding is correct?",
+    "choices": [
+      "Shields should never be grounded, because grounding creates ground loops",
+      "Twisting cancels magnetically induced noise, because each twist reverses the loop; a shield grounded at one end blocks electric-field coupling, while blocking RF or magnetic pickup needs the shield bonded at both ends, ideally 360° at the connectors",
+      "A shield grounded at one end blocks all noise, including low-frequency magnetic fields",
+      "Twisting only helps with electric fields and has no effect on magnetic coupling"
+    ],
+    "answerIndex": 1,
+    "explanation": "A changing magnetic field induces voltage in the loop formed by a signal pair; twisting makes alternate loops cancel, and a differential receiver rejects what's left as common mode. A one-end shield intercepts capacitive coupling without carrying circulating current. For RF the shield must carry induced currents, so bond it at both ends with a low-inductance 360° connection (a long 'pigtail' ruins it), accepting low-frequency ground-loop current. CAN uses a twisted pair for these reasons.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Grounding a shield at one end and expecting it to stop magnetic or RF pickup. That only blocks electric fields; twisting handles magnetic coupling and RF needs a 360° bond at both ends.",
+    "sourceId": "emi-011"
   }
 ]

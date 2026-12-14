@@ -27,6 +27,7 @@
     "units": "A",
     "explanation": "Secondary current = 12 V / 1 Ω = 12 A RMS. Current scales inversely with voltage in an ideal transformer: I1 = I2·N2/N1 = 12/10 = 1.2 A. Check with power: 120 V × 1.2 A = 12 V × 12 A = 144 W.",
     "source": "user-pdf",
+    "commonMistake": "Scaling current the same way as voltage. A 10:1 step-down steps current up, so the 12 A secondary current is only 1.2 A on the primary, not 120 A.",
     "sourceId": "mag-002"
   },
   {
@@ -61,6 +62,7 @@
     "units": "V",
     "explanation": "For a sine wave, Vpk = √2 × Vrms = 1.414 × 12 ≈ 16.97 V. Peak-to-peak would be about 33.9 V.",
     "source": "user-pdf",
+    "commonMistake": "Giving the peak-to-peak value (≈33.9 V) or dividing by √2 (≈8.5 V). For a sine, peak = RMS × √2.",
     "sourceId": "mag-004"
   },
   {
@@ -80,6 +82,7 @@
     "answerIndex": 2,
     "explanation": "Past the knee of the B-H curve, permeability falls toward that of air, so L drops and di/dt = V/L rises. Choose Isat above the peak current (DC + ΔI/2) with margin at temperature; heating is a separate rating (Irms).",
     "source": "original",
+    "commonMistake": "Comparing the 2.8 A average with Isat. Saturation depends on the peak current, 2.8 + 0.5 = 3.3 A.",
     "sourceId": "mag-005"
   },
   {
@@ -113,6 +116,7 @@
     "units": "µH",
     "explanation": "L = AL·N² = 100 nH × 100 = 10 µH. Inductance scales with N², so doubling the turns quadruples L.",
     "source": "original",
+    "commonMistake": "Multiplying AL by N instead of N² (1 µH). Inductance scales with the square of the turns.",
     "sourceId": "mag-007"
   },
   {
@@ -201,6 +205,27 @@
     "units": "Ω",
     "explanation": "Impedance reflects by the turns ratio squared: Z_in = (N1/N2)² × RL = 100 × 1 = 100 Ω. Check: 120 V/100 Ω = 1.2 A, matching the primary current computed from power.",
     "source": "original",
+    "commonMistake": "Scaling the load by the turns ratio (10 Ω) instead of its square. Impedance reflects by a², so 1 Ω looks like 100 Ω.",
     "sourceId": "mag-012"
+  },
+  {
+    "id": 463,
+    "topic": "magnetics-and-transformers",
+    "subtopic": "Saturation behaviour",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The plot shows inductance versus DC current for two 10 µH inductors with the same saturation rating (I_sat, the current at which L has dropped 30%). Curve A stays flat and then falls sharply; curve B rolls off gradually. Which statement is correct?",
+    "image": "plot-inductor-saturation.svg",
+    "choices": [
+      "A is a powder core and B is a ferrite core",
+      "Curve B means that inductor is defective",
+      "A is a gapped-ferrite part with hard saturation, so peaks even slightly above I_sat make the current spike; B is a powder or metal-composite core with soft saturation, which tolerates brief overloads but loses some inductance well below I_sat",
+      "Both behave identically in a converter because their I_sat ratings match"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ferrite has high permeability and low core loss but saturates abruptly once its flux limit is reached; the gap sets where. Powdered iron and metal-composite (molded) cores have a distributed gap, so permeability falls gradually, which is forgiving in current-limit events and load transients. Check I_sat against the peak current (DC plus half the ripple, plus transient overshoot), and the separate I_rms rating against heating. Some vendors define I_sat at 20% or 30% drop, so compare like with like.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Treating the I_rms (heating) rating as the peak limit. I_rms is about temperature rise from RMS current; I_sat is about the instantaneous peak, including ripple and transients.",
+    "sourceId": "mag-013"
   }
 ]

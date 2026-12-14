@@ -219,6 +219,7 @@
     "answerIndex": 2,
     "explanation": "The total path is 6 m × 84 mΩ ≈ 0.50 Ω. ΔV = 2 A × 0.5 Ω ≈ 1.0 V. This is why bench supplies use remote sense and fixtures use thicker wire or Kelvin sensing.",
     "source": "user-pdf",
+    "commonMistake": "Counting only one conductor (≈0.5 V). The current goes out and back, so the loop is 6 m of wire.",
     "sourceId": "fund-014"
   },
   {
@@ -263,6 +264,7 @@
     "units": "×",
     "explanation": "Same power, higher voltage, less current: I = P/V is 208 A at 48 V but only 25 A at 400 V. Loss is I²R, so it scales with (400/48)² ≈ 69: about 868 W versus 12.5 W. That is why power losses are usually blamed on current, and why EVs use 400–800 V traction packs and data centres moved from 12 V to 48 V distribution.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Answering 400/48 ≈ 8.3. Loss goes with I², so the current ratio is squared.",
     "sourceId": "fund-017"
   },
   {
@@ -278,6 +280,7 @@
     "units": "mA",
     "explanation": "A capacitor's voltage can't change instantly, so at t = 0⁺ it is still 0 V and acts like a short across R2. All the current goes through R1 into C: I = 12 V / 2 kΩ = 6 mA, and R2 carries nothing yet. (An inductor is the dual: it acts like an open circuit at t = 0⁺ and a short at DC.)",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Using the divider and answering 12 V / 6 kΩ = 2 mA. At t = 0⁺ the discharged capacitor shorts R2, so only R1 limits the current.",
     "sourceId": "fund-018"
   },
   {
@@ -293,6 +296,22 @@
     "units": "V",
     "explanation": "At DC steady state the capacitor is fully charged and carries no current, so it looks open. R1 and R2 form a divider: V_C = 12 × 4/(2 + 4) = 8 V, with 2 mA flowing. The transition between the two states has τ = (R1 ∥ R2)·C, the Thevenin resistance the capacitor sees.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Answering 12 V because a capacitor 'charges to the source'. It charges to the voltage node A settles at, here set by the R1–R2 divider.",
     "sourceId": "fund-019"
+  },
+  {
+    "id": 449,
+    "topic": "circuit-fundamentals",
+    "subtopic": "Thevenin from measurements",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A sensor module's output reads 4.80 V on a high-impedance DMM. With a 1.0 kΩ resistor connected across the output, it reads 4.00 V. Modelling the module as a Thevenin source, what is its output resistance, in Ω?",
+    "answer": 200,
+    "tolerance": 0.03,
+    "units": "Ω",
+    "explanation": "The open-circuit reading is V_th = 4.80 V. With the load, 4.00 V across 1 kΩ means 4 mA flows, and the missing 0.80 V is dropped inside the module: R_th = 0.80 V / 4 mA = 200 Ω, or R_th = R_L·(V_oc/V_L − 1). Two bench readings like this characterize any linear source (a sensor, a supply's output impedance, a battery's internal resistance). Choose a load that pulls the voltage down noticeably, or the subtraction is lost in meter error.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Dividing the open-circuit voltage by the loaded current (4.8 V / 4 mA = 1.2 kΩ), which is R_th plus the load. Only the 0.8 V drop appears across R_th.",
+    "sourceId": "fund-020"
   }
 ]

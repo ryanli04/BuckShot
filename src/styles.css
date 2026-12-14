@@ -249,6 +249,20 @@ textarea { width: 100%; border-radius: 14px; border: 1px solid var(--line); back
 .explain { background: var(--card2); border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); }
 .explain h4 { color: var(--copper); }
 .keypoints { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+.mistake {
+  margin-top: 10px; padding: 10px 14px; border-radius: 12px; font-size: 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--mid) 55%, var(--line));
+  border-left: 4px solid var(--mid);
+  background: color-mix(in srgb, var(--mid) 10%, var(--card2));
+}
+.mistake h5 {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--text);
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.mistake-icon {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px;
+  background: var(--mid); color: #1a1300; font-weight: 800; font-size: 0.75rem; letter-spacing: 0;
+}
 .explain-notes { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 0.95rem; }
 .explain-notes h5 { margin: 0 0 4px; color: var(--copper); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .rich-list { margin: 6px 0; padding-left: 22px; }
@@ -395,6 +409,9 @@ textarea { width: 100%; border-radius: 14px; border: 1px solid var(--line); back
   border: var(--px) solid var(--line); box-shadow: var(--hard);
 }
 [data-style='arcade'] :is(.choice, .numeric-field, textarea, .search, .formula, .bank-row, .explain, .checklist) { border-width: var(--px); }
+[data-style='arcade'] .mistake { border-radius: 0; border-width: var(--px); border-left-width: calc(var(--px) * 3); box-shadow: var(--hard); }
+[data-style='arcade'] .mistake h5 { font-size: 0.55rem; line-height: 1.8; }
+[data-style='arcade'] .mistake-icon { border-radius: 0; font-family: var(--pixel); font-weight: 400; font-size: 0.55rem; box-shadow: 2px 2px 0 #000; }
 [data-style='arcade'] .qcard.is-right { border-color: var(--good); }
 [data-style='arcade'] .qcard.is-wrong { border-color: var(--bad); }
 [data-style='arcade'] .paper { border: var(--px) solid #000; }

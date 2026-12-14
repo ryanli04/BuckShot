@@ -94,6 +94,7 @@
     "answerIndex": 0,
     "explanation": "Splits break return paths and create slot antennas. Modern practice is one plane with careful partitioning and placement; the ADC sits at the boundary. Star or single-point grounding still matters for low-frequency, high-current systems.",
     "source": "web",
+    "commonMistake": "Splitting the ground plane by reflex. Any signal crossing the split loses its return path under it, which usually adds more noise than the split prevents.",
     "sourceId": "pcb-005"
   },
   {

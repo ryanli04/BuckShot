@@ -68,6 +68,7 @@
     "units": "Ω",
     "explanation": "The resistor carries load plus Zener current: 15 mA. R = (12 − 5.1)/15 mA = 460 Ω. At no load, the Zener takes all 15 mA, dissipating about 77 mW.",
     "source": "original",
+    "commonMistake": "Sizing the resistor for the 10 mA load alone (690 Ω). It must carry the load current plus the Zener's minimum 5 mA.",
     "sourceId": "semi-004"
   },
   {
@@ -87,6 +88,7 @@
     "answerIndex": 0,
     "explanation": "Saturation needs VDS ≥ VGS − Vth. Here 0.5 V < 3 V, so the channel is not pinched off and current is roughly proportional to VDS, which is where a switch should operate.",
     "source": "original",
+    "commonMistake": "Calling a fully-on MOSFET 'saturated' by analogy with a BJT. In a MOSFET, saturation is the constant-current region; a fully-on switch is in the linear (ohmic) region.",
     "sourceId": "semi-005"
   },
   {
@@ -369,6 +371,7 @@
     "units": "mA",
     "explanation": "Current through Rs = (12 − 5.1)/100 = 69 mA. The load takes 30 mA, so the Zener takes 39 mA and dissipates 5.1 × 0.039 ≈ 0.2 W. With no load, the Zener would take all 69 mA (0.35 W), which is the worst case for its power rating.",
     "source": "original",
+    "commonMistake": "Answering 69 mA, the current through Rs. The load takes 30 mA of it, leaving 39 mA for the Zener.",
     "sourceId": "semi-019"
   },
   {
@@ -399,6 +402,7 @@
     "units": "V",
     "explanation": "Vpk = 12√2 = 16.97 V. Two diodes conduct in series each half-cycle, so 16.97 − 1.4 ≈ 15.6 V.",
     "source": "original",
+    "commonMistake": "Treating 12 V RMS as the peak, or subtracting only one diode drop. The peak is 12√2 ≈ 16.97 V, and two bridge diodes conduct at a time.",
     "sourceId": "semi-021"
   },
   {
@@ -414,6 +418,7 @@
     "units": "V",
     "explanation": "ΔV ≈ I/(f·C) = 0.1/(60 × 0.001) ≈ 1.67 V. A full-wave rectifier recharges at 120 Hz, halving the ripple to about 0.83 V.",
     "source": "original",
+    "commonMistake": "Using 120 Hz as for a full-wave rectifier (≈0.83 V). A half-wave rectifier recharges the capacitor only once per 60 Hz cycle.",
     "sourceId": "semi-022"
   },
   {
@@ -496,5 +501,21 @@
     "explanation": "Schottky: 0.5 V × 10 A = 5 W. MOSFET: I²R = 100 × 0.004 = 0.4 W, so you save 4.6 W, and the output loses only 40 mV instead of 0.5 V. An ideal-diode controller senses the FET's voltage, holds it on while current flows forward and turns it off fast if current tries to reverse, which is exactly a diode's job with almost no drop. The same idea is used for reverse-polarity protection and battery/USB power-path switching.",
     "source": "Inspired by montychoy.com hardware internship list",
     "sourceId": "semi-027"
+  },
+  {
+    "id": 457,
+    "topic": "diodes-bjts-and-mosfets",
+    "subtopic": "Small-signal gain",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "The figure shows a common-source amplifier: R1 and R2 bias Q1's gate, input is AC-coupled through C_in, R_D = 4.7 kΩ goes from 12 V to the drain, and R_S = 1 kΩ to ground is bypassed by a large capacitor C_S. At the bias point g_m = 4 mS. Ignoring r_o, what is the midband voltage gain vout/vin, in V/V (sign included)?",
+    "image": "common-source-amp.svg",
+    "answer": -18.8,
+    "tolerance": 0.03,
+    "units": "V/V",
+    "explanation": "At signal frequencies C_S shorts R_S to ground, so A_v = −g_m·R_D = −4 mS × 4.7 kΩ = −18.8. The minus sign means the drain swings opposite to the gate. Without C_S, R_S gives local feedback (source degeneration): A_v = −g_m·R_D/(1 + g_m·R_S) ≈ −3.8, lower but more predictable, since it depends less on g_m. A common-emitter BJT stage works the same way, with g_m = I_C/V_T.",
+    "source": "Inspired by hwinterview.com",
+    "commonMistake": "Including R_S in the gain (≈ −3.8). The bypass capacitor shorts R_S at signal frequencies, so R_S only sets the DC bias.",
+    "sourceId": "semi-028"
   }
 ]

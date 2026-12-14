@@ -30,6 +30,7 @@
     "units": "V",
     "explanation": "It acts as a source follower: the source can only rise to about Vgate − Vth ≈ 9.5 V, and the FET drops the rest of the 24 V while dissipating heavily. A high-side NMOS needs its gate driven above the rail (bootstrap or charge pump), or use a PMOS.",
     "source": "original",
+    "commonMistake": "Assuming the switch passes the full 24 V. As a source follower, the source only rises to about VG − Vth, so the load gets 9.5 V.",
     "sourceId": "gate-002"
   },
   {
@@ -84,6 +85,7 @@
     "units": "mW",
     "explanation": "P = Qg·Vdrv·fsw = 40 nC × 10 V × 200 kHz = 80 mW (dissipated in the driver and gate resistors, not the FET).",
     "source": "original",
+    "commonMistake": "Using ½·C·V²·f (40 mW). The driver delivers Qg·V every cycle: half is lost charging the gate and the stored half is dumped at turn-off.",
     "sourceId": "gate-005"
   },
   {
