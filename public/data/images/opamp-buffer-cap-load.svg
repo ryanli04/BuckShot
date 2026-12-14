@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="90" cy="120" r="3.5" fill="#fff"/>
+  <text x="84" y="125" font-size="14" text-anchor="end" stroke="none" fill="#111" font-style="italic">vin</text>
+  <polygon points="150,100.0 150,180.0 230,140" fill="none"/>
+  <text x="161" y="125" font-size="16" text-anchor="middle" stroke="none" fill="#111">+</text>
+  <text x="161" y="166" font-size="16" text-anchor="middle" stroke="none" fill="#111">−</text>
+  <polyline points="93,120 150,120" fill="none"/>
+  <polyline points="230,140 300,140" fill="none"/>
+  <circle cx="250" cy="140" r="3.2" fill="#111"/>
+  <polyline points="250,140 250,210 125,210 125,160 150,160" fill="none"/>
+  <rect x="300" y="120" width="110" height="40" rx="4" fill="none"/>
+  <text x="355.0" y="145.0" font-size="14" text-anchor="middle" stroke="none" fill="#111">2 m coax</text>
+  <polyline points="410,140 460,140" fill="none"/>
+  <rect x="460" y="115" width="80" height="50" rx="4" fill="none"/>
+  <text x="500.0" y="136.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">ADC</text>
+  <text x="500.0" y="153.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">input</text>
+  <text x="400" y="200" font-size="12" text-anchor="middle" stroke="none" fill="#111">cable + ADC input ≈ 200 pF total</text>
+</g>
+</svg>

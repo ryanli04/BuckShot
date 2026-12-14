@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 250" width="610" height="250" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <text x="150" y="36" font-size="17" text-anchor="middle" stroke="none" fill="#111">X</text>
+  <polyline points="30,90 110,90" fill="none"/>
+  <polyline points="110,90 130.0,90.0" fill="none"/>
+  <polyline points="170.0,90.0 190,90" fill="none"/>
+  <path d="M130.0,90.0 A5,5 0 0,1 140.0,90.0 A5,5 0 0,1 150.0,90.0 A5,5 0 0,1 160.0,90.0 A5,5 0 0,1 170.0,90.0" fill="none"/>
+  <polyline points="190,90 250,90" fill="none"/>
+  <text x="30" y="82" font-size="13" text-anchor="start" stroke="none" fill="#111">D+</text>
+  <circle cx="118" cy="80" r="3.2" fill="#111"/>
+  <polyline points="30,150 110,150" fill="none"/>
+  <polyline points="110,150 130.0,150.0" fill="none"/>
+  <polyline points="170.0,150.0 190,150" fill="none"/>
+  <path d="M130.0,150.0 A5,5 0 0,1 140.0,150.0 A5,5 0 0,1 150.0,150.0 A5,5 0 0,1 160.0,150.0 A5,5 0 0,1 170.0,150.0" fill="none"/>
+  <polyline points="190,150 250,150" fill="none"/>
+  <text x="30" y="142" font-size="13" text-anchor="start" stroke="none" fill="#111">D−</text>
+  <circle cx="118" cy="140" r="3.2" fill="#111"/>
+  <polyline points="125,112 175,112" fill="none"/>
+  <polyline points="125,118 175,118" fill="none"/>
+  <rect x="250" y="70" width="80" height="100" rx="4" fill="none"/>
+  <text x="290.0" y="116.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">USB</text>
+  <text x="290.0" y="133.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">PHY</text>
+  <text x="30" y="200" font-size="12" text-anchor="start" stroke="none" fill="#111">from USB connector</text>
+  <text x="460" y="36" font-size="17" text-anchor="middle" stroke="none" fill="#111">Y</text>
+  <text x="370" y="74" font-size="12" text-anchor="start" stroke="none" fill="#111">3.3 V digital</text>
+  <polyline points="360,90 420,90" fill="none"/>
+  <polyline points="420,90 442.0,90" fill="none"/>
+  <polyline points="478.0,90 500,90" fill="none"/>
+  <rect x="442.0" y="82" width="36" height="16" rx="2" fill="#bbb"/>
+  <circle cx="500" cy="90" r="3.2" fill="#111"/>
+  <polyline points="500,90 500.0,125.0" fill="none"/>
+  <polyline points="500.0,135.0 500,170" fill="none"/>
+  <polyline points="513.0,125.0 487.0,125.0" fill="none"/>
+  <polyline points="513.0,135.0 487.0,135.0" fill="none"/>
+  <polyline points="500,170 500,178" fill="none"/>
+  <polyline points="488,178 512,178" fill="none"/>
+  <polyline points="492,182 508,182" fill="none"/>
+  <polyline points="496,186 504,186" fill="none"/>
+  <polyline points="500,90 530,90" fill="none"/>
+  <rect x="530" y="65" width="70" height="50" rx="4" fill="none"/>
+  <text x="565.0" y="86.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">ADC</text>
+  <text x="565.0" y="103.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">AVDD</text>
+</g>
+</svg>

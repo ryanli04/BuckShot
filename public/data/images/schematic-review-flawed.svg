@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="700" height="320" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="20" y="60" width="80" height="170" rx="4" fill="none"/>
+  <text x="60.0" y="150.0" font-size="14" text-anchor="middle" stroke="none" fill="#111"></text>
+  <text x="60" y="52" font-size="12" text-anchor="start" stroke="none" fill="#111">J1 (external connector)</text>
+  <text x="94" y="94" font-size="11" text-anchor="end" stroke="none" fill="#111">+12V</text>
+  <text x="94" y="184" font-size="11" text-anchor="end" stroke="none" fill="#111">EXT_IN</text>
+  <text x="94" y="219" font-size="11" text-anchor="end" stroke="none" fill="#111">GND</text>
+  <polyline points="100,90 130,90" fill="none"/>
+  <polyline points="210,90 180.0,90.0" fill="none"/>
+  <polyline points="160.0,90.0 130,90" fill="none"/>
+  <polygon points="180.0,80.0 180.0,100.0 160.0,90.0" fill="none"/>
+  <polyline points="160.0,80.0 160.0,100.0" fill="none"/>
+  <text x="170.0" y="68.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">D1</text>
+  <polyline points="210,90 250,90" fill="none"/>
+  <rect x="250" y="65" width="90" height="50" rx="4" fill="none"/>
+  <text x="295.0" y="86.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">U1</text>
+  <text x="295.0" y="103.5" font-size="14" text-anchor="middle" stroke="none" fill="#111">LDO 3.3 V</text>
+  <polyline points="295,115 295,125" fill="none"/>
+  <polyline points="295,125 295,133" fill="none"/>
+  <polyline points="283,133 307,133" fill="none"/>
+  <polyline points="287,137 303,137" fill="none"/>
+  <polyline points="291,141 299,141" fill="none"/>
+  <polyline points="340,90 420,90" fill="none"/>
+  <text x="400" y="82" font-size="12" text-anchor="middle" stroke="none" fill="#111">3.3 V</text>
+  <circle cx="380" cy="90" r="3.2" fill="#111"/>
+  <polyline points="380,90 380,40 635,40 635,80" fill="none"/>
+  <rect x="420" y="60" width="100" height="180" rx="4" fill="none"/>
+  <text x="470.0" y="155.0" font-size="14" text-anchor="middle" stroke="none" fill="#111"></text>
+  <text x="470" y="225" font-size="13" text-anchor="middle" stroke="none" fill="#111">U2 MCU</text>
+  <text x="426" y="94" font-size="11" text-anchor="start" stroke="none" fill="#111">VDD</text>
+  <text x="426" y="184" font-size="11" text-anchor="start" stroke="none" fill="#111">GPIO</text>
+  <text x="514" y="114" font-size="11" text-anchor="end" stroke="none" fill="#111">SDA</text>
+  <text x="514" y="144" font-size="11" text-anchor="end" stroke="none" fill="#111">SCL</text>
+  <polyline points="100,180 420,180" fill="none"/>
+  <polyline points="100,215 150,215" fill="none"/>
+  <polyline points="150,215 150,223" fill="none"/>
+  <polyline points="138,223 162,223" fill="none"/>
+  <polyline points="142,227 158,227" fill="none"/>
+  <polyline points="146,231 154,231" fill="none"/>
+  <polyline points="470,240 470,255" fill="none"/>
+  <polyline points="470,255 470,263" fill="none"/>
+  <polyline points="458,263 482,263" fill="none"/>
+  <polyline points="462,267 478,267" fill="none"/>
+  <polyline points="466,271 474,271" fill="none"/>
+  <polyline points="520,110 590,110" fill="none"/>
+  <polyline points="520,140 590,140" fill="none"/>
+  <rect x="590" y="80" width="90" height="90" rx="4" fill="none"/>
+  <text x="635.0" y="130.0" font-size="14" text-anchor="middle" stroke="none" fill="#111"></text>
+  <text x="635" y="162" font-size="12" text-anchor="middle" stroke="none" fill="#111">U3 sensor</text>
+  <text x="596" y="114" font-size="11" text-anchor="start" stroke="none" fill="#111">SDA</text>
+  <text x="596" y="144" font-size="11" text-anchor="start" stroke="none" fill="#111">SCL</text>
+  <polyline points="635,170 635,185" fill="none"/>
+  <polyline points="635,185 635,193" fill="none"/>
+  <polyline points="623,193 647,193" fill="none"/>
+  <polyline points="627,197 643,197" fill="none"/>
+  <polyline points="631,201 639,201" fill="none"/>
+  <text x="350" y="305" font-size="12" text-anchor="middle" stroke="none" fill="#111">as submitted for review</text>
+</g>
+</svg>

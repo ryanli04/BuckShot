@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" width="540" height="300" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <text x="120" y="26" font-size="14" text-anchor="middle" stroke="none" fill="#111">3.3 V</text>
+  <polyline points="120,36 120.0,63.0" fill="none"/>
+  <polyline points="120.0,103.0 120,130" fill="none"/>
+  <polyline points="120.0,63.0 113.0,68.7 127.0,74.4 113.0,80.1 127.0,85.9 113.0,91.6 127.0,97.3 120.0,103.0" fill="none"/>
+  <text x="98.0" y="88.0" font-size="15" text-anchor="end" stroke="none" fill="#111">R1 = 10 kΩ</text>
+  <polyline points="120,130 120,160" fill="none"/>
+  <circle cx="120" cy="140" r="3.2" fill="#111"/>
+  <polyline points="120,160 120.0,180.0" fill="none"/>
+  <polyline points="120.0,216.0 120,236" fill="none"/>
+  <circle cx="120.0" cy="180.0" r="3" fill="#fff"/>
+  <circle cx="120.0" cy="216.0" r="3" fill="#fff"/>
+  <polyline points="120.0,180.0 106.0,216.0" fill="none"/>
+  <text x="98.0" y="203.0" font-size="15" text-anchor="end" stroke="none" fill="#111">button</text>
+  <polyline points="120,236 120,244" fill="none"/>
+  <polyline points="108,244 132,244" fill="none"/>
+  <polyline points="112,248 128,248" fill="none"/>
+  <polyline points="116,252 124,252" fill="none"/>
+  <polyline points="120,140 170.0,140.0" fill="none"/>
+  <polyline points="210.0,140.0 260,140" fill="none"/>
+  <polyline points="170.0,140.0 175.7,147.0 181.4,133.0 187.1,147.0 192.9,133.0 198.6,147.0 204.3,133.0 210.0,140.0" fill="none"/>
+  <text x="190.0" y="118.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">R2 = 100 kΩ</text>
+  <circle cx="260" cy="140" r="3.2" fill="#111"/>
+  <polyline points="260,140 260.0,183.0" fill="none"/>
+  <polyline points="260.0,193.0 260,236" fill="none"/>
+  <polyline points="273.0,183.0 247.0,183.0" fill="none"/>
+  <polyline points="273.0,193.0 247.0,193.0" fill="none"/>
+  <text x="282.0" y="193.0" font-size="15" text-anchor="start" stroke="none" fill="#111">C = 100 nF</text>
+  <polyline points="260,236 260,244" fill="none"/>
+  <polyline points="248,244 272,244" fill="none"/>
+  <polyline points="252,248 268,248" fill="none"/>
+  <polyline points="256,252 264,252" fill="none"/>
+  <polyline points="260,140 330,140" fill="none"/>
+  <polygon points="330,112 330,168 378,140" fill="none"/>
+  <circle cx="384" cy="140" r="6" fill="#fff"/>
+  <polyline points="337,148 347,148 347,132 356,132" fill="none" stroke-width="1.4"/>
+  <polyline points="342,148 351,148 351,132 361,132" fill="none" stroke-width="1.4"/>
+  <polyline points="390,140 450,140" fill="none"/>
+  <text x="456" y="145" font-size="13" text-anchor="start" stroke="none" fill="#111">to MCU</text>
+  <text x="354" y="100" font-size="12" text-anchor="middle" stroke="none" fill="#111">V_T+ = 2.0 V</text>
+  <text x="270" y="290" font-size="12" text-anchor="middle" stroke="none" fill="#111">button shown open (released)</text>
+</g>
+</svg>

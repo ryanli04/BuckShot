@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 340" width="460" height="340" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="200,40 306,40" fill="none"/>
+  <text x="253" y="30" font-size="14" text-anchor="middle" stroke="none" fill="#111">12 V</text>
+  <polyline points="200,40 200.0,95.0" fill="none"/>
+  <polyline points="200.0,135.0 200,190" fill="none"/>
+  <polyline points="200.0,95.0 193.0,100.7 207.0,106.4 193.0,112.1 207.0,117.9 193.0,123.6 207.0,129.3 200.0,135.0" fill="none"/>
+  <text x="178.0" y="120.0" font-size="15" text-anchor="end" stroke="none" fill="#111">R1</text>
+  <circle cx="200" cy="190" r="3.2" fill="#111"/>
+  <polyline points="200,190 200.0,225.0" fill="none"/>
+  <polyline points="200.0,265.0 200,300" fill="none"/>
+  <polyline points="200.0,225.0 193.0,230.7 207.0,236.4 193.0,242.1 207.0,247.9 193.0,253.6 207.0,259.3 200.0,265.0" fill="none"/>
+  <text x="178.0" y="250.0" font-size="15" text-anchor="end" stroke="none" fill="#111">R2</text>
+  <polyline points="200,300 200,308" fill="none"/>
+  <polyline points="188,308 212,308" fill="none"/>
+  <polyline points="192,312 208,312" fill="none"/>
+  <polyline points="196,316 204,316" fill="none"/>
+  <circle cx="70" cy="190" r="3.5" fill="#fff"/>
+  <text x="62" y="195" font-size="14" text-anchor="end" stroke="none" fill="#111" font-style="italic">vin</text>
+  <polyline points="73,190 116.5,190.0" fill="none"/>
+  <polyline points="126.5,190.0 170,190" fill="none"/>
+  <polyline points="116.5,177.0 116.5,203.0" fill="none"/>
+  <polyline points="126.5,177.0 126.5,203.0" fill="none"/>
+  <text x="121.5" y="168.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">C_in</text>
+  <polyline points="170,190 260,190" fill="none"/>
+  <polyline points="290,174 290,206" fill="none"/>
+  <polyline points="284,176 284,204" fill="none"/>
+  <polyline points="260,190 284,190" fill="none"/>
+  <polyline points="290,180 306,180 306,160" fill="none"/>
+  <polyline points="290,200 306,200 306,220" fill="none"/>
+  <polygon points="291,200 298,196 298,204" fill="#111"/>
+  <text x="314" y="195" font-size="15" text-anchor="start" stroke="none" fill="#111">Q1</text>
+  <polyline points="306,40 306.0,65.0" fill="none"/>
+  <polyline points="306.0,105.0 306,130" fill="none"/>
+  <polyline points="306.0,65.0 299.0,70.7 313.0,76.4 299.0,82.1 313.0,87.9 299.0,93.6 313.0,99.3 306.0,105.0" fill="none"/>
+  <text x="328.0" y="90.0" font-size="15" text-anchor="start" stroke="none" fill="#111">R_D = 4.7 kΩ</text>
+  <polyline points="306,130 306,160" fill="none"/>
+  <circle cx="306" cy="145" r="3.2" fill="#111"/>
+  <polyline points="306,145 410,145" fill="none"/>
+  <text x="416" y="150" font-size="14" text-anchor="start" stroke="none" fill="#111" font-style="italic">vout</text>
+  <polyline points="306,220 306,240" fill="none"/>
+  <circle cx="306" cy="240" r="3.2" fill="#111"/>
+  <polyline points="306,240 306.0,255.0" fill="none"/>
+  <polyline points="306.0,295.0 306,310" fill="none"/>
+  <polyline points="306.0,255.0 299.0,260.7 313.0,266.4 299.0,272.1 313.0,277.9 299.0,283.6 313.0,289.3 306.0,295.0" fill="none"/>
+  <text x="284.0" y="280.0" font-size="15" text-anchor="end" stroke="none" fill="#111">R_S = 1 kΩ</text>
+  <polyline points="306,240 390,240" fill="none"/>
+  <polyline points="390,240 390.0,270.0" fill="none"/>
+  <polyline points="390.0,280.0 390,310" fill="none"/>
+  <polyline points="403.0,270.0 377.0,270.0" fill="none"/>
+  <polyline points="403.0,280.0 377.0,280.0" fill="none"/>
+  <text x="412.0" y="280.0" font-size="15" text-anchor="start" stroke="none" fill="#111">C_S</text>
+  <polyline points="306,310 390,310" fill="none"/>
+  <polyline points="348,310 348,318" fill="none"/>
+  <polyline points="336,318 360,318" fill="none"/>
+  <polyline points="340,322 356,322" fill="none"/>
+  <polyline points="344,326 352,326" fill="none"/>
+</g>
+</svg>
