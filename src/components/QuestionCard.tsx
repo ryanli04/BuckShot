@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { imageUrl, useBank } from '../lib/bank';
-import { checkNumeric, expectedNumeric, toleranceLabel } from '../lib/grading';
+import { checkNumeric, expectedNumeric, isExact, toleranceLabel } from '../lib/grading';
 import type { Question } from '../lib/types';
 import { CommonMistake } from './CommonMistake';
 import { Rich } from './Rich';
@@ -198,7 +198,7 @@ export function QuestionCard({ q, onAnswered, onNext, nextLabel = 'Next', showMe
             {q.units && <span className="units">{q.units}</span>}
           </div>
           {!done && <button className="btn btn-primary" type="submit" disabled={!text.trim()}>Submit ⏎</button>}
-          <p className="hint">Tolerance {toleranceLabel(q)}. SI prefixes OK (p n µ/u m k M G).</p>
+          <p className="hint">{isExact(q) ? 'Exact answer' : `Tolerance ${toleranceLabel(q)}`}. SI prefixes OK (p n µ/u m k M G).</p>
         </form>
       )}
 

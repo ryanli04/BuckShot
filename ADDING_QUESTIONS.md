@@ -49,6 +49,8 @@ public/data/
 
 - Math: `$...$` inline and `$$...$$` display, rendered with KaTeX. In JSON every backslash must be doubled: `"$V_{out} = D\\,V_{in}$"`.
 - `**bold**` and `` `code` `` work, and `\n` is a line break.
+- Code blocks: put a fence on its own line, as in ` ```python `, then the code, then ` ``` `. Add `numbered` (` ```python numbered `) for line numbers on "which line has the bug" questions. Blocks use a monospace font, keep indentation, scroll sideways on narrow screens and get light Python highlighting. Code is never parsed as math or lists. They work in prompts, choices, explanations, model answers and cheat-sheet notes. Keep snippets under about 15 lines and 60 characters wide so they read on a phone. In JSON, newlines are `\n`; validate fails on an unclosed fence.
+- A numeric `tolerance` of `"±0"` means the answer must be exact (counts, line numbers); the card says "Exact answer".
 
 ## Figures
 

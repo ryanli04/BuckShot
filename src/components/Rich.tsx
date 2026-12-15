@@ -25,9 +25,63 @@ function inline(text: string, keyBase: string) {
 }
 
 const BULLET = /^\s*(?:[-•*]|\d+[.)])\s+/;
+const FENCE = /```([^\n`]*)\n([\s\S]*?)\n?```/g;
 
-/** Plain text with $inline$ / $$display$$ LaTeX, **bold**, `code`, newlines, and "- " / "1." list lines. */
+const PY_KEYWORDS = 'def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|import|from|as|with|try|except|finally|raise|lambda|yield|pass|break|continue|global|nonlocal|async|await|del|assert';
+const PY_BUILTINS = 'print|len|range|enumerate|zip|sorted|sum|min|max|abs|int|float|str|list|dict|set|tuple|open|isinstance|super|map|filter|any|all|round';
+const PY_TOKEN = new RegExp(
+  `(#.*$)|([rbfu]*"(?:[^"\\\\]|\\\\.)*"|[rbfu]*'(?:[^'\\\\]|\\\\.)*')|(@[\\w.]+)|\\b(${PY_KEYWORDS})\\b|\\b(${PY_BUILTINS})(?=\\()|\\b(\\d+(?:\\.\\d+)?(?:e-?\\d+)?)\\b`,
+  'g',
+);
+const TOKEN_CLASS = ['', 'tok-com', 'tok-str', 'tok-dec', 'tok-kw', 'tok-fn', 'tok-num'];
+
+/** Light, line-local Python highlighting; anything it doesn't recognise stays plain text. */
+export function highlightPython(line: string) {
+  const out: (string | JSX.Element)[] = [];
+  let last = 0;
+  for (const m of line.matchAll(PY_TOKEN)) {
+    if (m.index! > last) out.push(line.slice(last, m.index));
+    const g = m.findIndex((v, i) => i > 0 && v !== undefined);
+    out.push(<span key={m.index} className={TOKEN_CLASS[g]}>{m[0]}</span>);
+    last = m.index! + m[0].length;
+  }
+  if (last < line.length) out.push(line.slice(last));
+  return out;
+}
+
+/** ```lang [numbered] fences: monospace, indentation kept, scrolls sideways instead of wrapping. */
+export function CodeBlock({ info, code }: { info: string; code: string }) {
+  const [lang = '', ...flags] = info.trim().toLowerCase().split(/\s+/);
+  const py = lang === 'python' || lang === 'py';
+  const lines = code.replace(/\t/g, '    ').split('\n');
+  return (
+    <pre className={`code-block${flags.includes('numbered') ? ' numbered' : ''}`} data-lang={lang || undefined} tabIndex={0}>
+      <code>
+        {lines.map((l, i) => (
+          <span key={i} className="code-line">{py ? highlightPython(l) : l}{i < lines.length - 1 ? '\n' : ''}</span>
+        ))}
+      </code>
+    </pre>
+  );
+}
+
+/** Rich text plus fenced code blocks; fences are split out first so code never goes through LaTeX or list parsing. */
 export function Rich({ text, className }: { text: string; className?: string }) {
+  if (!text.includes('```')) return <RichText text={text} className={className} />;
+  const parts: JSX.Element[] = [];
+  let last = 0;
+  for (const m of text.matchAll(FENCE)) {
+    const before = text.slice(last, m.index).replace(/^\n+|\n+$/g, '');
+    if (before) parts.push(<RichText key={`t${last}`} text={before} />);
+    parts.push(<CodeBlock key={`c${m.index}`} info={m[1]} code={m[2]} />);
+    last = m.index! + m[0].length;
+  }
+  const rest = text.slice(last).replace(/^\n+|\n+$/g, '');
+  if (rest) parts.push(<RichText key={`t${last}`} text={rest} />);
+  return <span className={`rich-code${className ? ' ' + className : ''}`}>{parts}</span>;
+}
+
+function RichText({ text, className }: { text: string; className?: string }) {
   if (!text.split('\n').some((l) => BULLET.test(l))) return <RichInline text={text} className={className} />;
   const blocks: { list: boolean; lines: string[] }[] = [];
   for (const line of text.split('\n')) {

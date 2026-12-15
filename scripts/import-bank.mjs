@@ -63,7 +63,7 @@ for (const t of incomingTopics) {
     const sections = [];
     if (t.formulas?.length) {
       sections.push({
-        heading: 'Key formulas',
+        heading: t.formulas.some((f) => f.latex) ? 'Key formulas' : 'Key snippets',
         items: t.formulas.map((f) => ({
           label: f.name ?? '',
           ...(f.latex ? { tex: f.latex } : {}),

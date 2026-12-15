@@ -425,6 +425,39 @@ await step('mobile layout', async () => {
   await shot('mobile-image-mcq', { fullPage: true });
 });
 
+const fenced = (s) => [...(s ?? '').matchAll(/```[^\n]*\n([\s\S]*?)```/g)].flatMap((m) => m[1].split('\n'));
+const codeQ = bank.filter((q) => q.type === 'mcq' && /```python/.test(q.prompt))
+  .sort((a, b) => Math.max(...fenced(b.prompt).map((l) => l.length)) - Math.max(...fenced(a.prompt).map((l) => l.length)))[0];
+await step(`code blocks (#${codeQ?.id}): monospace, indentation kept, scroll inside the card on mobile, both themes`, async () => {
+  expect(codeQ, 'no MCQ with a python code block');
+  await go(`/bank/${codeQ.id}`);
+  const pre = page.locator('.qprompt pre.code-block').first();
+  await pre.waitFor();
+  const info = await pre.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { font: cs.fontFamily, ws: cs.whiteSpace, ox: cs.overflowX, lig: cs.fontVariantLigatures, text: el.textContent, sw: el.scrollWidth, cw: el.clientWidth };
+  });
+  expect(info.lig === 'none', `code ligatures are ${info.lig}`);
+  expect(/mono|consolas|cascadia/i.test(info.font) && !info.font.includes('Press Start 2P'), `code font is ${info.font}`);
+  expect(info.ws === 'pre' && info.ox === 'auto', `white-space ${info.ws}, overflow-x ${info.ox}`);
+  expect(info.text.includes(fenced(codeQ.prompt).find((l) => /^\s{4}\S/.test(l)) ?? '\n'), 'indentation not preserved');
+  expect(info.sw > info.cw, `long code line does not scroll (${info.sw} <= ${info.cw})`);
+  const pageW = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(pageW <= 390, `page overflows sideways (${pageW}px)`);
+  expect(await page.locator('.qprompt .tok-kw, .qprompt .tok-str, .qprompt .tok-fn').count() > 0, 'no syntax highlighting');
+  await shot('mobile-code', { fullPage: true });
+  await page.locator('button[aria-label="Toggle theme"]').click();
+  const light = await pre.evaluate((el) => ({ bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el).color }));
+  expect(light.bg !== light.fg && light.bg !== 'rgba(0, 0, 0, 0)', `light code block ${JSON.stringify(light)}`);
+  await shot('mobile-code-light', { fullPage: true });
+  await page.locator('button[aria-label="Toggle theme"]').click();
+  const pySheet = sheets.find((s) => s.sections.some((x) => x.items.some((i) => i.note?.includes('```'))));
+  expect(pySheet, 'no cheat sheet with code snippets');
+  await go(`/study/${pySheet.topic}`);
+  const want = pySheet.sections.reduce((n, x) => n + x.items.filter((i) => i.note?.includes('```')).length, 0);
+  expect(await page.locator('.formula-note pre.code-block').count() === want, 'cheat-sheet snippets not rendered as code');
+});
+
 await browser.close();
 server.kill();
 console.log(`\n${passed} steps passed, ${problems.length} problems`);

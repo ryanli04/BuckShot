@@ -1,0 +1,710 @@
+[
+  {
+    "id": 481,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 1,
+    "type": "numeric",
+    "prompt": "A coffee-ordering helper stores prices in a nested dict (drink → size → price). What does this print?\n```python\nmenu = {\n    \"latte\": {\"S\": 3.50, \"M\": 4.25, \"L\": 4.95},\n    \"mocha\": {\"S\": 3.95, \"M\": 4.65, \"L\": 5.25},\n    \"tea\":   {\"S\": 2.25, \"M\": 2.75},\n}\n\norder = [(\"latte\", \"M\"), (\"mocha\", \"S\"), (\"latte\", \"L\")]\ntotal = 0\nfor drink, size in order:\n    total += menu[drink][size]\nprint(round(total, 2))\n```",
+    "answer": 13.15,
+    "tolerance": "±0.01",
+    "explanation": "`menu[drink][size]` does two lookups: the outer key picks the drink's inner dict, the inner key picks the price. 4.25 + 3.95 + 4.95 = 13.15. `round` hides float noise such as 13.149999999999999.",
+    "source": "user-pdf",
+    "commonMistake": "Reading `menu[drink][size]` as one lookup with a tuple key. It is two lookups: first the drink, then the size inside that drink's dict.",
+    "sourceId": "py-001"
+  },
+  {
+    "id": 482,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A nested `menu` maps drink → size → price and has no \"chai\" entry. What does this print?\n```python\nmenu = {\n    \"latte\": {\"S\": 3.50, \"M\": 4.25, \"L\": 4.95},\n    \"mocha\": {\"S\": 3.95, \"M\": 4.65, \"L\": 5.25},\n    \"tea\":   {\"S\": 2.25, \"M\": 2.75},\n}\n\ndef price(menu, drink, size):\n    return menu.get(drink, {}).get(size)\n\nprint(price(menu, \"chai\", \"M\"), price(menu, \"tea\", \"S\"))\n```",
+    "choices": [
+      "`AttributeError: 'NoneType' object has no attribute 'get'`",
+      "`0 2.25`",
+      "`None 2.25`",
+      "`KeyError: 'chai'`"
+    ],
+    "answerIndex": 2,
+    "explanation": "`menu.get(\"chai\", {})` returns the empty-dict default, and `{}.get(\"M\")` returns None instead of raising. Pass a second default, as in `.get(size, 0.0)`, if the caller needs a number.",
+    "source": "user-pdf",
+    "commonMistake": "Dropping the `{}` default. Then `menu.get(\"chai\")` is None and `.get(size)` on None raises AttributeError.",
+    "sourceId": "py-002"
+  },
+  {
+    "id": 483,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A script tallies fault codes from a test log. What happens, and what is the simplest correct fix?\n```python numbered\ncodes = [\"E12\", \"E07\", \"E12\", \"E31\", \"E12\", \"E07\"]\ncounts = {}\nfor c in codes:\n    counts[c] += 1\n```",
+    "choices": [
+      "`KeyError: 'E12'` on the first code; use `counts[c] = counts.get(c, 0) + 1` on line 4",
+      "It works and `counts` ends up as `{'E12': 3, 'E07': 2, 'E31': 1}`",
+      "`KeyError`; fix it by moving `counts = {}` inside the loop",
+      "`TypeError` because dict values can't be incremented; use a list instead"
+    ],
+    "answerIndex": 0,
+    "explanation": "`counts[c] += 1` reads `counts[c]` first, and the key doesn't exist yet. Use `.get(c, 0) + 1`, a `defaultdict(int)`, or `collections.Counter(codes)`, which does the whole tally in one call.",
+    "source": "original",
+    "sourceId": "py-003"
+  },
+  {
+    "id": 484,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What does this print?\n```python\nfrom collections import Counter\ncodes = [\"E12\", \"E07\", \"E12\", \"E31\", \"E12\", \"E07\"]\nprint(Counter(codes).most_common(2))\n```",
+    "choices": [
+      "`{'E12': 3, 'E07': 2}`",
+      "`[('E12', 3), ('E07', 2)]`",
+      "`[('E12', 3), ('E31', 1)]`",
+      "`[('E07', 2), ('E12', 3)]`"
+    ],
+    "answerIndex": 1,
+    "explanation": "`Counter` is a dict subclass that counts hashable items. `most_common(n)` returns a list of (item, count) tuples, highest count first; ties keep first-seen order.",
+    "source": "original",
+    "sourceId": "py-004"
+  },
+  {
+    "id": 485,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "Readings are grouped by test station with a `defaultdict`. What does the last line print?\n```python\nfrom collections import defaultdict\nrows = [(\"A\", 3.31), (\"B\", 3.28), (\"A\", 3.35), (\"C\", 3.30), (\"B\", 3.26)]\nby_station = defaultdict(list)\nfor station, v in rows:\n    by_station[station].append(v)\nworst_d = max(by_station[\"D\"], default=None)\nprint(len(by_station))\n```",
+    "answer": 4,
+    "tolerance": "±0",
+    "explanation": "Grouping works as intended (A, B, C). But reading `by_station[\"D\"]` on a defaultdict inserts an empty list for D, so there are 4 keys. Use `by_station.get(\"D\", [])` or `\"D\" in by_station` to look without creating.",
+    "source": "original",
+    "commonMistake": "Answering 3. Indexing a defaultdict with a missing key creates that key, even when you only meant to read it.",
+    "sourceId": "py-005"
+  },
+  {
+    "id": 486,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What does this ripple check print?\n```python\nripple_mv = {\"VDD_CORE\": 18, \"VDD_IO\": 42, \"VDD_DDR\": 35, \"VDD_AON\": 9}\nlimit_mv = 30\nfails = {rail: mv for rail, mv in ripple_mv.items() if mv > limit_mv}\nprint(fails)\n```",
+    "choices": [
+      "`{'VDD_IO': 42, 'VDD_DDR': 35}`",
+      "`['VDD_IO', 'VDD_DDR']`",
+      "`{'VDD_CORE': 18, 'VDD_AON': 9}`",
+      "`{42: 'VDD_IO', 35: 'VDD_DDR'}`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`.items()` yields (key, value) pairs; the comprehension keeps the pairs whose value is over the limit and rebuilds a dict, so insertion order is kept.",
+    "source": "original",
+    "sourceId": "py-006"
+  },
+  {
+    "id": 487,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A pin map is inverted to look nets up by pin number. What does this print?\n```python\npin_of = {\"SDA\": 21, \"SCL\": 22, \"LED\": 2, \"BOOT\": 2}\nnet_of = {pin: net for net, pin in pin_of.items()}\nprint(net_of[2], len(net_of))\n```",
+    "choices": [
+      "`LED 4`",
+      "`LED 3`",
+      "`BOOT 3`",
+      "`['LED', 'BOOT'] 3`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Two nets share pin 2. Inverting with a comprehension silently overwrites, so the last one seen (BOOT) wins and one entry disappears. If values can repeat, invert into lists: `inv.setdefault(pin, []).append(net)`.",
+    "source": "original",
+    "commonMistake": "Assuming the inverted dict keeps every entry. Duplicate values collapse to one key, and the last writer wins.",
+    "sourceId": "py-007"
+  },
+  {
+    "id": 488,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A test config merges defaults with per-run overrides (Python 3.9+). What does this print?\n```python\ndefaults = {\"vin\": 12.0, \"load_a\": 1.0, \"temp_c\": 25}\noverrides = {\"load_a\": 2.5, \"temp_c\": 85}\ncfg = defaults | overrides\nprint(cfg[\"load_a\"], cfg[\"temp_c\"], len(cfg))\n```",
+    "choices": [
+      "`2.5 85 5`",
+      "`2.5 85 3`",
+      "`1.0 25 5`",
+      "`1.0 25 3`"
+    ],
+    "answerIndex": 1,
+    "explanation": "`a | b` builds a new dict; on duplicate keys the right-hand side wins. `{**defaults, **overrides}` does the same on older Pythons, and `defaults.update(overrides)` does it in place.",
+    "source": "original",
+    "sourceId": "py-008"
+  },
+  {
+    "id": 489,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "This prints `{'SN3': 'PASS'}` instead of one entry per board. Which line is the bug?\n```python numbered\ndef summarize(results):\n    for serial, vout in results:\n        summary = {}\n        summary[serial] = \"PASS\" if 3.2 <= vout <= 3.4 else \"FAIL\"\n    return summary\n\nprint(summarize([(\"SN1\", 3.30), (\"SN2\", 3.55), (\"SN3\", 3.25)]))\n```",
+    "choices": [
+      "Line 5: `return` must be indented inside the loop",
+      "Line 4: the conditional expression needs parentheses",
+      "Line 3: `summary = {}` must move above the loop, before line 2",
+      "Line 2: tuples can't be unpacked in a `for` statement"
+    ],
+    "answerIndex": 2,
+    "explanation": "Creating the dict inside the loop throws away the previous boards on every pass, so only the last survives. Build it once before the loop, or write `{s: ... for s, v in results}`.",
+    "source": "original",
+    "commonMistake": "Indenting `return` into the loop. That returns after the first board instead of the last, which is still one entry.",
+    "sourceId": "py-009"
+  },
+  {
+    "id": 490,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Flat readings are nested into board → rail → voltage. What does this print?\n```python\nreadings = [(\"B1\", \"3V3\", 3.31), (\"B1\", \"1V8\", 1.79), (\"B2\", \"3V3\", 3.28)]\ndata = {}\nfor board, rail, v in readings:\n    data.setdefault(board, {})[rail] = v\nprint(data)\n```",
+    "choices": [
+      "`{'B1': {'1V8': 1.79}, 'B2': {'3V3': 3.28}}`",
+      "`KeyError: 'B1'`",
+      "`{'B1': {'3V3': 3.31, '1V8': 1.79}, 'B2': {'3V3': 3.28}}`",
+      "`{'B1': [3.31, 1.79], 'B2': [3.28]}`"
+    ],
+    "answerIndex": 2,
+    "explanation": "`setdefault(board, {})` returns the existing inner dict, or inserts and returns a new one, so the second B1 row adds to the same dict. Writing `data[board] = {rail: v}` instead would overwrite B1's first rail.",
+    "source": "original",
+    "sourceId": "py-010"
+  },
+  {
+    "id": 491,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The goal is to drop unset limits. What happens?\n```python\nlimits = {\"vout\": 3.4, \"iout\": None, \"temp\": 85, \"freq\": None}\nfor k, v in limits.items():\n    if v is None:\n        del limits[k]\n```",
+    "choices": [
+      "Only the first None entry is removed and the loop ends quietly",
+      "`RuntimeError: dictionary changed size during iteration`; loop over `list(limits)` or rebuild with a comprehension",
+      "`limits` becomes `{'vout': 3.4, 'temp': 85}`",
+      "`KeyError: 'iout'`"
+    ],
+    "answerIndex": 1,
+    "explanation": "A dict can't change size while you iterate over it. Use `limits = {k: v for k, v in limits.items() if v is not None}` or `for k in list(limits): ...`.",
+    "source": "original",
+    "sourceId": "py-011"
+  },
+  {
+    "id": 492,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Dictionaries",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Write `order_total(menu, order)`. `menu` is a nested dict of drink → size → price, and `order` is a list of (drink, size) tuples. Return the total rounded to 2 decimals, and raise a `ValueError` that names the problem if a drink or size isn't on the menu.",
+    "answer": "```python\ndef order_total(menu, order):\n    total = 0.0\n    for drink, size in order:\n        sizes = menu.get(drink)\n        if sizes is None:\n            raise ValueError(f\"unknown drink: {drink!r}\")\n        if size not in sizes:\n            raise ValueError(f\"{drink!r} has no size {size!r}\")\n        total += sizes[size]\n    return round(total, 2)\n```\nState the edge cases out loud: an empty order returns 0.0, and money should really be integer cents or `Decimal`.",
+    "keyPoints": [
+      "Two-level lookup: drink first, then size",
+      "Uses .get or `in` instead of letting KeyError escape",
+      "Error message names the bad drink or size",
+      "Rounds (or uses cents/Decimal) to avoid float noise",
+      "Mentions empty order and duplicate items"
+    ],
+    "explanation": "Interviewers use this to see clean dictionary handling and whether you validate input instead of crashing with a bare KeyError.",
+    "source": "user-pdf",
+    "sourceId": "py-012"
+  },
+  {
+    "id": 493,
+    "topic": "python-and-data-for-test",
+    "subtopic": "pandas",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "What does this print?\n```python\nimport pandas as pd\ns = pd.Series([3.42, 3.18, 3.30])\nt = s.sort_values()\nprint(t[0], t.iloc[0], t.reset_index(drop=True)[0])\n```",
+    "choices": [
+      "`3.42 3.42 3.18`",
+      "`3.18 3.42 3.18`",
+      "`3.18 3.18 3.18`",
+      "`3.42 3.18 3.18`"
+    ],
+    "answerIndex": 3,
+    "explanation": "`sort_values` reorders rows but keeps their original index labels, so `t[0]` is still the row labelled 0 (3.42). `iloc[0]` is positional. `reset_index(drop=True)` renumbers 0..n-1 so labels match positions again.",
+    "source": "original",
+    "commonMistake": "Expecting `t[0]` to be the smallest value. After sorting, `[0]` looks up the label 0, not the first position.",
+    "sourceId": "py-013"
+  },
+  {
+    "id": 494,
+    "topic": "python-and-data-for-test",
+    "subtopic": "numpy",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "`pairs.txt` holds two space-separated columns:\n```\n3 4\n4 3\n2 5\n1 3\n3 9\n3 3\n```\nThis pairs the smallest left value with the smallest right value, and so on, then sums the distances. What does it print?\n```python\nimport numpy as np\na, b = np.loadtxt(\"pairs.txt\", unpack=True)\nprint(int(np.abs(np.sort(a) - np.sort(b)).sum()))\n```",
+    "answer": 11,
+    "tolerance": "±0",
+    "explanation": "Sorted left: 1 2 3 3 3 4. Sorted right: 3 3 3 4 5 9. Distances 2+1+0+1+2+5 = 11. `unpack=True` returns the columns as separate arrays, and the subtraction is element by element with no Python loop.",
+    "source": "user-pdf",
+    "commonMistake": "Pairing the rows as written, which gives 13. Each column has to be sorted on its own first.",
+    "sourceId": "py-014"
+  },
+  {
+    "id": 495,
+    "topic": "python-and-data-for-test",
+    "subtopic": "pandas",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "`pairs.txt` holds two space-separated columns with no header:\n```\n3 4\n4 3\n2 5\n1 3\n3 9\n3 3\n```\nThe intended result is 11: sort each column on its own, pair by rank, and sum the distances. What does this pandas version actually print?\n```python\nimport pandas as pd\ndf = pd.read_csv(\"pairs.txt\", sep=\" \", header=None)\na = df[0].sort_values()\nb = df[1].sort_values()\nprint((a - b).abs().sum())\n```",
+    "answer": 13,
+    "tolerance": "±0",
+    "explanation": "pandas aligns arithmetic on index labels, not positions. Both sorted Series still carry their original labels, so `a - b` re-pairs every row with its original partner and the sort has no effect: 1+1+3+2+6+0 = 13. Add `.reset_index(drop=True)` to each (or use `.to_numpy()`) to pair by position.",
+    "source": "user-pdf",
+    "commonMistake": "Answering 11. Sorting keeps the index labels, and Series subtraction matches labels, so the rows pair up in their original order again.",
+    "sourceId": "py-015"
+  },
+  {
+    "id": 496,
+    "topic": "python-and-data-for-test",
+    "subtopic": "pandas",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "A space-separated file has two numeric columns and no header. Write `pairwise_distance(path)`: sort each column independently, pair them by rank, and return the sum of absolute differences. Give a pandas version and say how you'd do it in numpy.",
+    "answer": "```python\nimport pandas as pd\n\ndef pairwise_distance(path):\n    df = pd.read_csv(path, sep=\" \", header=None)\n    a = df[0].sort_values().reset_index(drop=True)\n    b = df[1].sort_values().reset_index(drop=True)\n    return int((a - b).abs().sum())\n```\nnumpy: `a, b = np.loadtxt(path, unpack=True)`, then `np.abs(np.sort(a) - np.sort(b)).sum()`. With irregular spacing, use `sep=r\"\\s+\"`.",
+    "keyPoints": [
+      "header=None so the first row is data, columns named 0 and 1",
+      "Sorts each column independently",
+      "reset_index(drop=True) (or .to_numpy()) before subtracting, because pandas aligns on labels",
+      "Vectorized abs and sum, with no Python loop",
+      "numpy alternative with loadtxt and np.sort"
+    ],
+    "explanation": "The trap is index alignment: without resetting the index, the sorted Series re-pair with their original partners.",
+    "source": "user-pdf",
+    "sourceId": "py-016"
+  },
+  {
+    "id": 497,
+    "topic": "python-and-data-for-test",
+    "subtopic": "pandas",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "What does this print?\n```python\nimport pandas as pd\ndf = pd.DataFrame({\n    \"station\": [\"A\", \"B\", \"A\", \"B\", \"C\", \"B\"],\n    \"vout\":    [3.31, 3.27, 3.35, 3.25, 3.30, 3.29],\n})\nstats = df.groupby(\"station\")[\"vout\"].agg([\"mean\", \"min\", \"count\"])\nprint(round(stats.loc[\"B\", \"mean\"], 3))\n```",
+    "answer": 3.27,
+    "tolerance": "±0.001",
+    "units": "V",
+    "explanation": "groupby splits the rows by station, `agg` computes each statistic per group, and the result is indexed by station with one column per statistic. Station B: (3.27 + 3.25 + 3.29) / 3 = 3.27.",
+    "source": "original",
+    "sourceId": "py-017"
+  },
+  {
+    "id": 498,
+    "topic": "python-and-data-for-test",
+    "subtopic": "pandas",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "`df` has a `vout` column. Which expression returns the rows outside the 3.2 V to 3.4 V limits?",
+    "choices": [
+      "`df[df[\"vout\"] < 3.2 | df[\"vout\"] > 3.4]`",
+      "`df[df[\"vout\"] < 3.2 or df[\"vout\"] > 3.4]`",
+      "`df[(df[\"vout\"] < 3.2) & (df[\"vout\"] > 3.4)]`",
+      "`df[(df[\"vout\"] < 3.2) | (df[\"vout\"] > 3.4)]`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Element-wise logic needs `|`, `&` and `~`. Python's `or` asks for a single True/False and raises \"truth value of a Series is ambiguous\". `|` binds tighter than `<`, so each comparison needs its own parentheses. `&` asks for values below 3.2 and above 3.4 at once, which is always empty.",
+    "source": "original",
+    "commonMistake": "Leaving out the parentheses. `|` binds tighter than `<`, so pandas evaluates `3.2 | df[\"vout\"]` first and errors.",
+    "sourceId": "py-018"
+  },
+  {
+    "id": 499,
+    "topic": "python-and-data-for-test",
+    "subtopic": "pandas",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Two samples are missing from a measurement log. What does this print?\n```python\nimport numpy as np, pandas as pd\ns = pd.Series([3.0, np.nan, 3.5, np.nan])\nprint(s.mean(), s.count(), len(s), s.isna().sum())\n```",
+    "choices": [
+      "`nan 2 4 2`",
+      "`3.25 2 4 2`",
+      "`1.625 2 4 2`",
+      "`3.25 4 4 2`"
+    ],
+    "answerIndex": 1,
+    "explanation": "pandas statistics skip NaN by default, so the mean uses only the two real samples. `count()` counts non-missing values; `len()` counts rows. Decide on purpose whether gaps should be dropped, filled (`fillna`, `ffill`) or flagged.",
+    "source": "original",
+    "commonMistake": "Treating NaN as zero and answering 1.625. pandas skips missing values unless you fill them first.",
+    "sourceId": "py-019"
+  },
+  {
+    "id": 500,
+    "topic": "python-and-data-for-test",
+    "subtopic": "pandas",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Board records are joined to test results. S3 was tested twice and S5 isn't in the board list. What does this print?\n```python\nimport pandas as pd\nboards = pd.DataFrame({\"serial\": [\"S1\", \"S2\", \"S3\", \"S4\"], \"rev\": [\"A\", \"A\", \"B\", \"B\"]})\nresults = pd.DataFrame({\"serial\": [\"S1\", \"S3\", \"S3\", \"S5\"], \"result\": [\"PASS\", \"FAIL\", \"PASS\", \"PASS\"]})\nm = boards.merge(results, on=\"serial\", how=\"left\")\nprint(len(m), m[\"result\"].isna().sum())\n```",
+    "choices": [
+      "`6 2`",
+      "`4 2`",
+      "`5 2`",
+      "`4 1`"
+    ],
+    "answerIndex": 2,
+    "explanation": "A left join keeps every board. S1 matches once, S3 matches twice (two rows), and S2 and S4 have no result, so they get NaN. S5 is dropped because it isn't on the left. Check row counts after every merge; duplicate keys multiply rows.",
+    "source": "original",
+    "commonMistake": "Expecting the row count to stay at 4. A left join keeps every left row but repeats it once per matching right row.",
+    "sourceId": "py-020"
+  },
+  {
+    "id": 501,
+    "topic": "python-and-data-for-test",
+    "subtopic": "pandas",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Corner data is reshaped to one row per temperature and one column per rail. What does this print?\n```python\nimport pandas as pd\ndf = pd.DataFrame({\n    \"temp_c\": [-40, -40, 25, 25, 85, 85, 85],\n    \"rail\":   [\"3V3\", \"1V8\", \"3V3\", \"1V8\", \"3V3\", \"1V8\", \"1V8\"],\n    \"v\":      [3.28, 1.78, 3.30, 1.80, 3.33, 1.75, 1.85],\n})\ntable = df.pivot_table(index=\"temp_c\", columns=\"rail\", values=\"v\", aggfunc=\"mean\")\nprint(table.shape, round(table.loc[85, \"1V8\"], 2))\n```",
+    "choices": [
+      "`(3, 2) 1.8`",
+      "`(3, 2) 1.85`",
+      "`(2, 3) 1.75`",
+      "`(7, 2) 1.8`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Three temperatures become rows and two rails become columns. The two 85 °C 1V8 readings are averaged to 1.8. `df.pivot` would raise a ValueError on that duplicate; `pivot_table` aggregates it.",
+    "source": "original",
+    "sourceId": "py-021"
+  },
+  {
+    "id": 502,
+    "topic": "python-and-data-for-test",
+    "subtopic": "pandas",
+    "difficulty": 3,
+    "type": "numeric",
+    "prompt": "A thermal logger samples every 10 s, starting at 08:00:30, for 360 samples (one hour). The data is averaged per minute. How many rows does the result have?\n```python\nimport pandas as pd\nidx = pd.date_range(\"2026-01-05 08:00:30\", periods=360, freq=\"10s\")\ndf = pd.DataFrame({\"temp_c\": range(360)}, index=idx)\nprint(len(df.resample(\"1min\").mean()))\n```",
+    "answer": 61,
+    "tolerance": "±0",
+    "explanation": "Bins are aligned to whole minutes. The data runs from 08:00:30 to 09:00:20, which touches 61 minute bins (08:00 through 09:00); the first and last are partial. `resample` needs a DatetimeIndex, so use `parse_dates` or `set_index` first.",
+    "source": "original",
+    "commonMistake": "Answering 60. The bins snap to whole minutes, so a start at 08:00:30 adds a partial bin at each end.",
+    "sourceId": "py-022"
+  },
+  {
+    "id": 503,
+    "topic": "python-and-data-for-test",
+    "subtopic": "numpy",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A vectorized limit check on six measurements. What does this print?\n```python\nimport numpy as np\nv = np.array([3.29, 3.41, 3.18, 3.33, 3.40, 3.36])\nlo, hi = 3.20, 3.40\nfails = (v < lo) | (v > hi)\nprint(fails.sum(), round(100 * fails.mean()))\n```",
+    "choices": [
+      "`2 33`",
+      "`3 50`",
+      "`4 67`",
+      "`2 0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Comparisons on an array give a boolean array; `sum` counts True values and `mean` gives the failing fraction. 3.41 and 3.18 fail; 3.40 is not greater than 3.40. This runs in compiled code, typically 50–100× faster than a Python loop over a million samples.",
+    "source": "original",
+    "commonMistake": "Counting 3.40 as a failure. The limit uses `>`, so a value exactly at the limit passes.",
+    "sourceId": "py-023"
+  },
+  {
+    "id": 504,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "`ThermalDataPoint` is an attrs class with `sensor` and `temp_c`. Calling `ThermalData().new_datapoint(ThermalDataPoint(\"U7\", 61.5))` crashes with `AttributeError: 'tuple' object has no attribute 'append'`. Which replacement for line 3 is right?\n```python numbered\n@attr.s(auto_attribs=True)\nclass ThermalData:\n    _points: list = ()\n\n    def new_datapoint(self, dp: ThermalDataPoint) -> str:\n        self._points.append(dp)\n```",
+    "choices": [
+      "`_points: tuple = ()`",
+      "`_points: list = None`",
+      "`_points: list = []`",
+      "`_points: list = attr.Factory(list)`"
+    ],
+    "answerIndex": 3,
+    "explanation": "`()` is an empty tuple, which has no `append`. `attr.Factory(list)` (or `attr.ib(factory=list)`) builds a fresh list for each instance. A literal `[]` is created once and shared by every instance, the same trap as a mutable default argument.",
+    "source": "user-pdf",
+    "commonMistake": "Writing `= []`. attrs evaluates it once, so every ThermalData shares one list and points leak between instances.",
+    "sourceId": "py-024"
+  },
+  {
+    "id": 505,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Leaving aside the `()` default on line 3, what is wrong with line 5 of this attrs class?\n```python numbered\n@attr.s(auto_attribs=True)\nclass ThermalData:\n    _points: list = ()\n\n    def new_datapoint(self, dp: ThermalDataPoint) -> str:\n        self._points.append(dp)\n```",
+    "choices": [
+      "It's annotated `-> str` but returns nothing; it should be `-> None`",
+      "`dp` should be annotated as `dict`",
+      "attrs classes don't allow annotated methods",
+      "`self` needs a type annotation"
+    ],
+    "answerIndex": 0,
+    "explanation": "Annotations aren't enforced at run time, so the code runs, but mypy flags it and readers expect a string back. A method that only mutates state returns None and should say so.",
+    "source": "user-pdf",
+    "sourceId": "py-025"
+  },
+  {
+    "id": 506,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A `ThermalData` object holds three points. What does this method print, and what's the fix?\n```python numbered\ndef to_console(self):\n    for dp in self._points:\n        print(self._points)\n```",
+    "choices": [
+      "The whole list, three times; print `dp` on line 3",
+      "The list once, then `StopIteration`",
+      "Nothing, because `dp` is never used",
+      "Each point once, as intended"
+    ],
+    "answerIndex": 0,
+    "explanation": "The loop runs once per point, but line 3 prints the entire list each time. Printing the loop variable `dp` gives one point per line.",
+    "source": "user-pdf",
+    "sourceId": "py-026"
+  },
+  {
+    "id": 507,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The object holds points U7 = 61.5, U9 = 58.0 and Q3 = 72.25, added in that order. What does `to_dict()` return?\n```python numbered\ndef to_dict(self):\n    for dp in self._points:\n        json_data = {}\n        json_data[dp.sensor] = dp.temp_c\n    return json_data\n```",
+    "choices": [
+      "`{'Q3': 72.25}`",
+      "`{'U7': 61.5}`",
+      "`{'U7': 61.5, 'U9': 58.0, 'Q3': 72.25}`",
+      "`{}`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Line 3 makes a new empty dict on every pass, so only the last point survives. Move `json_data = {}` above the loop. With no points at all, the current code also raises UnboundLocalError, because `json_data` is never assigned.",
+    "source": "user-pdf",
+    "sourceId": "py-027"
+  },
+  {
+    "id": 508,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Fix every bug in this class and explain each one. `to_dict` should map sensor name to temperature for all points.\n```python numbered\nimport attr\n\n@attr.s(auto_attribs=True)\nclass ThermalDataPoint:\n    sensor: str\n    temp_c: float\n\n@attr.s(auto_attribs=True)\nclass ThermalData:\n    _points: list = ()\n\n    def new_datapoint(self, dp: ThermalDataPoint) -> str:\n        self._points.append(dp)\n\n    def to_console(self):\n        for dp in self._points:\n            print(self._points)\n\n    def to_dict(self):\n        for dp in self._points:\n            json_data = {}\n            json_data[dp.sensor] = dp.temp_c\n        return json_data\n```",
+    "answer": "```python\n@attr.s(auto_attribs=True)\nclass ThermalData:\n    _points: list = attr.Factory(list)\n\n    def new_datapoint(self, dp: ThermalDataPoint) -> None:\n        self._points.append(dp)\n\n    def to_console(self) -> None:\n        for dp in self._points:\n            print(dp)\n\n    def to_dict(self) -> dict[str, float]:\n        return {dp.sensor: dp.temp_c for dp in self._points}\n```\nThe four bugs: a tuple default (no `append`, and `[]` would be shared), the wrong `-> str` annotation, printing the list instead of the point, and the dict rebuilt inside the loop. Use `json.dumps(td.to_dict())` if you need a JSON string.",
+    "keyPoints": [
+      "Default: attr.Factory(list), not () or []",
+      "new_datapoint annotated -> None",
+      "to_console prints dp, not the whole list",
+      "to_dict builds the dict once (comprehension), so all points are kept",
+      "Notes the empty-list UnboundLocalError in the original"
+    ],
+    "explanation": "Walk the class top to bottom and say what each line does; interviewers want to hear you reason, not just spot fixes.",
+    "source": "user-pdf",
+    "sourceId": "py-028"
+  },
+  {
+    "id": 509,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Each call is meant to start a fresh list. What does this print?\n```python\ndef log_fail(test, fails=[]):\n    fails.append(test)\n    return fails\n\nlog_fail(\"vout_ripple\")\nprint(log_fail(\"efficiency\"))\n```",
+    "choices": [
+      "`['efficiency']`",
+      "`None`",
+      "`TypeError: log_fail() missing 1 required positional argument: 'fails'`",
+      "`['vout_ripple', 'efficiency']`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Default values are evaluated once, when `def` runs, so every call that omits `fails` shares the same list. Use `fails=None` and `if fails is None: fails = []` inside the function.",
+    "source": "original",
+    "commonMistake": "Expecting `['efficiency']`. The default list is created once and reused, so it keeps growing across calls.",
+    "sourceId": "py-029"
+  },
+  {
+    "id": 510,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "This should find the largest sample-to-sample jump, in mV. What does it actually print?\n```python numbered\nsamples = [3.30, 3.31, 3.29, 3.36, 3.28]\npeak_step = 0\nfor i in range(1, len(samples) - 1):\n    peak_step = max(peak_step, abs(samples[i] - samples[i - 1]))\nprint(round(peak_step * 1000))\n```",
+    "answer": 70,
+    "tolerance": "±0",
+    "units": "mV",
+    "explanation": "The steps are 10, 20, 70 and 80 mV, but `range(1, len(samples) - 1)` stops at i = 3, so the last step (3.36 → 3.28) is never checked. Use `range(1, len(samples))`, or `np.abs(np.diff(samples)).max()`.",
+    "source": "original",
+    "commonMistake": "Answering 80, the intended result. The loop's upper bound is one short, so it never compares the last pair.",
+    "sourceId": "py-030"
+  },
+  {
+    "id": 511,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "What does this yield calculation print?\n```python\npassed, total = 47, 50\nyield_pct = passed // total * 100\nprint(yield_pct)\n```",
+    "choices": [
+      "`0`",
+      "`94`",
+      "`0.94`",
+      "`94.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`//` is floor division: 47 // 50 is 0, and 0 × 100 is 0. Use `/` (true division) to get 94.0, or `100 * passed // total` if you want a whole-number percentage.",
+    "source": "original",
+    "commonMistake": "Answering 94. Floor division runs first and truncates the ratio to 0 before the multiplication.",
+    "sourceId": "py-031"
+  },
+  {
+    "id": 512,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A protocol check compares a received frame with the expected bytes. What does this print?\n```python\nexpected = [0x1A, 0x2B]\nreceived = list(bytes([0x1A, 0x2B]))\nprint(received == expected, received is expected)\n```",
+    "choices": [
+      "`False True`",
+      "`False False`",
+      "`True True`",
+      "`True False`"
+    ],
+    "answerIndex": 3,
+    "explanation": "`==` compares contents; `is` compares identity (the same object in memory). Two separately built lists are equal but not the same object. Use `is` only for singletons such as None; small-integer caching makes `x is 5` look like it works until it doesn't.",
+    "source": "original",
+    "sourceId": "py-032"
+  },
+  {
+    "id": 513,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Find the bug",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The goal is to drop every reading above 3.40 V. What does this print?\n```python\nvout = [3.31, 3.45, 3.47, 3.29, 3.50]\nfor v in vout:\n    if v > 3.40:\n        vout.remove(v)\nprint(vout)\n```",
+    "choices": [
+      "`[3.31, 3.47, 3.29]`",
+      "`[3.31, 3.29, 3.5]`",
+      "`RuntimeError: list changed size during iteration`",
+      "`[3.31, 3.29]`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Removing an item shifts the rest left, but the loop's index still advances, so the element right after each removal is skipped (3.47 here). Build a new list instead: `vout = [v for v in vout if v <= 3.40]`.",
+    "source": "original",
+    "commonMistake": "Expecting `[3.31, 3.29]`. Lists don't raise on modification during a loop; they silently skip the next element.",
+    "sourceId": "py-033"
+  },
+  {
+    "id": 514,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Logs & files",
+    "difficulty": 2,
+    "type": "open",
+    "prompt": "Write a script that searches a folder and all its subfolders for `.log` files and prints every line containing \"error\" in any capitalisation, with the file name and line number. Then make it faster for thousands of files on a network share using `ThreadPoolExecutor`.",
+    "answer": "```python\nfrom concurrent.futures import ThreadPoolExecutor\nfrom pathlib import Path\n\ndef scan(path):\n    hits = []\n    try:\n        with path.open(errors=\"replace\") as f:\n            for n, line in enumerate(f, start=1):\n                if \"error\" in line.lower():\n                    hits.append(f\"{path}:{n}: {line.rstrip()}\")\n    except OSError as e:\n        hits.append(f\"{path}: could not read ({e})\")\n    return hits\n\ndef find_errors(root, workers=8):\n    files = list(Path(root).rglob(\"*.log\"))\n    with ThreadPoolExecutor(max_workers=workers) as pool:\n        for hits in pool.map(scan, files):\n            for h in hits:\n                print(h)\n```\nThe single-threaded version is just `for p in files: print(*scan(p), sep=\"\\n\")`. Threads help because the work is I/O-bound: while one thread waits on the disk or network, others run. `pool.map` keeps output in file order. For CPU-heavy parsing, use `ProcessPoolExecutor` instead (the GIL).",
+    "keyPoints": [
+      "Recursive search: Path.rglob('*.log') or os.walk",
+      "enumerate(f, start=1) for 1-based line numbers",
+      "Case-insensitive match with line.lower() or re.IGNORECASE",
+      "try/except OSError so one bad file doesn't stop the scan",
+      "Reads line by line instead of loading huge files",
+      "ThreadPoolExecutor for I/O-bound work, and why processes suit CPU-bound work"
+    ],
+    "explanation": "Asked as a two-parter: a correct simple version first, then concurrency. Say why threads help here.",
+    "source": "user-pdf",
+    "sourceId": "py-034"
+  },
+  {
+    "id": 515,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Logs & files",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "Which call finds the `.log` files in `logs/` and in all of its subfolders?",
+    "choices": [
+      "`Path(\"logs\").rglob(\"*.log\")`",
+      "`Path(\"logs/*.log\").exists()`",
+      "`[f for f in os.listdir(\"logs\") if f.endswith(\".log\")]`",
+      "`Path(\"logs\").glob(\"*.log\")`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`rglob` (equivalently `glob(\"**/*.log\")`) recurses; plain `glob(\"*.log\")` and `os.listdir` look at one level only. The classic alternative is `os.walk(root)`, which yields (dirpath, dirnames, filenames) for every folder.",
+    "source": "original",
+    "sourceId": "py-035"
+  },
+  {
+    "id": 516,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Logs & files",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "This should report error lines with 1-based line numbers. What does it print, and what fixes it?\n```python\nlines = [\"boot ok\", \"ERROR: vout low\", \"retry\", \"Error: timeout\"]\nfor n, line in enumerate(lines):\n    if \"error\" in line:\n        print(n, line)\n```",
+    "choices": [
+      "`2 ERROR: vout low` and `4 Error: timeout`; nothing needs fixing",
+      "Nothing; use `enumerate(lines, start=1)` and test `\"error\" in line.lower()`",
+      "`1 ERROR: vout low` and `3 Error: timeout`; nothing needs fixing",
+      "Nothing; only `start=1` is missing"
+    ],
+    "answerIndex": 1,
+    "explanation": "`in` is case-sensitive, so neither \"ERROR\" nor \"Error\" matches. `enumerate` counts from 0 unless you pass `start=1`, and editors number lines from 1.",
+    "source": "original",
+    "sourceId": "py-036"
+  },
+  {
+    "id": 517,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Logs & files",
+    "difficulty": 2,
+    "type": "numeric",
+    "prompt": "A regex pulls output voltages from a log. How many values does it find?\n```python\nimport re\nlog = \"\"\"12:00:01 VOUT=3.301V IOUT=1.20A\n12:00:02 VOUT=3.297V IOUT=1.22A\n12:00:03 vout=3.310V IOUT=1.19A\n12:00:04 VOUT=3.305V IOUT=1.21A\"\"\"\nvals = [float(m.group(1)) for m in re.finditer(r\"VOUT=(\\d+\\.\\d+)V\", log)]\nprint(len(vals))\n```",
+    "answer": 3,
+    "tolerance": "±0",
+    "explanation": "The third line is written in lower case, and the pattern is case-sensitive. Pass `re.IGNORECASE`. `group(1)` is the text captured by the parentheses, which `float()` converts.",
+    "source": "original",
+    "commonMistake": "Answering 4. Regex matching is case-sensitive by default, so `vout=` doesn't match `VOUT=`.",
+    "sourceId": "py-037"
+  },
+  {
+    "id": 518,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Logs & files",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "On Windows, this CSV opens in Excel with a blank row between every record. Why?\n```python\nimport csv\nrows = [(\"serial\", \"vout\"), (\"SN1\", 3.30), (\"SN2\", 3.28)]\nwith open(\"out.csv\", \"w\") as f:\n    csv.writer(f).writerows(rows)\n```",
+    "choices": [
+      "`writerows` should be `writerow`",
+      "It needs `quoting=csv.QUOTE_ALL`",
+      "Tuples must be converted to lists first",
+      "The file wasn't opened with `newline=\"\"`, so each `\\r\\n` from the csv module becomes `\\r\\r\\n`"
+    ],
+    "answerIndex": 3,
+    "explanation": "The csv module writes its own `\\r\\n` line endings. In text mode on Windows, Python translates the `\\n` again, so you get `\\r\\r\\n`. Always open CSV files with `open(path, \"w\", newline=\"\")`.",
+    "source": "original",
+    "sourceId": "py-038"
+  },
+  {
+    "id": 519,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Logs & files",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "`missing_limits.txt` doesn't exist. What does this print?\n```python\ndef read_limits(path):\n    try:\n        with open(path) as f:\n            return f.read()\n    except OSError:\n        print(\"disk problem\")\n    except FileNotFoundError:\n        print(\"no limits file\")\n\nread_limits(\"missing_limits.txt\")\n```",
+    "choices": [
+      "`disk problem`",
+      "`disk problem, then no limits file`",
+      "`Nothing; it raises FileNotFoundError`",
+      "`no limits file`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`except` clauses are tried in order, and FileNotFoundError is a subclass of OSError, so the first clause catches it and the second can never run. Put the most specific exception first.",
+    "source": "original",
+    "commonMistake": "Picking \"no limits file\". The broader OSError handler comes first and catches the subclass before the specific one is checked.",
+    "sourceId": "py-039"
+  },
+  {
+    "id": 520,
+    "topic": "python-and-data-for-test",
+    "subtopic": "Threads",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "Which task gets the biggest speed-up from `ThreadPoolExecutor(max_workers=8)` in standard CPython?",
+    "choices": [
+      "Sorting a list of one million floats",
+      "Summing a 10-million-element numpy array",
+      "Querying 40 networked instruments over SCPI, each spending about 0.5 s waiting for its reply",
+      "Running a pure-Python FFT on 40 large captures"
+    ],
+    "answerIndex": 2,
+    "explanation": "Threads overlap waiting: while one thread blocks on a socket or disk, the GIL is released and others run, so 40 half-second queries take about 40 × 0.5 / 8 = 2.5 s instead of 20 s. Pure-Python CPU work holds the GIL, so use `ProcessPoolExecutor` for it; numpy and sort are already single fast calls.",
+    "source": "original",
+    "commonMistake": "Reaching for threads to speed up CPU-bound Python. The GIL lets only one thread run Python bytecode at a time, so use processes.",
+    "sourceId": "py-040"
+  }
+]

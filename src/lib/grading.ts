@@ -87,6 +87,11 @@ export function checkNumeric(q: Question, raw: string): boolean {
   return Math.abs(got - want) <= Math.abs(want) * tol.value + 1e-12;
 }
 
+export function isExact(q: Question): boolean {
+  const t = toleranceFor(q);
+  return t.value === 0;
+}
+
 export function toleranceLabel(q: Question): string {
   const t = toleranceFor(q);
   return t.kind === 'rel' ? `±${+(t.value * 100).toFixed(2)}%` : `±${t.value}${q.units ? ' ' + q.units : ''}`;

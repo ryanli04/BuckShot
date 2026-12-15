@@ -67,6 +67,9 @@ for (const { file, questions } of loadQuestionFiles()) {
       else if (!q.commonMistake.trim()) err(where, 'commonMistake is empty; omit the field instead');
       else if (q.commonMistake.length > COMMON_MISTAKE_MAX) warn(where, `commonMistake is ${q.commonMistake.length} chars; keep it under ${COMMON_MISTAKE_MAX}`);
     }
+    for (const [field, v] of Object.entries({ prompt: q.prompt, explanation: q.explanation, answer: q.answer, commonMistake: q.commonMistake, ...Object.fromEntries((q.choices ?? []).map((c, k) => [`choices[${k}]`, c])) })) {
+      if (typeof v === 'string' && (v.match(/```/g)?.length ?? 0) % 2) err(where, `${field} has an unclosed \`\`\` code fence`);
+    }
     if (q.common_mistake !== undefined) err(where, 'use camelCase `commonMistake`, not `common_mistake`');
     if (q.image !== undefined) checkImage(where, q.image);
 

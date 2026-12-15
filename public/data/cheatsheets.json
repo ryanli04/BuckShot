@@ -859,6 +859,65 @@
     ]
   },
   {
+    "topic": "python-and-data-for-test",
+    "title": "Python & Data for Test",
+    "blurb": "Dictionaries for lookup, counting and grouping; pandas and numpy for measurement logs; and the bugs interviewers plant in short snippets.",
+    "sections": [
+      {
+        "heading": "Key snippets",
+        "items": [
+          {
+            "label": "Nested lookup with defaults",
+            "note": "```python\nprice = menu.get(drink, {}).get(size, 0.0)\n```"
+          },
+          {
+            "label": "Count and group",
+            "note": "```python\nCounter(codes).most_common(3)\ngroups = defaultdict(list)\nfor station, v in rows:\n    groups[station].append(v)\n```"
+          },
+          {
+            "label": "Filter, invert, merge",
+            "note": "```python\nfails = {k: v for k, v in d.items() if v > lim}\ninv = {v: k for k, v in d.items()}  # dup values collapse\ncfg = defaults | overrides           # right side wins\n```"
+          },
+          {
+            "label": "Read, sort, realign",
+            "note": "```python\ndf = pd.read_csv(p, sep=\" \", header=None)\na = df[0].sort_values().reset_index(drop=True)\n```"
+          },
+          {
+            "label": "Limits and group stats",
+            "note": "```python\nbad = df[(df.v < lo) | (df.v > hi)]\ndf.groupby(\"station\")[\"v\"].agg([\"mean\", \"max\"])\n```"
+          },
+          {
+            "label": "Join, reshape, resample",
+            "note": "```python\nm = a.merge(b, on=\"serial\", how=\"left\")\nt = df.pivot_table(index=\"temp\", columns=\"rail\", values=\"v\")\ndf.set_index(\"ts\").resample(\"1min\").mean()\n```"
+          },
+          {
+            "label": "Recursive log search",
+            "note": "```python\nfor p in Path(root).rglob(\"*.log\"):\n    with p.open(errors=\"replace\") as f:\n        for n, line in enumerate(f, start=1):\n            if \"error\" in line.lower():\n                print(f\"{p}:{n}: {line.rstrip()}\")\n```"
+          },
+          {
+            "label": "Threads for I/O",
+            "note": "```python\nwith ThreadPoolExecutor(max_workers=8) as pool:\n    results = list(pool.map(query, instruments))\n```"
+          }
+        ]
+      },
+      {
+        "heading": "Concepts to know cold",
+        "items": [],
+        "bullets": [
+          "`d[k]` raises KeyError; `d.get(k, default)` doesn't; reading a missing key on a defaultdict inserts it",
+          "Build the result dict once, before the loop, not inside it",
+          "Mutable defaults (`def f(x=[])`, attrs `= []`) are shared: use None or `attr.Factory(list)`",
+          "pandas aligns on index labels: `reset_index(drop=True)` or `.to_numpy()` before positional maths",
+          "Use `|`, `&`, `~` with parentheses on Series, never `and`/`or`",
+          "pandas stats skip NaN; `count()` ≠ `len()`; check row counts after merges",
+          "`//` floors, `is` checks identity, and removing from a list while looping skips items",
+          "`enumerate(f, start=1)`, `line.lower()` or `re.IGNORECASE`, `open(..., newline=\"\")` for CSV",
+          "Threads for I/O-bound waits; processes for CPU-bound Python (GIL)"
+        ]
+      }
+    ]
+  },
+  {
     "topic": "behavioral-and-design",
     "title": "Behavioral & Design",
     "blurb": "Think aloud, structure answers, quantify, and own your part. Clarify requirements before designing.",

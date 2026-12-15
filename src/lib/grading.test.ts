@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkNumeric, expectedNumeric, parseNumeric, toleranceFor } from './grading';
+import { checkNumeric, expectedNumeric, isExact, parseNumeric, toleranceFor } from './grading';
 import type { Question } from './types';
 
 const q = (over: Partial<Question>): Question => ({
@@ -64,6 +64,13 @@ describe('tolerance', () => {
     expect(checkNumeric(q({ answer: 2.5, tolerance: '±0.1', units: 'A' }), '2.58 A')).toBe(true);
     expect(checkNumeric(q({ answer: 65536, tolerance: '±0.5', units: 'levels' }), '65536')).toBe(true);
     expect(checkNumeric(q({ answer: 65536, tolerance: '±0.5', units: 'levels' }), '65537')).toBe(false);
+  });
+  it('treats ±0 as an exact answer', () => {
+    const exact = q({ answer: 13, tolerance: '±0' });
+    expect(isExact(exact)).toBe(true);
+    expect(isExact(q({ tolerance: 0.03 }))).toBe(false);
+    expect(checkNumeric(exact, '13')).toBe(true);
+    expect(checkNumeric(exact, '12.9')).toBe(false);
   });
 });
 

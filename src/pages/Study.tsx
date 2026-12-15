@@ -32,7 +32,10 @@ export default function Study() {
               <h3>{c.title}</h3>
               {c.blurb && <p>{c.blurb}</p>}
               <footer>
-                <span>{c.sections.reduce((s, x) => s + x.items.length, 0)} formulas</span>
+                <span>
+                  {c.sections.reduce((s, x) => s + x.items.length, 0)}{' '}
+                  {c.sections.some((x) => x.items.some((i) => i.tex)) ? 'formulas' : 'snippets'}
+                </span>
                 <span>{count(c.topic)} questions</span>
               </footer>
             </Link>

@@ -90,6 +90,11 @@
     "description": "Python + SCPI/PyVISA to sweep, log and judge; byte/bit manipulation for device protocols."
   },
   {
+    "id": "python-and-data-for-test",
+    "name": "Python & Data for Test",
+    "description": "Dictionaries for lookup, counting and grouping; pandas and numpy for measurement logs; and the bugs interviewers plant in short snippets."
+  },
+  {
     "id": "behavioral-and-design",
     "name": "Behavioral & Design",
     "description": "Think aloud, structure answers, quantify, and own your part. Clarify requirements before designing."
