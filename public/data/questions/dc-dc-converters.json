@@ -453,13 +453,14 @@
     "subtopic": "Inductor ripple",
     "difficulty": 2,
     "type": "numeric",
-    "prompt": "A 12 V to 3.3 V buck runs at 500 kHz with a 4.7 µH inductor. What is the peak-to-peak inductor ripple current, in A?",
+    "prompt": "A 5 V to 1 V buck runs at 1 MHz with a 1 µH inductor. What is the peak-to-peak inductor ripple current, in A?",
     "image": "buck-converter.svg",
-    "answer": 1.018085,
+    "answer": 0.8,
     "tolerance": 0.03,
     "units": "A",
-    "explanation": "ΔI = (Vin − Vout)·D/(L·fsw) = 8.7 × 0.275/(4.7 µH × 500 kHz) ≈ 1.02 A. A common target is 20–40% of full-load current.",
+    "explanation": "D = Vout/Vin = 0.2, so the on-time is 0.2 × 1 µs = 0.2 µs. During it the inductor sees Vin − Vout = 4 V, so ΔI = V·t/L = 4 V × 0.2 µs / 1 µH = 0.8 A, the same as (Vin − Vout)·D/(L·fsw). A common target is 20–40% of full-load current.",
     "source": "web",
+    "commonMistake": "Using Vin instead of Vin − Vout across the inductor during the on-time (1.0 A). The output voltage sits on the inductor's other end.",
     "sourceId": "dcdc-027"
   },
   {
@@ -1097,13 +1098,14 @@
     "subtopic": "Boost",
     "difficulty": 3,
     "type": "numeric",
-    "prompt": "In the boost shown (5 V to 12 V, D ≈ 0.583, 1 MHz), the inductor is 2.2 µH. What is the peak-to-peak inductor ripple current, in A?",
+    "prompt": "In the boost shown (5 V to 10 V, 250 kHz), the inductor is 10 µH. What is the peak-to-peak inductor ripple current, in A?",
     "image": "boost-converter.svg",
-    "answer": 1.325758,
+    "answer": 1,
     "tolerance": 0.03,
     "units": "A",
-    "explanation": "During on-time, VL = Vin, so ΔI = Vin·D/(L·fsw) = 5 × 0.583/(2.2 µH × 1 MHz) ≈ 1.33 A.",
+    "explanation": "D = 1 − Vin/Vout = 0.5, so the on-time is 0.5 × 4 µs = 2 µs. While the switch is on, the inductor sits straight across the input, so V_L = Vin = 5 V and ΔI = V_L·t_on/L = 5 V × 2 µs / 10 µH = 1 A.",
     "source": "original",
+    "commonMistake": "Using Vout across the inductor during the on-time (2 A). With the switch on, the inductor connects only between Vin and ground.",
     "sourceId": "dcdc-055"
   },
   {
@@ -1292,12 +1294,16 @@
     "topic": "dc-dc-converters",
     "subtopic": "Boost RHP zero",
     "difficulty": 3,
-    "type": "numeric",
-    "prompt": "A boost converter steps 5 V up to 12 V at 1 A (a 12 Ω load) in CCM with L = 4.7 µH. Its control-to-output response has a right-half-plane zero at f = (1 − D)²·R/(2π·L). Where is that zero, in kHz?",
-    "answer": 70.547404,
-    "tolerance": 0.03,
-    "units": "kHz",
-    "explanation": "D = 1 − 5/12 ≈ 0.583, so (1 − D)² ≈ 0.174 and f = 0.174 × 12/(2π × 4.7 µH) ≈ 70.5 kHz. Turning the switch on to deliver more energy first cuts off the diode current, so the output dips before it rises. That's an RHP zero: rising gain like a zero but phase lag like a pole. Compensation can't cancel it, so crossover is kept at about 1/5 to 1/10 of the worst-case value, which is at maximum load and minimum Vin. Type II compensation is usual for current-mode boosts; voltage-mode needs Type III for the LC double pole.",
+    "type": "mcq",
+    "prompt": "A CCM boost converter's control-to-output response has a right-half-plane (RHP) zero at f = (1 − D)²·R_load/(2π·L). Why does it limit how fast the loop can be, and at which operating point is it worst?",
+    "choices": [
+      "It comes from the output capacitor's ESR, so low-ESR ceramics remove it. It sits lowest at high Vin, where D is small",
+      "It exists only in discontinuous conduction, so it disappears once the converter runs in CCM at full load. A larger inductor pushes it higher",
+      "It adds phase lead like an ordinary zero, so placing crossover just above it improves phase margin. It sits lowest at light load, where R_load is largest",
+      "Raising the duty cycle first shortens the time the diode delivers current, so the output dips before it rises. The RHP zero adds phase lag that compensation can't cancel, and it sits lowest at heavy load (small R_load) and low Vin (large D)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Turning the switch on for longer stores more energy in the inductor, but during that extra on-time the diode isn't feeding the output, so the output first dips and only rises later, once the inductor current has grown. That's an RHP zero: rising gain like a zero but phase lag like a pole. From the formula, (1 − D)² and R_load are smallest, and L largest, at maximum load and minimum Vin, so that's the worst case. Compensation can't cancel it, so crossover is kept at about 1/5 to 1/10 of its worst-case frequency. A smaller inductor raises it, at the cost of more ripple. Buck converters don't have one, because their switch feeds the output path directly.",
     "source": "Inspired by hwinterview.com",
     "commonMistake": "Treating it like an ordinary zero that adds phase lead and can be used or cancelled. It adds phase lag, so the only fix is keeping crossover well below it.",
     "sourceId": "dcdc-066"
@@ -1320,5 +1326,62 @@
     "source": "Inspired by hwinterview.com",
     "commonMistake": "Making ±2.5 V around a 2.5 V virtual ground and calling it a negative rail. That only works if every circuit on the board, including the ADC and MCU, uses mid-rail as its reference.",
     "sourceId": "dcdc-067"
+  },
+  {
+    "id": 524,
+    "topic": "dc-dc-converters",
+    "subtopic": "Inductor ripple",
+    "difficulty": 1,
+    "type": "mcq",
+    "prompt": "A CCM buck converts 12 V to 3.3 V with 1 A peak-to-peak inductor ripple at a 4 A load. The load drops to 2 A while Vin, Vout, L and f_sw stay the same. What happens to the ripple current?",
+    "choices": [
+      "It doubles, because the inductor stores less energy",
+      "It halves to about 0.5 A, because ripple is a fixed percentage of the load",
+      "It stays at about 1 A peak-to-peak; only the average (DC) inductor current drops",
+      "It drops to zero, because the converter enters discontinuous conduction"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ripple comes from the volt-seconds across the inductor: during the on-time it sees Vin − Vout for D/f_sw, so ΔI = (Vin − Vout)·D/(L·f_sw). None of those depend on load current, so the triangle keeps its height and slides down with the average. The converter enters DCM (in an asynchronous design) only once the load falls below half the ripple, 0.5 A here. A synchronous buck in forced-PWM mode keeps going and lets the inductor current go negative instead.",
+    "source": "original",
+    "commonMistake": "Treating ripple as a percentage of load current. Designers choose about 30% of full load when sizing L, but once L is fixed the ripple depends only on voltages, L and f_sw.",
+    "sourceId": "dcdc-068"
+  },
+  {
+    "id": 525,
+    "topic": "dc-dc-converters",
+    "subtopic": "Efficiency vs load",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A buck's efficiency is low at light load, peaks somewhere in the middle of its range and falls again toward full load. What explains that shape?",
+    "choices": [
+      "The output capacitor's ESR loss is largest at light load and shrinks as load current rises",
+      "The duty cycle moves a lot with load, and a buck is most efficient at 50% duty",
+      "The inductor saturates at both light load and full load, but not in between, so efficiency peaks mid-range",
+      "Fixed losses (gate drive, switching transitions, controller quiescent current, core loss) barely change with load, so they dominate at light load; I²R conduction losses grow with the square of current and dominate at heavy load. Efficiency peaks near where the two are comparable"
+    ],
+    "answerIndex": 3,
+    "explanation": "Loss = (fixed) + (∝ I) + (∝ I²). At light load the output power is small but the fixed losses still flow, so efficiency is poor; that's why many controllers switch to PFM or skip mode there, cutting the number of switching events. At high load the I²R terms (FET RDS(on), inductor DCR, copper) grow faster than output power, so efficiency falls again. Fixed losses point toward lower f_sw and lower gate charge; I²R losses point toward lower RDS(on), lower DCR and more copper. Where the peak should sit depends on where the product spends its time.",
+    "source": "original",
+    "commonMistake": "Blaming the duty cycle. In CCM the duty cycle is set by Vout/Vin and barely moves with load; the shape comes from fixed losses versus I² losses.",
+    "sourceId": "dcdc-069"
+  },
+  {
+    "id": 526,
+    "topic": "dc-dc-converters",
+    "subtopic": "Control modes",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "Compare voltage-mode, peak-current-mode and constant-on-time (COT) control for a buck converter. What does each trade off, and why is the loop's crossover frequency usually kept at a tenth of the switching frequency or lower?",
+    "answer": "Voltage mode: the error amplifier's output is compared with a fixed ramp to set the duty cycle. It's a single loop with good noise immunity that works well at small duty cycles, but the output LC filter's double pole gives a sharp 180° phase drop, so it needs Type III compensation. Line response is slow unless the ramp scales with Vin, and there is no built-in cycle-by-cycle current limit. Peak current mode: an inner loop turns the switch off when the sensed inductor current reaches the error amplifier's command. The inductor then behaves like a controlled current source, so the plant is roughly first order and Type II compensation is enough. It gives inherent cycle-by-cycle current limiting, good line rejection and easy current sharing between phases. It needs clean current sensing (leading-edge blanking, a minimum on-time) and slope compensation above 50% duty to stop subharmonic oscillation. COT: a fixed on-time pulse fires whenever the output (its ripple) falls below the reference. Load-step response is very fast because the next pulse can start immediately, compensation is minimal and light-load efficiency is good, since frequency naturally drops. The cost is a frequency that varies with load and line (an EMI planning issue) and the need for enough ripple at the feedback node; with ceramic output capacitors that means ripple injection. Crossover: the modulator is a sampled system that updates once per cycle, adding delay and phase lag that grow toward f_sw/2, and the switching ripple in the feedback signal must be well attenuated so it doesn't disturb the duty cycle. Keeping crossover at about f_sw/10 (up to f_sw/5) keeps that lag and ripple out of the phase margin. Pushing crossover higher gives a faster transient at the cost of margin, and a boost's RHP zero lowers the ceiling further.",
+    "keyPoints": [
+      "Voltage mode: fixed ramp, simple and noise-tolerant, but the LC double pole needs Type III compensation and there's no built-in current limit",
+      "Peak current mode: an inner current loop makes the plant first order (Type II), with inherent cycle-by-cycle current limiting and phase sharing; it needs slope compensation above 50% duty and clean current sensing",
+      "COT: very fast transient response and good light-load efficiency, at the cost of a variable frequency and the need for ripple at the feedback node",
+      "Crossover around f_sw/10 or lower, because the modulator samples once per cycle (delay and phase lag near f_sw/2) and switching ripple must not reach the duty-cycle decision",
+      "Higher crossover means a faster load-step response but less phase margin"
+    ],
+    "explanation": "Interviewers mostly want the trade-offs and the sampling argument, not compensation math. Tie each mode to what it means on the bench: compensation complexity, current limiting, transient speed and EMI.",
+    "source": "original",
+    "sourceId": "dcdc-070"
   }
 ]

@@ -254,14 +254,19 @@
     "topic": "ldos-vs-switchers",
     "subtopic": "Feedback divider",
     "difficulty": 3,
-    "type": "numeric",
-    "prompt": "Same LDO (Vref = 0.8 V, R1 = 31.6 kΩ, R2 = 10 kΩ, both ±1%). What is the worst-case maximum output from resistor tolerance alone, in V?",
+    "type": "mcq",
+    "prompt": "Same LDO (Vref = 0.8 V, top resistor R1 = 31.6 kΩ, bottom resistor R2 = 10 kΩ, both ±1%). Which resistor corner gives the highest output, and roughly how far above nominal is it?",
     "image": "ldo-block.svg",
-    "answer": 3.379071,
-    "tolerance": 0.005,
-    "units": "V",
-    "explanation": "Worst case high: R1 at +1% and R2 at −1%: 0.8 × (1 + 31.916/9.9) ≈ 3.379 V (nominal 3.328 V). Add the reference tolerance (often ±1–2%) for the full error budget.",
+    "choices": [
+      "R1 at +1% and R2 at −1%: the ratio R1/R2 rises about 2%, and the output about 1.5%",
+      "R1 and R2 both at +1%: the output rises about 2%",
+      "R1 at −1% and R2 at +1%: the output rises about 2%",
+      "R1 and R2 both at −1%: the divider draws more current, so the output rises about 1%"
+    ],
+    "answerIndex": 0,
+    "explanation": "Vout = Vref·(1 + R1/R2), so only the ratio matters. Matched errors (both high or both low) cancel. The output is highest with the top resistor high and the bottom low: the ratio rises by about 1% + 1% = 2%. Only the R1/R2 part of (1 + R1/R2) moves, and that part is about 3.2 of the 4.2 total, so Vout rises by about 2% × 3.2/4.2 ≈ 1.5% (about 3.33 V → 3.38 V). The reference's own tolerance (often ±1–2%) adds on top of this, directly.",
     "source": "original",
+    "commonMistake": "Assuming both resistors high gives the highest output. Matched errors cancel in the ratio; the worst case is the top resistor high and the bottom one low.",
     "sourceId": "ldo-015"
   },
   {
@@ -306,13 +311,13 @@
     "subtopic": "Harness drop and hold-up",
     "difficulty": 2,
     "type": "numeric",
-    "prompt": "A vehicle module draws a constant 0.5 A from a 12.0 V battery through 6 m of wire out and 6 m back (53 mΩ/m per conductor). A reverse-blocking ideal diode (no drop) feeds its input capacitor, and its regulator keeps working down to 6.0 V. What capacitance rides through a 10 ms supply dropout, in µF?",
-    "answer": 879.971841,
+    "prompt": "A vehicle module draws a constant 0.5 A from a 12 V battery, and its harness drops 1 V at that current. A reverse-blocking ideal diode (no drop) feeds its input capacitor, and its regulator keeps working down to 6 V. What capacitance rides through a 10 ms supply dropout, in µF?",
+    "answer": 1000,
     "tolerance": 0.03,
     "units": "µF",
-    "explanation": "Harness drop: 12 m × 53 mΩ/m = 0.636 Ω, × 0.5 A = 0.32 V, so the capacitor starts at about 11.68 V. With a constant-current load, C = I·t/ΔV = 0.5 A × 10 ms / (11.68 − 6.0) V ≈ 880 µF. A constant-power load (a switching regulator) draws more current as the voltage falls, so use energy instead: C = 2·P·t/(V1² − V2²). The diode stops the capacitor from feeding other loads on the harness during the dropout.",
+    "explanation": "The capacitor starts at 12 − 1 = 11 V and may fall to 6 V, so ΔV = 5 V. With a constant-current load, C = I·t/ΔV = 0.5 A × 10 ms / 5 V = 1,000 µF. A constant-power load (a switching regulator) draws more current as the voltage falls, so use energy instead: C = 2·P·t/(V1² − V2²). The diode stops the capacitor from feeding other loads on the harness during the dropout.",
     "source": "Inspired by hwinterview.com",
-    "commonMistake": "Sizing as if the capacitor can drain to 0 V (≈430 µF). Only the charge between the starting voltage and the regulator's 6 V minimum is usable.",
+    "commonMistake": "Sizing as if the capacitor can drain to 0 V (≈450 µF). Only the charge between the starting voltage and the regulator's 6 V minimum is usable.",
     "sourceId": "ldo-018"
   },
   {
@@ -321,13 +326,13 @@
     "subtopic": "Battery life",
     "difficulty": 2,
     "type": "numeric",
-    "prompt": "A wearable runs from a 300 mAh cell. Every minute it wakes for 2 s at 15 mA and sleeps the remaining 58 s at 20 µA. Its always-on regulators add 5 µA of quiescent current. Ignoring regulator efficiency and self-discharge, how many days does the battery last?",
-    "answer": 23.839797,
+    "prompt": "A wearable runs from a 300 mAh cell. It wakes for 1 s out of every 50 s at 24 mA and otherwise sleeps at 15 µA. Its always-on regulators add 5 µA of quiescent current. Ignoring regulator efficiency and self-discharge, how many days does the battery last?",
+    "answer": 25.015009,
     "tolerance": 0.03,
     "units": "days",
-    "explanation": "Average current = 15 mA × 2/60 + 0.020 mA × 58/60 + 0.005 mA = 0.500 + 0.019 + 0.005 ≈ 0.524 mA. 300 mAh / 0.524 mA ≈ 572 h ≈ 23.8 days. The active bursts are 95% of the budget, so shortening wake time or active current matters far more than sleep current here. In a real power tree, choose each rail's regulator for its load: a buck for high-current rails, low-Iq LDOs or load switches for rails that sleep, and account for efficiency and cell capacity at temperature.",
+    "explanation": "Average current = 24 mA × 1/50 + 15 µA + 5 µA ≈ 0.48 + 0.02 = 0.5 mA (the sleep term is really 49/50 of 15 µA, a negligible difference). 300 mAh / 0.5 mA = 600 h = 25 days. The active bursts are 96% of the budget, so shortening wake time or active current matters far more than sleep current here. In a real power tree, choose each rail's regulator for its load: a buck for high-current rails, low-Iq LDOs or load switches for rails that sleep, and account for efficiency and cell capacity at temperature.",
     "source": "Inspired by hwinterview.com",
-    "commonMistake": "Budgeting from the sleep current because the device sleeps 97% of the time. The 2 s bursts average 0.5 mA, which is 20× the sleep and quiescent current combined.",
+    "commonMistake": "Budgeting from the sleep current because the device sleeps 98% of the time. The 1 s bursts average 0.48 mA, which is 24× the sleep and quiescent current combined.",
     "sourceId": "ldo-019"
   }
 ]

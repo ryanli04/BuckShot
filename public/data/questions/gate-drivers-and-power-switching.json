@@ -257,5 +257,82 @@
     "explanation": "The series resistor limits peak GPIO current and damps ringing in the gate loop (parasitic oscillation from trace inductance and FET capacitance). The pull-down defines the default state and bleeds off charge from leakage or dv/dt coupled through Cgd. Put it close to the FET. 100 Ω into 10 kΩ still delivers 99% of the GPIO voltage to the gate.",
     "source": "Inspired by montychoy.com hardware internship list",
     "sourceId": "gate-014"
+  },
+  {
+    "id": 521,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "MOSFET loss",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A synchronous buck converts 12 V to 1 V at 20 A, so its duty cycle is about 8%. Why is the high-side FET usually a small, low-gate-charge part while the low-side FET is a large, low-RDS(on) part?",
+    "choices": [
+      "Only the low-side FET has to block the full input voltage, so it needs the larger die",
+      "The high-side FET's bootstrap supply can deliver only a small gate charge, and that is the only reason for the split",
+      "The high-side FET carries much less current than the low-side FET while it is on, so it can be smaller",
+      "The high-side FET conducts for only about 8% of each cycle but hard-switches the full 12 V every cycle, so switching loss dominates it; the low-side FET conducts for about 92% of the cycle and switches with almost no voltage across it, so conduction loss dominates it"
+    ],
+    "answerIndex": 3,
+    "explanation": "While on, each FET carries the full inductor current. Conduction loss is I²·RDS(on)×(fraction of time on), so at D ≈ 8% the high-side conduction loss is small, while the low-side FET carries the current for about 92% of the time. Switching loss, roughly ½·Vin·I·(t_r + t_f)·f_sw, lands almost entirely on the high-side FET, because the low-side FET turns on and off while its body diode is already clamping it near 0 V. A bigger die lowers RDS(on) but raises gate charge and capacitance, so each position gets the die size that balances its own losses. Near 50% duty, for example 5 V → 2.5 V, the two FETs end up much closer in size.",
+    "source": "original",
+    "commonMistake": "Thinking the low-side FET carries less current because it is only the freewheeling path. Both carry the full inductor current while on; the duty cycle decides which kind of loss each one sees.",
+    "sourceId": "gate-015"
+  },
+  {
+    "id": 522,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "MOSFET loss",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A hard-switched buck FET's loss is roughly P_cond = I²·RDS(on)·D plus P_sw ≈ ½·Vin·I·(t_r + t_f)·f_sw. Starting from a working design, which single change doubles the switching loss but leaves the conduction loss unchanged?",
+    "choices": [
+      "Doubling the load current",
+      "Doubling the gate driver's peak current",
+      "Doubling the switching frequency",
+      "Swapping in a FET with twice the die area, which halves RDS(on)"
+    ],
+    "answerIndex": 2,
+    "explanation": "f_sw appears only in the switching term: every cycle pays one turn-on and one turn-off, so twice the cycles means twice the switching loss (and twice the gate-drive loss, Qg·V·f_sw), with no change to I²·R·D. Doubling the load current doubles switching loss but quadruples conduction loss. A bigger die halves conduction loss but brings more gate charge and capacitance, so its edges slow and switching loss rises. A stronger driver shortens t_r and t_f, which lowers switching loss. This is why raising f_sw shrinks the inductor and capacitors but costs efficiency, and why it hurts most at light load, where conduction loss is already small.",
+    "source": "original",
+    "commonMistake": "Picking the higher load current. It doubles switching loss but quadruples conduction loss, because conduction goes as I².",
+    "sourceId": "gate-016"
+  },
+  {
+    "id": 523,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "High-voltage switching",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "A 400 V hard-switched half-bridge uses silicon FETs with modest RDS(on) but sizeable output capacitance (Coss) and body-diode reverse-recovery charge (Qrr). Why do those two terms matter far more here than in a 12 V buck, and what is the usual remedy?",
+    "choices": [
+      "Coss and Qrr matter only during startup, while the bus charges. A soft-start circuit removes their effect once the converter is running",
+      "Every hard turn-on dumps the energy stored in Coss (about ½·Coss·V², which grows with V²) and the opposite device's recovery charge (about Qrr·V) into the channel. At 400 V that can dominate the losses, so designers use soft switching (ZVS, as in LLC or phase-shifted full bridges) and SiC or GaN devices with little or no Qrr",
+      "Coss and Qrr only add to the gate driver's power, not the FET's. A stronger gate driver with more peak current removes the extra loss",
+      "Coss and Qrr raise RDS(on) at high voltage, so conduction loss dominates. The remedy is to parallel more FETs until RDS(on) is low enough"
+    ],
+    "answerIndex": 1,
+    "explanation": "For the same Coss, the energy per hard turn-on scales with V²: going from 12 V to 400 V is about 33× the voltage and roughly 1,000× the energy. That energy is burned in the channel at every turn-on, however fast the edge. Reverse recovery adds a current spike that the incoming FET has to carry at full bus voltage. Zero-voltage switching uses inductor current, from a resonant tank or the load, to discharge Coss before the FET turns on, so that energy is recycled instead of burned. SiC MOSFETs have far smaller Qrr than silicon, and GaN HEMTs have none, which is why they dominate high-voltage, high-frequency designs.",
+    "source": "original",
+    "commonMistake": "Assuming a faster gate driver fixes it. Coss energy is burned in the channel at every hard turn-on however fast the edge, so the fix is ZVS or a lower-Coss, lower-Qrr device.",
+    "sourceId": "gate-017"
+  },
+  {
+    "id": 531,
+    "topic": "gate-drivers-and-power-switching",
+    "subtopic": "Kelvin source",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "The figure shows two ways to return a low-side MOSFET's gate driver. In A the driver's return joins power ground below the source lead's inductance L_S, which the drain current also flows through. In B a separate Kelvin-source connection returns the driver straight to the die's source. Why does B switch faster and with lower loss?",
+    "image": "kelvin-source.svg",
+    "choices": [
+      "B has a lower RDS(on), because the Kelvin connection adds a second path in parallel for the drain current",
+      "In A, the changing drain current makes L_S·di/dt in the gate loop, which subtracts from the gate drive (common-source inductance), slowing both turn-on and turn-off and adding switching loss and ringing. In B the power current doesn't flow through the gate loop, so that negative feedback disappears",
+      "B only improves measurement accuracy at the source pin; the switching behaviour of A and B is the same",
+      "In A, the DC drain current drops a steady voltage across L_S, so the FET never fully enhances"
+    ],
+    "answerIndex": 1,
+    "explanation": "At turn-on the drain current rises quickly, and L_S·di/dt raises the source above the driver's ground, so the effective gate-source voltage drops just when the FET needs it. Even 1 nH at 1 A/ns steals 1 V. At turn-off the falling current does the opposite and holds the FET on longer. Both stretch the transitions, which is pure switching loss, and the shared inductance couples power-loop ringing into the gate. A Kelvin-source pin (as on 4-pin TO-247 and many power QFN or GaN packages), or a separate return trace from the source pad, keeps the gate loop out of the power path. Keep the gate loop itself small too, with the driver right next to the FET.",
+    "source": "original",
+    "commonMistake": "Thinking the Kelvin pin is a second power path. It carries only gate current; its value is in removing the shared source inductance from the gate loop.",
+    "sourceId": "gate-018"
   }
 ]

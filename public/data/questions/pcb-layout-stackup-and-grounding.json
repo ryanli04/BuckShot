@@ -333,5 +333,65 @@
     "explanation": "A stub resonates where its length is a quarter wavelength and its capacitance makes an impedance dip. On dense boards, test points go first to rails, resets, clocks, straps and low-speed buses; high-speed links are validated with interposers, built-in eye or BER measurements, or probe points designed in from the start.",
     "source": "Inspired by montychoy.com hardware internship list",
     "sourceId": "pcb-018"
+  },
+  {
+    "id": 528,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Decoupling mounting",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The figure shows three ways to mount the same 0402 100 nF decoupling capacitor between a power plane and a ground plane: A runs short traces out to vias placed away from the pads, B puts a via right at the outer end of each pad, and C puts the vias in the pads. Which has the lowest mounting inductance, and why does that matter more than the capacitance value above a few MHz?",
+    "image": "decap-mounting.svg",
+    "choices": [
+      "B, because vias placed inside a pad add inductance by wicking solder down the hole",
+      "A, because the extra trace length adds series inductance that filters noise before it reaches the capacitor",
+      "All three are equal, because the capacitor and the planes are the same in each case",
+      "C, then B, then A: inductance grows with the area of the current loop from the pads through the vias to the planes, so the shortest, tightest path wins. Above the capacitor's self-resonance its impedance is set by that loop inductance, not by its capacitance"
+    ],
+    "answerIndex": 3,
+    "explanation": "Current flows from the power plane up a via, through the capacitor and back down the other via to the ground plane. The loop's area sets its inductance, typically from well under 1 nH for via-in-pad to a few nH with traces. Since f_SRF = 1/(2π√(LC)), and above it |Z| ≈ 2πfL, a capacitor with lower mounting inductance keeps working to a higher frequency. Other ways to shrink the loop: two vias per pad, a thin dielectric between the capacitor's layer and the plane pair, the capacitor on the board side nearest those planes, and wide or reverse-geometry packages (such as 0204). Via-in-pad needs filled, plated-over vias so solder doesn't wick away.",
+    "source": "original",
+    "commonMistake": "Choosing a bigger capacitance value to fix high-frequency noise. Above self-resonance a capacitor behaves like its mounting inductance, so a 10 µF part mounted the same way does no better than 100 nF.",
+    "sourceId": "pcb-019"
+  },
+  {
+    "id": 530,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Hot loop",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "The figure shows a synchronous buck and a boost, each with an input capacitor C_in and an output capacitor C_out. Which loop in each carries the fast-switching (high di/dt) current, and so must be laid out smallest, with its own small ceramic capacitor right at the switches?",
+    "image": "hot-loop-buck-vs-boost.svg",
+    "choices": [
+      "Both: the loop through the inductor, because the inductor carries the largest current",
+      "Both: the input loop through C_in, because the input side always carries the pulsed current",
+      "Buck: the output loop, L → C_out → ground → Q2. Boost: the input loop, C_in → L → Q1",
+      "Buck: C_in → Q1 → Q2 → back to C_in. Boost: Q1 → D → C_out → back to Q1's source. In each, those branches see current that jumps every cycle, while the inductor keeps the current smooth on its own side"
+    ],
+    "answerIndex": 3,
+    "explanation": "Look for the branches whose current switches abruptly. In a buck, the inductor current is continuous and the output side sees only ripple, but the input current jumps between zero and I_L every cycle. That pulse flows from C_in through Q1 and back through Q2 (or the diode), so that's the hot loop. A boost is the mirror image: the inductor sits on the input, so the input current is smooth, while the current through the diode and C_out jumps from zero to I_L whenever Q1 turns off. So the critical high-frequency ceramic in a boost is C_out, placed tight across Q1 and D. Hot-loop inductance rings with the FETs' capacitance at every edge, raising voltage stress, switching loss and EMI.",
+    "source": "original",
+    "commonMistake": "Carrying over the buck rule that the input capacitor is the critical one. In a boost the inductor smooths the input, and the pulsed current is on the output side through the diode and C_out.",
+    "sourceId": "pcb-020"
+  },
+  {
+    "id": 532,
+    "topic": "pcb-layout-stackup-and-grounding",
+    "subtopic": "Hot loop",
+    "difficulty": 3,
+    "type": "open",
+    "prompt": "On a 4-layer board, a buck's input capacitors sit next to its power FETs on the top layer. In one layout the hot-loop current returns along the top layer, beside the outgoing path. In another, layer 2 is a solid ground directly under the power stage, through a thin dielectric, with vias at the capacitor and FET ground pads. Why does the second layout have much lower loop inductance and EMI, and what else would you do?",
+    "answer": "Loop inductance scales with the area enclosed between outgoing and return current. In the first (lateral) layout the return runs beside the outgoing path, so the loop seen from above spans the component widths: several square millimetres. In the second (vertical) layout the return flows on layer 2 directly under the outgoing path, so the loop is only as tall as the thin L1–L2 dielectric (around 0.1 mm). The opposing currents are close together, so their magnetic fields largely cancel (high mutual inductance), cutting loop inductance from a few nH to well under 1 nH and shrinking the radiated magnetic field. Lower hot-loop inductance means less switch-node overshoot and ringing with the FETs' Coss, lower voltage stress, less switching loss and fewer emissions. Also: put small (0402 or 0603) ceramics right at the FET pads, use several short vias in parallel at each ground pad, keep the L1–L2 dielectric thin, don't cut or slot layer 2 under the loop, keep switch-node copper as small as the current and heat allow, put the inductor right next to the switch node, and route feedback and other quiet signals away from the switch node, over solid ground.",
+    "keyPoints": [
+      "Loop inductance scales with the area enclosed between outgoing and return current",
+      "A solid plane directly under the loop lets the return flow right beneath, so the loop is only as tall as the thin L1–L2 dielectric",
+      "Opposing currents close together cancel each other's field (mutual inductance), lowering both inductance and radiated emissions",
+      "Lower hot-loop inductance means less switch-node ringing and overshoot, lower FET stress and less switching loss",
+      "Supporting steps: small ceramics at the FET pads, many short vias, no cuts in layer 2 under the loop, a small switch node, quiet signals kept away"
+    ],
+    "explanation": "This is the layout version of L·di/dt: the hot loop's current changes by amps in nanoseconds, so every nanohenry shows up as voltage spikes and radiation. Thinking in three dimensions, with the return directly beneath, is what interviewers look for.",
+    "source": "original",
+    "commonMistake": "Widening the top-layer traces to cut inductance. Width helps a little, but the spacing between outgoing and return current matters far more, so put the return directly underneath.",
+    "sourceId": "pcb-021"
   }
 ]

@@ -158,6 +158,25 @@ await step(`text MCQ (#${textMcq.id}) with keyboard`, async () => {
   await page.waitForSelector('.verdict.right');
 });
 
+const retyped = bank.find((q) => q.sourceId === 'dcdc-066' && q.type === 'mcq');
+await step(`progress saved while #${retyped?.id} was numeric still loads and grades it as MCQ`, async () => {
+  expect(retyped, 'dcdc-066 is not an MCQ');
+  await go('/');
+  await page.evaluate((id) => {
+    const p = JSON.parse(localStorage.getItem('buckshot:v1') ?? '{"attempts":{}}');
+    p.attempts[String(id)] = { seen: 2, correct: 0, last: false, lastAt: Date.now() - 86400000 };
+    localStorage.setItem('buckshot:v1', JSON.stringify(p));
+  }, retyped.id);
+  await page.reload();
+  await go(`/bank/${retyped.id}`);
+  await page.waitForSelector('.qcard');
+  expect((await page.locator('.numeric-field').count()) === 0, 'numeric input still shown');
+  await page.keyboard.press(String(retyped.answerIndex + 1));
+  await page.waitForSelector('.verdict.right');
+  const a = await page.evaluate((id) => JSON.parse(localStorage.getItem('buckshot:v1')).attempts[String(id)], retyped.id);
+  expect(a.seen === 3 && a.correct === 1 && a.last === true, `attempt not updated: ${JSON.stringify(a)}`);
+});
+
 await step(`numeric in kΩ (#${prefixed.id}) accepts SI-prefixed input`, async () => {
   await go(`/bank/${prefixed.id}`);
   await answerNumeric(`${prefixed.answer}k`);

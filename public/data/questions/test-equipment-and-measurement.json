@@ -656,12 +656,13 @@
     "subtopic": "Calibration",
     "difficulty": 2,
     "type": "numeric",
-    "prompt": "A channel is calibrated with two points: it reads 0.020 V when the true input is 0 V and 2.480 V when it is 2.500 V. After gain and offset correction, what true voltage does a raw reading of 1.000 V represent?",
-    "answer": 0.995935,
-    "tolerance": 0.002,
+    "prompt": "A channel is calibrated with two points: it reads 0.10 V when the true input is 0 V and 2.10 V when it is 2.50 V. After gain and offset correction, what true voltage does a raw reading of 0.90 V represent?",
+    "answer": 1,
+    "tolerance": 0.01,
     "units": "V",
-    "explanation": "Offset = 0.020 V, gain = (2.480 − 0.020)/2.5 = 0.984. True = (raw − offset)/gain = 0.980/0.984 ≈ 0.996 V. Factory calibration flows usually measure such per-unit gain/offset terms and store them in non-volatile memory.",
+    "explanation": "Offset = 0.10 V (the reading at a true 0 V). Gain = (2.10 − 0.10)/2.50 = 0.8. True = (raw − offset)/gain = 0.80/0.8 = 1.00 V. Factory calibration flows usually measure such per-unit gain/offset terms and store them in non-volatile memory.",
     "source": "original",
+    "commonMistake": "Subtracting the offset but skipping the gain correction (0.80 V). Both terms are needed, and the offset comes off before dividing by the gain.",
     "sourceId": "meas-038"
   },
   {
@@ -685,13 +686,18 @@
     "topic": "test-equipment-and-measurement",
     "subtopic": "Probe loading",
     "difficulty": 2,
-    "type": "numeric",
-    "prompt": "A standard 10× passive probe has 10 MΩ in parallel with about 12 pF at its tip. What impedance does it present to the circuit at 50 MHz, in Ω?",
-    "answer": 265.258238,
-    "tolerance": 0.05,
-    "units": "Ω",
-    "explanation": "X_C = 1/(2π·50 MHz·12 pF) ≈ 265 Ω, so the capacitance dominates and the 10 MΩ is irrelevant at high frequency. That load slows edges, detunes oscillators and disturbs high-impedance nodes. Use an active FET probe (under 1 pF) or a low-impedance transmission-line probe for fast signals, a differential probe for floating nodes, and the shortest possible ground connection.",
+    "type": "mcq",
+    "prompt": "A standard 10× passive probe has 10 MΩ in parallel with about 12 pF at its tip. Why can it noticeably disturb a fast or high-impedance node even though 10 MΩ sounds negligible?",
+    "choices": [
+      "The probe's ground lead adds 10 MΩ in series with the signal",
+      "The 10 MΩ resistor draws enough DC current to pull the node down",
+      "The 10× attenuation divides the voltage at the node itself by 10",
+      "At high frequency the tip capacitance dominates: at tens of MHz, 12 pF is only a few hundred ohms, which loads the node, slows edges and can detune oscillators"
+    ],
+    "answerIndex": 3,
+    "explanation": "A capacitor's impedance falls as 1/(2πfC). At 50 MHz, 12 pF is about 265 Ω, so the 10 MΩ is irrelevant at high frequency. That load slows edges, detunes oscillators and disturbs high-impedance nodes. The 10× attenuation happens inside the probe and scope, not at the node. Use an active FET probe (under 1 pF) or a low-impedance transmission-line probe for fast signals, a differential probe for floating nodes, and the shortest possible ground connection.",
     "source": "Inspired by montychoy.com hardware internship list",
+    "commonMistake": "Judging probe loading by the 10 MΩ DC rating. At tens of MHz the 12 pF tip capacitance is only hundreds of ohms, so it sets the load.",
     "sourceId": "meas-040"
   },
   {

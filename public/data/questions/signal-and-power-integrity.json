@@ -528,5 +528,44 @@
     "source": "Inspired by hwinterview.com",
     "commonMistake": "Assuming Z_diff is always twice the single-ended impedance. That only holds for uncoupled traces, so tightly coupled 50 Ω traces end up well under 100 Ω.",
     "sourceId": "sipi-031"
+  },
+  {
+    "id": 527,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "PDN",
+    "difficulty": 2,
+    "type": "mcq",
+    "prompt": "A processor's load current rises by 1 A every nanosecond during a burst. The loop from its nearest decoupling capacitors through the vias and package to the die has about 0.1 nH (100 pH) of inductance. How big is the supply droop from that inductance alone, and why can't the voltage regulator prevent it?",
+    "choices": [
+      "About 100 mV, but a regulator with a faster control loop and more phases would remove it completely",
+      "Zero. The decoupling capacitors hold the voltage constant regardless of the inductance between them and the die",
+      "About 0.1 mV, which is negligible. Inductance only matters for DC current, which the regulator supplies",
+      "About 100 mV (V = L·di/dt = 0.1 nH × 1 A/ns). The regulator's control loop reacts in microseconds, so for the first nanoseconds the charge has to come from on-die and package capacitance and the closest, lowest-inductance capacitors"
+    ],
+    "answerIndex": 3,
+    "explanation": "V = L·di/dt, and the nano prefixes cancel: 0.1 nH × 1 A/ns = 0.1 V. On a 0.8 V rail that's over 12%, far beyond a typical ±3–5% budget. A regulator with a 100 kHz loop bandwidth needs microseconds to respond, a thousand times too slow. So the PDN is layered by frequency: on-die and package capacitance cover the first nanoseconds, board ceramics placed with very low mounting inductance cover tens of MHz, bulk capacitors cover the microsecond range, and only then does the regulator take over. The design goal is to keep the impedance seen by the die below the target impedance (allowed ripple ÷ current step) across all those frequencies.",
+    "source": "original",
+    "commonMistake": "Getting 0.1 mV by mixing units. In 0.1 nH × 1 A/ns the nano prefixes cancel, which leaves 0.1 V.",
+    "sourceId": "sipi-032"
+  },
+  {
+    "id": 529,
+    "topic": "signal-and-power-integrity",
+    "subtopic": "PDN anti-resonance",
+    "difficulty": 3,
+    "type": "mcq",
+    "prompt": "The plot shows |Z| versus frequency (log–log) for a 10 µF and a 100 nF ceramic capacitor on their own (grey) and in parallel (blue). Why does the parallel combination show a peak between the two dips, and what reduces it?",
+    "image": "plot-pdn-antiresonance.svg",
+    "choices": [
+      "It's a measurement artifact of the plot: real capacitors in parallel always have lower impedance than either one alone, so the peak can be ignored",
+      "The 100 nF capacitor's ESR rises sharply near that frequency, which raises the combined impedance. A capacitor with lower ESR would remove the peak",
+      "Between the two self-resonances the 10 µF part already looks inductive while the 100 nF part still looks capacitive. That L and C form a parallel resonance (anti-resonance) with high impedance. More capacitor values spaced closer together, more capacitors, or some damping (ESR, such as a polymer bulk capacitor) reduce it",
+      "The two capacitances subtract at that frequency, leaving a smaller net capacitance with a higher impedance. Using two capacitors of the same value removes the effect"
+    ],
+    "answerIndex": 2,
+    "explanation": "Above its own self-resonance (about 1.6 MHz here) the 10 µF part is effectively its ESL. Below its self-resonance (about 20 MHz) the 100 nF part is still capacitive. An inductor in parallel with a capacitor resonates, near 13 MHz here, and with low-ESR ceramics the resulting impedance peak rises well above either capacitor alone. Ways to fix it: spread several values closer together so each one's dip covers the next one's rise, add enough identical capacitors to drive the whole curve down, or add damping. Lower ESR makes the peak worse, not better. Check the result against the target impedance, including the board's plane capacitance, which can create its own anti-resonance with the last ceramic.",
+    "source": "original",
+    "commonMistake": "Assuming more capacitors in parallel can only lower impedance. Between their self-resonances an inductive part and a capacitive part resonate, and a low-ESR pair peaks above either one alone.",
+    "sourceId": "sipi-033"
   }
 ]
