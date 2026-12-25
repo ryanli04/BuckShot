@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 290" width="830" height="290" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <text x="210" y="30" font-size="16" text-anchor="middle" stroke="none" fill="#111">Synchronous buck</text>
+  <circle cx="40" cy="70" r="3.5" fill="#fff"/>
+  <text x="40" y="58" font-size="14" text-anchor="middle" stroke="none" fill="#111">Vin</text>
+  <polyline points="43,70 190,70" fill="none"/>
+  <circle cx="90" cy="70" r="3.2" fill="#111"/>
+  <polyline points="90,70 90.0,145.0" fill="none"/>
+  <polyline points="90.0,155.0 90,230" fill="none"/>
+  <polyline points="103.0,145.0 77.0,145.0" fill="none"/>
+  <polyline points="103.0,155.0 77.0,155.0" fill="none"/>
+  <text x="112.0" y="155.0" font-size="15" text-anchor="start" stroke="none" fill="#111">C_in</text>
+  <polyline points="174,94 174,126" fill="none"/>
+  <polyline points="168,96 168,124" fill="none"/>
+  <polyline points="144,110 168,110" fill="none"/>
+  <polyline points="174,100 190,100 190,80" fill="none"/>
+  <polyline points="174,120 190,120 190,140" fill="none"/>
+  <polygon points="175,120 182,116 182,124" fill="#111"/>
+  <text x="198" y="115" font-size="15" text-anchor="start" stroke="none" fill="#111">Q1</text>
+  <polyline points="190,70 190,80" fill="none"/>
+  <polyline points="174,174 174,206" fill="none"/>
+  <polyline points="168,176 168,204" fill="none"/>
+  <polyline points="144,190 168,190" fill="none"/>
+  <polyline points="174,180 190,180 190,160" fill="none"/>
+  <polyline points="174,200 190,200 190,220" fill="none"/>
+  <polygon points="175,200 182,196 182,204" fill="#111"/>
+  <text x="198" y="195" font-size="15" text-anchor="start" stroke="none" fill="#111">Q2</text>
+  <polyline points="190,140 190,160" fill="none"/>
+  <circle cx="190" cy="150" r="3.2" fill="#111"/>
+  <polyline points="190,220 190,230" fill="none"/>
+  <polyline points="190,150 240,150" fill="none"/>
+  <polyline points="240,150 260.0,150.0" fill="none"/>
+  <polyline points="300.0,150.0 320,150" fill="none"/>
+  <path d="M260.0,150.0 A5,5 0 0,1 270.0,150.0 A5,5 0 0,1 280.0,150.0 A5,5 0 0,1 290.0,150.0 A5,5 0 0,1 300.0,150.0" fill="none"/>
+  <text x="280.0" y="128.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">L</text>
+  <polyline points="320,150 380,150" fill="none"/>
+  <circle cx="340" cy="150" r="3.2" fill="#111"/>
+  <polyline points="340,150 340.0,185.0" fill="none"/>
+  <polyline points="340.0,195.0 340,230" fill="none"/>
+  <polyline points="353.0,185.0 327.0,185.0" fill="none"/>
+  <polyline points="353.0,195.0 327.0,195.0" fill="none"/>
+  <text x="362.0" y="195.0" font-size="15" text-anchor="start" stroke="none" fill="#111">C_out</text>
+  <text x="386" y="155" font-size="14" text-anchor="start" stroke="none" fill="#111">Vout</text>
+  <polyline points="90,230 340,230" fill="none"/>
+  <polyline points="265,230 265,238" fill="none"/>
+  <polyline points="253,238 277,238" fill="none"/>
+  <polyline points="257,242 273,242" fill="none"/>
+  <polyline points="261,246 269,246" fill="none"/>
+  <text x="610" y="30" font-size="16" text-anchor="middle" stroke="none" fill="#111">Boost</text>
+  <circle cx="440" cy="70" r="3.5" fill="#fff"/>
+  <text x="440" y="58" font-size="14" text-anchor="middle" stroke="none" fill="#111">Vin</text>
+  <polyline points="443,70 520,70" fill="none"/>
+  <circle cx="480" cy="70" r="3.2" fill="#111"/>
+  <polyline points="480,70 480.0,145.0" fill="none"/>
+  <polyline points="480.0,155.0 480,230" fill="none"/>
+  <polyline points="493.0,145.0 467.0,145.0" fill="none"/>
+  <polyline points="493.0,155.0 467.0,155.0" fill="none"/>
+  <text x="502.0" y="155.0" font-size="15" text-anchor="start" stroke="none" fill="#111">C_in</text>
+  <polyline points="520,70 540.0,70.0" fill="none"/>
+  <polyline points="580.0,70.0 600,70" fill="none"/>
+  <path d="M540.0,70.0 A5,5 0 0,1 550.0,70.0 A5,5 0 0,1 560.0,70.0 A5,5 0 0,1 570.0,70.0 A5,5 0 0,1 580.0,70.0" fill="none"/>
+  <text x="560.0" y="48.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">L</text>
+  <circle cx="620" cy="70" r="3.2" fill="#111"/>
+  <polyline points="600,70 620,70" fill="none"/>
+  <polyline points="604,114 604,146" fill="none"/>
+  <polyline points="598,116 598,144" fill="none"/>
+  <polyline points="574,130 598,130" fill="none"/>
+  <polyline points="604,120 620,120 620,100" fill="none"/>
+  <polyline points="604,140 620,140 620,160" fill="none"/>
+  <polygon points="605,140 612,136 612,144" fill="#111"/>
+  <text x="628" y="135" font-size="15" text-anchor="start" stroke="none" fill="#111">Q1</text>
+  <polyline points="620,70 620,100" fill="none"/>
+  <polyline points="620,160 620,230" fill="none"/>
+  <polyline points="620,70 650.0,70.0" fill="none"/>
+  <polyline points="670.0,70.0 700,70" fill="none"/>
+  <polygon points="650.0,80.0 650.0,60.0 670.0,70.0" fill="none"/>
+  <polyline points="670.0,80.0 670.0,60.0" fill="none"/>
+  <text x="660.0" y="48.0" font-size="15" text-anchor="middle" stroke="none" fill="#111">D</text>
+  <polyline points="700,70 750,70" fill="none"/>
+  <circle cx="720" cy="70" r="3.2" fill="#111"/>
+  <polyline points="720,70 720.0,145.0" fill="none"/>
+  <polyline points="720.0,155.0 720,230" fill="none"/>
+  <polyline points="733.0,145.0 707.0,145.0" fill="none"/>
+  <polyline points="733.0,155.0 707.0,155.0" fill="none"/>
+  <text x="742.0" y="155.0" font-size="15" text-anchor="start" stroke="none" fill="#111">C_out</text>
+  <text x="756" y="75" font-size="14" text-anchor="start" stroke="none" fill="#111">Vout</text>
+  <polyline points="480,230 720,230" fill="none"/>
+  <polyline points="670,230 670,238" fill="none"/>
+  <polyline points="658,238 682,238" fill="none"/>
+  <polyline points="662,242 678,242" fill="none"/>
+  <polyline points="666,246 674,246" fill="none"/>
+</g>
+</svg>

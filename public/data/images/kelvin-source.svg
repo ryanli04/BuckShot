@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <text x="150" y="24" font-size="14" text-anchor="middle" stroke="none" fill="#111">A: driver returns to power ground</text>
+  <rect x="40" y="95" width="80" height="60" rx="4" fill="none"/>
+  <text x="80.0" y="130.0" font-size="14" text-anchor="middle" stroke="none" fill="#111">driver</text>
+  <polyline points="120,125 190,125" fill="none"/>
+  <polyline points="220,109 220,141" fill="none"/>
+  <polyline points="214,111 214,139" fill="none"/>
+  <polyline points="190,125 214,125" fill="none"/>
+  <polyline points="220,115 236,115 236,95" fill="none"/>
+  <polyline points="220,135 236,135 236,155" fill="none"/>
+  <polygon points="221,135 228,131 228,139" fill="#111"/>
+  <text x="244" y="130" font-size="15" text-anchor="start" stroke="none" fill="#111"></text>
+  <polyline points="236,95 236,50" fill="none"/>
+  <text x="242" y="48" font-size="12" text-anchor="start" stroke="none" fill="#111">drain current in</text>
+  <polyline points="236,155 236,170" fill="none"/>
+  <circle cx="236" cy="170" r="3.2" fill="#111"/>
+  <polyline points="236,170 236.0,190.0" fill="none"/>
+  <polyline points="236.0,230.0 236,250" fill="none"/>
+  <path d="M236.0,190.0 A5,5 0 0,1 236.0,200.0 A5,5 0 0,1 236.0,210.0 A5,5 0 0,1 236.0,220.0 A5,5 0 0,1 236.0,230.0" fill="none"/>
+  <text x="258.0" y="215.0" font-size="15" text-anchor="start" stroke="none" fill="#111">L_S</text>
+  <polyline points="236,250 236,262" fill="none"/>
+  <circle cx="236" cy="262" r="3.2" fill="#111"/>
+  <polyline points="236,262 236,270" fill="none"/>
+  <polyline points="224,270 248,270" fill="none"/>
+  <polyline points="228,274 244,274" fill="none"/>
+  <polyline points="232,278 240,278" fill="none"/>
+  <text x="260" y="290" font-size="12" text-anchor="start" stroke="none" fill="#111">power ground</text>
+  <polyline points="80,155 80,262 236,262" fill="none"/>
+  <text x="520" y="24" font-size="14" text-anchor="middle" stroke="none" fill="#111">B: separate Kelvin-source return</text>
+  <rect x="410" y="95" width="80" height="60" rx="4" fill="none"/>
+  <text x="450.0" y="130.0" font-size="14" text-anchor="middle" stroke="none" fill="#111">driver</text>
+  <polyline points="490,125 560,125" fill="none"/>
+  <polyline points="590,109 590,141" fill="none"/>
+  <polyline points="584,111 584,139" fill="none"/>
+  <polyline points="560,125 584,125" fill="none"/>
+  <polyline points="590,115 606,115 606,95" fill="none"/>
+  <polyline points="590,135 606,135 606,155" fill="none"/>
+  <polygon points="591,135 598,131 598,139" fill="#111"/>
+  <text x="614" y="130" font-size="15" text-anchor="start" stroke="none" fill="#111"></text>
+  <polyline points="606,95 606,50" fill="none"/>
+  <text x="612" y="48" font-size="12" text-anchor="start" stroke="none" fill="#111">drain current in</text>
+  <polyline points="606,155 606,170" fill="none"/>
+  <circle cx="606" cy="170" r="3.2" fill="#111"/>
+  <polyline points="606,170 606.0,190.0" fill="none"/>
+  <polyline points="606.0,230.0 606,250" fill="none"/>
+  <path d="M606.0,190.0 A5,5 0 0,1 606.0,200.0 A5,5 0 0,1 606.0,210.0 A5,5 0 0,1 606.0,220.0 A5,5 0 0,1 606.0,230.0" fill="none"/>
+  <text x="628.0" y="215.0" font-size="15" text-anchor="start" stroke="none" fill="#111">L_S</text>
+  <polyline points="606,250 606,262" fill="none"/>
+  <circle cx="606" cy="262" r="3.2" fill="#111"/>
+  <polyline points="606,262 606,270" fill="none"/>
+  <polyline points="594,270 618,270" fill="none"/>
+  <polyline points="598,274 614,274" fill="none"/>
+  <polyline points="602,278 610,278" fill="none"/>
+  <text x="630" y="290" font-size="12" text-anchor="start" stroke="none" fill="#111">power ground</text>
+  <polyline points="450,155 450,170 606,170" fill="none"/>
+  <text x="530" y="188" font-size="12" text-anchor="middle" stroke="none" fill="#111">Kelvin source</text>
+</g>
+</svg>
